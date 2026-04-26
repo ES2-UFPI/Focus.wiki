@@ -12,25 +12,22 @@ A estrutura do app foi separada em camadas para deixar o código mais organizado
 
 Padrão arquitetural adotado: arquitetura em camadas.
 
-Adaptação feita no Focus: como o MVP é local, todas as camadas rodam no próprio app mobile. Mesmo assim, cada uma tem um papel bem definido para não misturar responsabilidade.
+Adaptação feita no Focus: como o MVP é local, as camadas de serviço e dados ficam no próprio app mobile, sem depender de backend para o funcionamento principal. Mesmo assim, a separação foi mantida para facilitar evolução futura.
 
-- Apresentação (UI): telas Flutter, componentes visuais e interação com o usuário.
-- Aplicação (estado e controle): organiza o fluxo da interface, controla estado com Provider e coordena as ações da tela.
-- Domínio (regras de negócio): concentra regras do sistema, como lógica de tarefas, cronograma, pomodoro, lembretes e progresso.
-- Dados (repositórios): fornece acesso aos dados de forma padronizada, sem expor detalhes do banco para as camadas de cima.
-- Infraestrutura (SQLite): implementa a persistência local usando sqflite sobre o banco SQLite.
-
-Essa separação deixa o código mais previsível, facilita manutenção e prepara o projeto para evoluir depois (ex.: backend remoto).
+- UI: telas e componentes Flutter
+- Serviços e estado: regras de negócio e controle com Provider
+- Dados: repositórios e acesso à persistência local
+- Banco: SQLite local com sqflite
 
 ### 1.2 Como os módulos se comunicam
 
 Fluxo básico:
 
 1. A tela recebe ação do usuário
-2. A camada de aplicação (Provider e controle) atualiza estado e decide qual ação executar
-3. A camada de domínio aplica as regras de negócio
-4. A camada de dados (repositórios) faz leitura e escrita
-5. A infraestrutura persiste no SQLite e o resultado retorna até a UI
+2. O Provider atualiza estado e chama regra de negócio
+3. O serviço usa repositório para ler e gravar dados
+4. O repositório acessa o SQLite
+5. Resultado volta para a tela
 
 Esse fluxo ajuda a manter o código mais organizado e facilita futuras alterações no sistema.
 
@@ -141,11 +138,9 @@ Funcionalidades principais:
 
 ```mermaid
 flowchart LR
-  UI[Apresentação (UI)] --> APP[Aplicação (estado e controle)]
-  APP --> DOMAIN[Domínio (regras de negócio)]
-  DOMAIN --> DATA[Dados (repositórios)]
-  DATA --> INFRA[Infraestrutura (sqflite)]
-  INFRA --> DB[(Banco SQLite)]
+    UI[Telas Flutter] --> STATE[Provider e Serviços]
+    STATE --> DATA[Repositories]
+    DATA --> DB[(SQLite - sqflite)]
 ```
 
 ### 4.2 Diagrama de classes (entidades principais)
