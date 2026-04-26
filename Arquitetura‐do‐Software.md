@@ -148,86 +148,20 @@ Funcionalidades principais:
 
 ## 4. Diagramas
 
-### 4.1 Diagrama top-down (módulos, camadas e comunicação)
+### 4.1 Diagrama de camadas (visão básica)
 
 ```mermaid
-flowchart TD
-  APP[Focus App]
+flowchart TB
+  VIEW[Camada de Apresentacao]
+  APP[Camada de Aplicacao]
+  BIZ[Camada de Dominio]
+  DATA[Camada de Dados]
+  INFRA[Camada de Infraestrutura SQLite]
 
-  subgraph S1[Apresentacao]
-    UI[UI Flutter]
-  end
-
-  subgraph S2[Aplicacao]
-    ORQ[Orquestracao e Estado Provider]
-  end
-
-  subgraph S3[Dominio]
-    M1[Usuario]
-    M2[Tarefas]
-    M3[Cronograma]
-    M4[Sessoes de Estudo]
-    M5[Lembretes]
-    M6[Desempenho]
-    M7[Disciplinas]
-  end
-
-  subgraph S4[Dados]
-    R1[Repositorio Usuario]
-    R2[Repositorio Tarefas]
-    R3[Repositorio Cronograma]
-    R4[Repositorio Sessoes]
-    R5[Repositorio Lembretes]
-    R6[Repositorio Desempenho]
-    R7[Repositorio Disciplinas]
-  end
-
-  subgraph S5[Infraestrutura]
-    SQF[sqflite]
-    DB[(SQLite)]
-    INTL[intl]
-  end
-
-  subgraph S6[Externo Futuro]
-    API[Backend REST]
-  end
-
-  APP --> UI
-  UI --> ORQ
-
-  ORQ --> M1
-  ORQ --> M2
-  ORQ --> M3
-  ORQ --> M4
-  ORQ --> M5
-  ORQ --> M6
-  ORQ --> M7
-
-  M2 --> M3
-  M2 --> M5
-  M4 --> M6
-  M7 --> M3
-  M7 --> M5
-
-  M1 --> R1
-  M2 --> R2
-  M3 --> R3
-  M4 --> R4
-  M5 --> R5
-  M6 --> R6
-  M7 --> R7
-
-  R1 --> SQF
-  R2 --> SQF
-  R3 --> SQF
-  R4 --> SQF
-  R5 --> SQF
-  R6 --> SQF
-  R7 --> SQF
-
-  SQF --> DB
-  INTL -. formatacao de datas .-> ORQ
-  ORQ -. sincronizacao opcional .-> API
+  VIEW <--> APP
+  APP <--> BIZ
+  BIZ <--> DATA
+  DATA <--> INFRA
 ```
 
 ### 4.2 Diagrama de classes (entidades principais)
