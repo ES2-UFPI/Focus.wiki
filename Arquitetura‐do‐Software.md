@@ -14,6 +14,8 @@ Padrão arquitetural adotado: arquitetura em camadas.
 
 Adaptação feita no Focus: como o MVP é local, todas as camadas rodam no próprio app mobile. Mesmo assim, cada uma tem um papel bem definido para não misturar responsabilidades.
 
+Visão top-down adotada: Focus App -> camadas -> módulos de domínio (Usuário, Tarefas, Cronograma, Sessões, Lembretes, Desempenho e Disciplinas).
+
 - Apresentação (UI): telas Flutter, componentes visuais e interação com o usuário.
 - Aplicação (estado e controle): organiza o fluxo da interface, controla estado com Provider e coordena as ações da tela.
 - Domínio (regras de negócio): concentra regras do sistema, como lógica de tarefas, cronograma, pomodoro, lembretes e progresso.
@@ -33,6 +35,15 @@ Fluxo básico:
 5. A infraestrutura persiste no SQLite e o resultado retorna até a UI
 
 Esse fluxo ajuda a manter o código mais organizado e facilita futuras alterações no sistema.
+
+Regras de comunicação entre módulos (visão top-down):
+
+- A UI não chama banco diretamente; toda ação passa pela camada de aplicação.
+- A camada de aplicação orquestra os módulos de domínio (Tarefas, Cronograma, Sessões, Lembretes, Desempenho e Disciplinas).
+- Comunicação entre módulos de domínio acontece por regra de negócio, sem dependência direta da infraestrutura.
+- Cada módulo usa seu repositório para persistência, mantendo isolamento de responsabilidades.
+- Comunicação com sistema externo fica desacoplada e opcional (sincronização futura com backend).
+- Quando houver integração externa, ela é acionada pela camada de aplicação, e não diretamente pela UI ou pelo banco.
 
 ### 1.3 Bibliotecas de terceiros e comunicação externa
 
@@ -137,14 +148,86 @@ Funcionalidades principais:
 
 ## 4. Diagramas
 
-### 4.1 Diagrama de camadas
+### 4.1 Diagrama top-down (módulos, camadas e comunicação)
 
 ```mermaid
-flowchart LR
-  UI[Camada de Apresentacao] --> APP[Camada de Aplicacao]
-  APP --> DOMAIN[Camada de Dominio]
-  DOMAIN --> DATA[Camada de Dados]
-  DATA --> DB[SQLite Infraestrutura]
+flowchart TD
+  APP[Focus App]
+
+  subgraph S1[Apresentacao]
+    UI[UI Flutter]
+  end
+
+  subgraph S2[Aplicacao]
+    ORQ[Orquestracao e Estado Provider]
+  end
+
+  subgraph S3[Dominio]
+    M1[Usuario]
+    M2[Tarefas]
+    M3[Cronograma]
+    M4[Sessoes de Estudo]
+    M5[Lembretes]
+    M6[Desempenho]
+    M7[Disciplinas]
+  end
+
+  subgraph S4[Dados]
+    R1[Repositorio Usuario]
+    R2[Repositorio Tarefas]
+    R3[Repositorio Cronograma]
+    R4[Repositorio Sessoes]
+    R5[Repositorio Lembretes]
+    R6[Repositorio Desempenho]
+    R7[Repositorio Disciplinas]
+  end
+
+  subgraph S5[Infraestrutura]
+    SQF[sqflite]
+    DB[(SQLite)]
+    INTL[intl]
+  end
+
+  subgraph S6[Externo Futuro]
+    API[Backend REST]
+  end
+
+  APP --> UI
+  UI --> ORQ
+
+  ORQ --> M1
+  ORQ --> M2
+  ORQ --> M3
+  ORQ --> M4
+  ORQ --> M5
+  ORQ --> M6
+  ORQ --> M7
+
+  M2 --> M3
+  M2 --> M5
+  M4 --> M6
+  M7 --> M3
+  M7 --> M5
+
+  M1 --> R1
+  M2 --> R2
+  M3 --> R3
+  M4 --> R4
+  M5 --> R5
+  M6 --> R6
+  M7 --> R7
+
+  R1 --> SQF
+  R2 --> SQF
+  R3 --> SQF
+  R4 --> SQF
+  R5 --> SQF
+  R6 --> SQF
+  R7 --> SQF
+
+  SQF --> DB
+  INTL -. formatacao de datas .-> ORQ
+  ORQ -. sincronizacao opcional .-> API
 ```
 
 ### 4.2 Diagrama de classes (entidades principais)
