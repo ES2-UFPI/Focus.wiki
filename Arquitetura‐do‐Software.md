@@ -1,56 +1,74 @@
 # Arquitetura do Software - Focus
 
-## 1. Visao Geral
+## 1. Visão Geral
 
-O Focus foi pensado para resolver um problema bem comum da vida academica: cada coisa fica em um lugar diferente. A tarefa fica num app, o horario em outro, lembrete no bloco de notas e o estudo vai ficando sem planejamento.
+O Focus surge a partir de um problema bem comum na vida acadêmica: cada informação acaba ficando em um lugar diferente. Tarefas, horários, lembretes e planejamento acabam dispersos em vários aplicativos.
 
-A ideia aqui e centralizar tudo em um unico app mobile, rodando localmente no celular, com foco em organizacao, produtividade e acompanhamento de resultado.
+A proposta do sistema é centralizar tudo em um único app mobile, ajudando o estudante a se organizar melhor, manter o foco e acompanhar o próprio desempenho.
 
 ### 1.1 Arquitetura em camadas
 
-A estrutura do app foi separada em camadas para deixar o codigo mais organizado:
+A estrutura do app foi separada em camadas para deixar o código mais organizado:
+
+Padrão arquitetural adotado: arquitetura em camadas.
+
+Adaptação feita no Focus: como o MVP é local, as camadas de serviço e dados ficam no próprio app mobile, sem depender de backend para o funcionamento principal. Mesmo assim, a separação foi mantida para facilitar evolução futura.
 
 - UI: telas e componentes Flutter
-- Servicos e estado: regras de negocio e controle com Provider
-- Dados: repositories e acesso aos dados
+- Serviços e estado: regras de negócio e controle com Provider
+- Dados: repositórios e acesso à persistência local
 - Banco: SQLite local com sqflite
 
-### 1.2 Como os modulos se comunicam
+### 1.2 Como os módulos se comunicam
 
-Fluxo basico:
+Fluxo básico:
 
-1. A tela recebe acao do usuario
-2. O Provider atualiza estado e chama regra de negocio
-3. O servico usa repository para ler/gravar dados
-4. O repository acessa o SQLite
+1. A tela recebe ação do usuário
+2. O Provider atualiza estado e chama regra de negócio
+3. O serviço usa repositório para ler e gravar dados
+4. O repositório acessa o SQLite
 5. Resultado volta para a tela
 
-Esse fluxo evita acoplamento forte e facilita manutencao.
+Esse fluxo ajuda a manter o código mais organizado e facilita futuras alterações no sistema.
 
-## 2. Organizacao dos Modulos
+### 1.3 Bibliotecas de terceiros e comunicação externa
 
-| Modulo | Papel no sistema |
+Bibliotecas principais usadas no app:
+
+- Flutter e Dart para interface e lógica do app mobile
+- Provider para gerenciamento de estado e notificação de mudanças na UI
+- sqflite para persistência local em SQLite
+- intl para formatação de datas/horários
+
+Comunicação com outros sistemas:
+
+- No MVP atual, o app funciona sem comunicação obrigatória com sistemas externos
+- A arquitetura já deixa previsto um backend REST futuro para sincronização entre dispositivos
+
+## 2. Organização dos Módulos
+
+| Módulo | Papel no sistema |
 |---|---|
-| Usuario | Guarda dados basicos do estudante e preferencias |
-| Tarefas | Cria, edita, prioriza e acompanha tarefas academicas |
+| Usuário | Guarda dados básicos do estudante e preferências |
+| Tarefas | Cria, edita, prioriza e acompanha tarefas acadêmicas |
 | Cronograma | Monta agenda de estudo e ajusta planejamento |
-| Sessoes de Estudo (Pomodoro) | Controla tempo de foco, pausas e ciclos |
-| Lembretes | Dispara alertas de tarefas, provas e revisoes |
-| Desempenho | Mostra historico de estudo e indicadores |
-| Disciplinas | Organiza materias, pre-requisitos e revisoes |
+| Sessões de Estudo (Pomodoro) | Controla tempo de foco, pausas e ciclos |
+| Lembretes | Dispara alertas de tarefas, provas e revisões |
+| Desempenho | Mostra histórico de estudo e indicadores |
+| Disciplinas | Organiza matérias, pré-requisitos e revisões |
 
-## 3. Detalhamento dos Modulos Principais
+## 3. Detalhamento dos Módulos
 
 ### 3.1 Tarefas
 
-O modulo de tarefas e o centro da organizacao diaria.
+O módulo de tarefas é o centro da organização diária.
 
 Funcionalidades principais:
 
-- cadastro de tarefas com titulo, prazo e prioridade
-- mudanca de status (pendente, em andamento, concluida)
-- filtro por disciplina e prazo
-- base para alertas e para o cronograma
+- Cadastro de tarefas com título, prazo e prioridade
+- Mudança de status (pendente, em andamento, concluída)
+- Filtro por disciplina e prazo
+- Base para alertas e para o cronograma
 
 ### 3.2 Cronograma
 
@@ -58,21 +76,61 @@ O cronograma transforma as tarefas em um plano de estudo real.
 
 Funcionalidades principais:
 
-- distribuicao de tarefas por dia/semana
-- ajuste quando aparece nova tarefa ou muda prazo
-- visualizacao da agenda de atividades
-- apoio para ciclos de revisao
+- Distribuição de tarefas por dia/semana
+- Ajuste quando aparece nova tarefa ou muda prazo
+- Visualização da agenda de atividades
+- Apoio para ciclos de revisão
 
-### 3.3 Sessoes de Estudo (Pomodoro)
+### 3.3 Sessões de Estudo (Pomodoro)
 
-Esse modulo cuida da parte de foco.
+Esse módulo cuida da parte de foco.
 
 Funcionalidades principais:
 
-- timer de pomodoro (foco + pausa)
-- registro de sessoes concluidas
-- associacao da sessao com disciplina
-- envio de dados para desempenho
+- Temporizador pomodoro (foco + pausa)
+- Registro de sessões concluídas
+- Associação da sessão com disciplina
+- Envio de dados para desempenho
+
+### 3.4 Usuário
+
+Esse módulo concentra os dados do estudante e suas preferências de uso.
+
+Funcionalidades principais:
+
+- Cadastro/edição de informações básicas (nome, curso, semestre)
+- Configurações de rotina de estudo (duração de ciclo, metas)
+- Preferências de notificação
+
+### 3.5 Lembretes
+
+Esse módulo garante que prazos importantes não passem batidos.
+
+Funcionalidades principais:
+
+- Alertas de tarefas próximas do vencimento
+- Lembretes de prova e revisão
+- Agendamento de notificações com base no cronograma
+
+### 3.6 Desempenho
+
+Aqui fica a parte de acompanhamento da evolução do estudante.
+
+Funcionalidades principais:
+
+- Histórico de sessões de estudo
+- Consolidação de minutos estudados por disciplina
+- Indicadores de progresso por período
+
+### 3.7 Disciplinas
+
+Esse módulo organiza a estrutura acadêmica para apoiar o planejamento.
+
+Funcionalidades principais:
+
+- Cadastro e organização das matérias
+- Visualização de pré-requisitos e fluxo de disciplinas
+- Suporte aos ciclos de revisão por matéria
 
 ## 4. Diagramas
 
@@ -80,7 +138,7 @@ Funcionalidades principais:
 
 ```mermaid
 flowchart LR
-    UI[Telas Flutter] --> STATE[Provider e Servicos]
+    UI[Telas Flutter] --> STATE[Provider e Serviços]
     STATE --> DATA[Repositories]
     DATA --> DB[(SQLite - sqflite)]
 ```
@@ -152,7 +210,7 @@ classDiagram
     CronogramaItem --> Disciplina
 ```
 
-### 4.3 Diagrama de sequencia (sessao de estudo)
+### 4.3 Diagrama de sequência (sessão de estudo)
 
 ```mermaid
 sequenceDiagram
@@ -163,36 +221,42 @@ sequenceDiagram
     participant RepoSessao as SessaoRepository
     participant RepoProg as DesempenhoRepository
 
-    Estudante->>Tela: Iniciar sessao
+    Estudante->>Tela: Iniciar sessão
     Tela->>Provider: startSession(disciplina)
     Provider->>Servico: iniciarPomodoro()
 
-    loop A cada ciclo concluido
+    loop A cada ciclo concluído
         Servico-->>Provider: cicloConcluido(minutos)
         Provider->>RepoSessao: salvarSessao(...)
         Provider->>RepoProg: salvarProgresso(...)
     end
 
-    Provider-->>Tela: atualizar historico e metricas
+    Provider-->>Tela: atualizar histórico e métricas
 ```
 
-## 5. Padroes de Projeto
+## 5. Padrões de Projeto
 
 ### 5.1 Singleton (banco de dados)
 
-A conexao com SQLite fica em uma unica instancia (ex: DatabaseSingleton). Isso evita abrir varias conexoes sem necessidade e deixa o acesso mais seguro no app inteiro.
+A conexão com SQLite fica em uma única instância (ex: DatabaseSingleton). Isso evita abrir várias conexões sem necessidade e deixa o acesso mais seguro no app inteiro.
 
-### 5.2 Factory (criacao de entidades)
+Cenário no Focus: quando qualquer módulo (tarefas, cronograma, desempenho) precisa salvar ou ler dados, todos passam pela mesma instância de banco.
 
-A criacao de objetos como Tarefa, Disciplina e Sessao pode ficar em uma fabrica (EntityFactory). Isso ajuda a manter padrao na criacao e evita repetir regra de inicializacao em varios pontos.
+### 5.2 Factory (criação de entidades)
+
+A criação de objetos como Tarefa, Disciplina e Sessão pode ficar em uma fábrica (EntityFactory). Isso ajuda a manter um padrão na criação dos objetos e evita repetir a mesma lógica em vários pontos do código.
+
+Cenário no Focus: ao criar uma nova tarefa ou sessão de estudo, a factory aplica valores padrão (status inicial, timestamps, campos obrigatórios) antes de persistir.
 
 ### 5.3 Repository (acesso a dados)
 
-Os repositories fazem a ponte entre regra de negocio e banco. Assim, a UI nao precisa saber como o dado foi salvo. Fica mais facil trocar implementacao no futuro (por exemplo, sair de local para remoto).
+Os repositórios fazem a ponte entre regra de negócio e banco. Assim, a UI não precisa saber como o dado foi salvo. Isso facilita mudanças futuras, como trocar a persistência local por uma integração com backend.
 
-## 6. Diagrama de Implantacao
+Cenário no Focus: o Provider de tarefas chama o TarefaRepository para listar, salvar e atualizar tarefas, sem conhecer detalhes de SQLite.
 
-### 6.1 Estrutura atual (MVP) e evolucao futura
+## 6. Diagrama de Implantação
+
+### 6.1 Estrutura atual (MVP) e evolução futura
 
 ```mermaid
 flowchart LR
@@ -203,35 +267,44 @@ flowchart LR
 
     APP --> DB
 
-    subgraph Futuro[Possivel evolucao]
+    subgraph Futuro[Possível evolução]
         API[Backend API]
         CLOUD[(Banco em nuvem)]
     end
 
-    APP -. sincronizacao futura .-> API
+    APP -. sincronização futura .-> API
     API --> CLOUD
 ```
 
-### 6.2 Explicacao
+### 6.2 Explicação
 
-Hoje o app funciona 100% local no celular, o que atende bem ao MVP. Com isso, mesmo sem internet o estudante continua usando tarefas, cronograma, pomodoro e historico.
+Hoje o app funciona 100% local no celular, o que atende bem ao MVP. Com isso, mesmo sem internet o estudante continua usando tarefas, cronograma, pomodoro e histórico.
 
-No futuro, da para acoplar backend para sincronizar dados entre dispositivos, sem precisar reescrever toda a estrutura.
+No futuro, dá para acoplar backend para sincronizar dados entre dispositivos, sem precisar reescrever toda a estrutura.
 
-## 7. Definicao Tecnologica
+Relação com requisitos não funcionais:
+
+- disponibilidade: uso offline no dia a dia acadêmico
+- desempenho: leitura e escrita local com baixa latência
+- simplicidade de implantação: sem dependência de infraestrutura externa no MVP
+- evolutividade: arquitetura preparada para incluir API e banco em nuvem depois
+
+## 7. Definição Tecnológica
 
 | Camada | Tecnologia | Justificativa |
 |---|---|---|
-| UI | Flutter | Interface mobile unica para Android/iOS |
+| UI | Flutter | Interface mobile única para Android/iOS |
 | Linguagem | Dart | Linguagem nativa do Flutter, boa produtividade |
-| Estado/servicos | Provider | Simples de usar e suficiente para o MVP |
-| Persistencia | SQLite | Banco local leve e funcional para offline |
+| Estado/serviços | Provider | Simples de usar e suficiente para o MVP |
+| Persistência | SQLite | Banco local leve e funcional para offline |
 | Acesso ao banco | sqflite | Biblioteca consolidada para SQLite no Flutter |
-| Datas e formatacao | intl | Facilita formatacao de data/hora e localizacao |
+| Datas e formatação | intl | Facilita formatação de data/hora e localização |
 
-## 8. Conclusao
+## 8. Conclusão
 
-Essa arquitetura atende bem o objetivo do Focus porque separa as responsabilidades, facilita crescimento do projeto e cobre tudo que o app precisa no MVP local. Ao mesmo tempo, ja deixa um caminho aberto para evoluir para backend depois.
+A arquitetura proposta atende bem ao objetivo do Focus, pois organiza o sistema em partes bem definidas e facilita a manutenção.
+
+Além disso, mesmo sendo um MVP local, o sistema já foi pensado para evoluir no futuro, permitindo integração com um backend sem grandes mudanças na estrutura atual.
 
 ## 9. Grupo
 
@@ -242,4 +315,4 @@ Diogo de Oliveira Ribeiro Brito
 
 ## 10. Link final
 
-https://github.com/SEU_USUARIO/Focus/wiki/Arquitetura-do-Software
+https://github.com/ES2-UFPI/Focus/wiki/Arquitetura-do-Software
