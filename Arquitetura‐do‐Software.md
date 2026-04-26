@@ -141,10 +141,10 @@ Funcionalidades principais:
 
 ```mermaid
 flowchart LR
-  UI[Apresentação (UI)] --> APP[Aplicação (estado e controle)]
-  APP --> DOMAIN[Domínio (regras de negócio)]
-  DOMAIN --> DATA[Dados (repositórios)]
-  DATA --> DB[(Banco SQLite - infraestrutura)]
+  UI[Camada de Apresentacao] --> APP[Camada de Aplicacao]
+  APP --> DOMAIN[Camada de Dominio]
+  DOMAIN --> DATA[Camada de Dados]
+  DATA --> DB[SQLite Infraestrutura]
 ```
 
 ### 4.2 Diagrama de classes (entidades principais)
