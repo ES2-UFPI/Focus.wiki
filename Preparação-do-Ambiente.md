@@ -24,7 +24,6 @@ Download e instalação dos softwares e frameworks necessários.
 flutter create .
 flutter run
 
-
-Segue abaixo o link do vídeo gravado para preparação do ambiente.
+## Vídeo para preparação do ambiente
 
 ()
