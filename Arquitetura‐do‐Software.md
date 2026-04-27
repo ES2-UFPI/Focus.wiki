@@ -22,6 +22,22 @@ Visão top-down adotada: Focus App -> camadas -> módulos de domínio (Usuário,
 - Dados (repositórios): fornece acesso aos dados de forma padronizada, sem expor detalhes do banco para as camadas de cima.
 - Infraestrutura (SQLite): implementa a persistência local usando sqflite sobre o banco SQLite.
 
+#### Diagrama de camadas (visão básica)
+
+```mermaid
+flowchart TB
+  VIEW[Camada de Apresentacao]
+  APP[Camada de Aplicacao]
+  BIZ[Camada de Dominio]
+  DATA[Camada de Dados]
+  INFRA[Camada de Infraestrutura SQLite]
+
+  VIEW <--> APP
+  APP <--> BIZ
+  BIZ <--> DATA
+  DATA <--> INFRA
+```
+
 Essa separação deixa o código mais previsível, facilita manutenção e prepara o projeto para evoluir depois (ex.: backend remoto).
 
 ### 1.2 Como os módulos se comunicam
@@ -71,100 +87,7 @@ Comunicação com outros sistemas:
 | Desempenho | Mostra histórico de estudo e indicadores |
 | Disciplinas | Organiza matérias, pré-requisitos e revisões |
 
-## 3. Detalhamento dos Módulos
-
-### 3.1 Tarefas
-
-O módulo de tarefas é o centro da organização diária.
-
-Funcionalidades principais:
-
-- Cadastro de tarefas com título, prazo e prioridade
-- Mudança de status (pendente, em andamento, concluída)
-- Filtro por disciplina e prazo
-- Base para alertas e para o cronograma
-
-### 3.2 Cronograma
-
-O cronograma transforma as tarefas em um plano de estudo real.
-
-Funcionalidades principais:
-
-- Distribuição de tarefas por dia/semana
-- Ajuste quando aparece nova tarefa ou muda prazo
-- Visualização da agenda de atividades
-- Apoio para ciclos de revisão
-
-### 3.3 Sessões de Estudo (Pomodoro)
-
-Esse módulo cuida da parte de foco.
-
-Funcionalidades principais:
-
-- Temporizador pomodoro (foco + pausa)
-- Registro de sessões concluídas
-- Associação da sessão com disciplina
-- Envio de dados para desempenho
-
-### 3.4 Usuário
-
-Esse módulo concentra os dados do estudante e suas preferências de uso.
-
-Funcionalidades principais:
-
-- Cadastro/edição de informações básicas (nome, curso, semestre)
-- Configurações de rotina de estudo (duração de ciclo, metas)
-- Preferências de notificação
-
-### 3.5 Lembretes
-
-Esse módulo garante que prazos importantes não passem batidos.
-
-Funcionalidades principais:
-
-- Alertas de tarefas próximas do vencimento
-- Lembretes de prova e revisão
-- Agendamento de notificações com base no cronograma
-
-### 3.6 Desempenho
-
-Aqui fica a parte de acompanhamento da evolução do estudante.
-
-Funcionalidades principais:
-
-- Histórico de sessões de estudo
-- Consolidação de minutos estudados por disciplina
-- Indicadores de progresso por período
-
-### 3.7 Disciplinas
-
-Esse módulo organiza a estrutura acadêmica para apoiar o planejamento.
-
-Funcionalidades principais:
-
-- Cadastro e organização das matérias
-- Visualização de pré-requisitos e fluxo de disciplinas
-- Suporte aos ciclos de revisão por matéria
-
-## 4. Diagramas
-
-### 4.1 Diagrama de camadas (visão básica)
-
-```mermaid
-flowchart TB
-  VIEW[Camada de Apresentacao]
-  APP[Camada de Aplicacao]
-  BIZ[Camada de Dominio]
-  DATA[Camada de Dados]
-  INFRA[Camada de Infraestrutura SQLite]
-
-  VIEW <--> APP
-  APP <--> BIZ
-  BIZ <--> DATA
-  DATA <--> INFRA
-```
-
-### 4.2 Diagrama de classes (entidades principais)
+### 2.1 Diagrama de classes (entidades principais)
 
 ```mermaid
 classDiagram
@@ -231,53 +154,128 @@ classDiagram
     CronogramaItem --> Disciplina
 ```
 
-### 4.3 Diagrama de sequência (sessão de estudo)
+## 3. Detalhamento dos Módulos
+
+### 3.1 Tarefas
+
+O módulo de tarefas é o centro da organização diária.
+
+Funcionalidades principais:
+
+- Cadastro de tarefas com título, prazo e prioridade
+- Mudança de status (pendente, em andamento, concluída)
+- Filtro por disciplina e prazo
+- Base para alertas e para o cronograma
+
+### 3.2 Cronograma
+
+O cronograma transforma as tarefas em um plano de estudo real.
+
+Funcionalidades principais:
+
+- Distribuição de tarefas por dia/semana
+- Ajuste quando aparece nova tarefa ou muda prazo
+- Visualização da agenda de atividades
+- Apoio para ciclos de revisão
+
+### 3.3 Sessões de Estudo (Pomodoro)
+
+Esse módulo cuida da parte de foco.
+
+Funcionalidades principais:
+
+- Temporizador pomodoro (foco + pausa)
+- Registro de sessões concluídas
+- Associação da sessão com disciplina
+- Envio de dados para desempenho
+
+#### Diagrama de sequência (sessão de estudo)
 
 ```mermaid
 sequenceDiagram
-    actor Estudante
-    participant Tela as TelaSessao
-    participant Provider as SessaoProvider
-    participant Servico as PomodoroService
-    participant RepoSessao as SessaoRepository
-    participant RepoProg as DesempenhoRepository
+  actor Estudante
+  participant Tela as TelaSessao
+  participant Provider as SessaoProvider
+  participant Servico as PomodoroService
+  participant RepoSessao as SessaoRepository
+  participant RepoProg as DesempenhoRepository
 
-    Estudante->>Tela: Iniciar sessão
-    Tela->>Provider: startSession(disciplina)
-    Provider->>Servico: iniciarPomodoro()
+  Estudante->>Tela: Iniciar sessão
+  Tela->>Provider: startSession(disciplina)
+  Provider->>Servico: iniciarPomodoro()
 
-    loop A cada ciclo concluído
-        Servico-->>Provider: cicloConcluido(minutos)
-        Provider->>RepoSessao: salvarSessao(...)
-        Provider->>RepoProg: salvarProgresso(...)
-    end
+  loop A cada ciclo concluído
+    Servico-->>Provider: cicloConcluido(minutos)
+    Provider->>RepoSessao: salvarSessao(...)
+    Provider->>RepoProg: salvarProgresso(...)
+  end
 
-    Provider-->>Tela: atualizar histórico e métricas
+  Provider-->>Tela: atualizar histórico e métricas
 ```
 
-## 5. Padrões de Projeto
+### 3.4 Usuário
 
-### 5.1 Singleton (banco de dados)
+Esse módulo concentra os dados do estudante e suas preferências de uso.
+
+Funcionalidades principais:
+
+- Cadastro/edição de informações básicas (nome, curso, semestre)
+- Configurações de rotina de estudo (duração de ciclo, metas)
+- Preferências de notificação
+
+### 3.5 Lembretes
+
+Esse módulo garante que prazos importantes não passem batidos.
+
+Funcionalidades principais:
+
+- Alertas de tarefas próximas do vencimento
+- Lembretes de prova e revisão
+- Agendamento de notificações com base no cronograma
+
+### 3.6 Desempenho
+
+Aqui fica a parte de acompanhamento da evolução do estudante.
+
+Funcionalidades principais:
+
+- Histórico de sessões de estudo
+- Consolidação de minutos estudados por disciplina
+- Indicadores de progresso por período
+
+### 3.7 Disciplinas
+
+Esse módulo organiza a estrutura acadêmica para apoiar o planejamento.
+
+Funcionalidades principais:
+
+- Cadastro e organização das matérias
+- Visualização de pré-requisitos e fluxo de disciplinas
+- Suporte aos ciclos de revisão por matéria
+
+## 4. Padrões de Projeto
+
+### 4.1 Singleton (banco de dados)
 
 A conexão com SQLite fica em uma única instância (ex: DatabaseSingleton). Isso evita abrir várias conexões sem necessidade e deixa o acesso mais seguro no app inteiro.
 
 Cenário no Focus: quando qualquer módulo (tarefas, cronograma, desempenho) precisa salvar ou ler dados, todos passam pela mesma instância de banco.
 
-### 5.2 Factory (criação de entidades)
+### 4.2 Factory (criação de entidades)
 
 A criação de objetos como Tarefa, Disciplina e Sessão pode ficar em uma fábrica (EntityFactory). Isso ajuda a manter um padrão na criação dos objetos e evita repetir a mesma lógica em vários pontos do código.
 
 Cenário no Focus: ao criar uma nova tarefa ou sessão de estudo, a factory aplica valores padrão (status inicial, timestamps, campos obrigatórios) antes de persistir.
 
-### 5.3 Repository (acesso a dados)
+### 4.3 Repository (acesso a dados)
 
 Os repositórios fazem a ponte entre regra de negócio e banco. Assim, a UI não precisa saber como o dado foi salvo. Isso facilita mudanças futuras, como trocar a persistência local por uma integração com backend.
 
 Cenário no Focus: o Provider de tarefas chama o TarefaRepository para listar, salvar e atualizar tarefas, sem conhecer detalhes de SQLite.
 
-## 6. Diagrama de Implantação
+## 5. Diagrama de Implantação
 
-### 6.1 Estrutura atual (MVP) e evolução futura
+### 5.1 Estrutura atual (MVP) e evolução futura
 
 ```mermaid
 flowchart LR
@@ -297,7 +295,7 @@ flowchart LR
     API --> CLOUD
 ```
 
-### 6.2 Explicação
+### 5.2 Explicação
 
 Hoje o app funciona 100% local no celular, o que atende bem ao MVP. Com isso, mesmo sem internet o estudante continua usando tarefas, cronograma, pomodoro e histórico.
 
@@ -310,7 +308,7 @@ Relação com requisitos não funcionais:
 - simplicidade de implantação: sem dependência de infraestrutura externa no MVP
 - evolutividade: arquitetura preparada para incluir API e banco em nuvem depois
 
-## 7. Definição Tecnológica
+## 6. Definição Tecnológica
 
 | Camada | Tecnologia | Justificativa |
 |---|---|---|
@@ -321,19 +319,19 @@ Relação com requisitos não funcionais:
 | Acesso ao banco | sqflite | Biblioteca consolidada para SQLite no Flutter |
 | Datas e formatação | intl | Facilita formatação de data/hora e localização |
 
-## 8. Conclusão
+## 7. Conclusão
 
 A arquitetura proposta atende bem ao objetivo do Focus, pois organiza o sistema em partes bem definidas e facilita a manutenção.
 
 Além disso, mesmo sendo um MVP local, o sistema já foi pensado para evoluir no futuro, permitindo integração com um backend sem grandes mudanças na estrutura atual.
 
-## 9. Grupo
+## 8. Grupo
 
 Caio Victor Ferreira do Nascimento  
 Samuel Furtado Fortes  
 Vinicius de Jesus Brito Nunes  
 Diogo de Oliveira Ribeiro Brito
 
-## 10. Link final
+## 9. Link final
 
 https://github.com/ES2-UFPI/Focus/wiki/Arquitetura-do-Software
