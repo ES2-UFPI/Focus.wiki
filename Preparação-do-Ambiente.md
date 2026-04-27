@@ -33,4 +33,4 @@ flutter run
 
 Assista ao passo a passo completo de instalação e execução:
 
-👉 
+👉 https://youtu.be/rsb87S6UzVY
