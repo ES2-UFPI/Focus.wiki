@@ -334,4 +334,4 @@ Diogo de Oliveira Ribeiro Brito
 
 ## 9. Link final
 
-https://github.com/ES2-UFPI/Focus/wiki/Arquitetura-do-Software
+https://github.com/ES2-UFPI/Focus/wiki/Arquitetura%E2%80%90do%E2%80%90Software
