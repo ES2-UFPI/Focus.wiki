@@ -11,6 +11,30 @@ Neste exemplo, vamos demonstrar duas operações:
 
 Para simular o backend, será usada a API de testes **JSONPlaceholder**, que é uma API REST falsa usada para exemplos e testes locais.
 
-### Vídeo da simulação
+---
 
+## O que foi necessário instalar/configurar
+
+Para realizar a simulação, foi necessário ter o ambiente Flutter configurado e adicionar a dependência responsável pelas requisições HTTP.
+
+### Ferramentas necessárias
+
+- **Flutter SDK**: usado para desenvolver e executar o aplicativo mobile.
+- **Dart SDK**: já vem incluído junto com o Flutter.
+- **Visual Studio Code** ou **Android Studio**: usado para editar e executar o projeto.
+- **Emulador Android**, navegador ou dispositivo físico: usado para testar a aplicação.
+- **Conexão com a internet**: necessária para acessar a API JSONPlaceholder.
+
+---
+
+## Dependência utilizada
+
+A principal dependência adicionada ao projeto foi o pacote:
+flutter pub add http
+
+dart:convert → usado para converter dados entre JSON e objetos Dart;
+material.dart → usado para criar a interface gráfica do Flutter;
+http → usado para fazer as requisições ao servidor.
+
+### Vídeo da simulação
 [Assista ao vídeo da simulação](https://youtu.be/OuRHjkV6284)
