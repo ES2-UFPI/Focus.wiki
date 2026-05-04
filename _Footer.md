@@ -1,1 +1,1 @@
-Este tutorial mostra como o app mobile Focus pode se comunicar com um servidor central usando requisições HTTP.
+T
