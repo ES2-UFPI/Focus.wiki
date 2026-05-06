@@ -89,45 +89,75 @@ Comunicação com outros sistemas:
 
 ### 2.1 Diagrama de classes (entidades principais)
 
-```mermaid
 classDiagram
-    class Usuario {
+    class Estudante {
       +int id
       +String nome
+      +String email
       +String curso
       +int semestreAtual
+      +int metaDiariaEstudoMin
+      +String turnoPreferido
+      +cadastrarTarefa(tarefa)
+      +iniciarSessaoEstudo()
+      +visualizarCronograma()
     }
 
-    class Disciplina {
+    class Materia {
       +int id
       +String nome
-      +String codigo
-      +int periodo
+      +String professor
+      +String cor
+      +int cargaHorariaSemanal
+      +listarTarefas()
+      +listarSessoesEstudo()
+      +calcularTempoEstudado()
     }
 
     class Tarefa {
       +int id
       +String titulo
+      +String descricao
       +DateTime prazo
       +String status
       +int prioridade
-      +int disciplinaId
+      +marcarComoConcluida()
+      +alterarPrazo(novoPrazo)
+      +verificarAtraso()
     }
 
-    class CronogramaItem {
+    class Cronograma {
       +int id
+      +DateTime dataInicio
+      +DateTime dataFim
+      +String tipoVisualizacao
+      +adicionarAtividade(atividade)
+      +removerAtividade(atividade)
+      +listarAtividadesDoDia(data)
+      +reorganizarCronograma()
+    }
+
+    class AtividadeCronograma {
+      +int id
+      +String titulo
       +DateTime inicio
       +DateTime fim
       +String tipo
-      +int disciplinaId
+      +String status
+      +reagendar(novoInicio, novoFim)
+      +marcarComoConcluida()
+      +calcularDuracao()
     }
 
     class SessaoEstudo {
       +int id
-      +int disciplinaId
+      +DateTime data
       +int duracaoMin
       +int ciclos
-      +DateTime data
+      +String status
+      +iniciarSessao()
+      +finalizarSessao()
+      +registrarCiclo()
     }
 
     class Lembrete {
@@ -136,23 +166,24 @@ classDiagram
       +DateTime dataHora
       +String tipo
       +bool ativo
+      +ativar()
+      +desativar()
+      +reagendar(novaDataHora)
     }
 
-    class Progresso {
-      +int id
-      +int disciplinaId
-      +int minutosEstudo
-      +int tarefasConcluidas
-      +DateTime data
-    }
+    Estudante "1" --> "*" Materia
+    Estudante "1" --> "*" Tarefa
+    Estudante "1" --> "1" Cronograma
 
-    Usuario "1" --> "*" Tarefa
-    Disciplina "1" --> "*" Tarefa
-    Disciplina "1" --> "*" SessaoEstudo
-    Disciplina "1" --> "*" Progresso
-    Tarefa --> Lembrete
-    CronogramaItem --> Disciplina
-```
+    Materia "1" --> "*" Tarefa
+    Materia "1" --> "*" SessaoEstudo
+
+    Cronograma "1" --> "*" AtividadeCronograma
+    AtividadeCronograma "0..1" --> "1" Tarefa
+    AtividadeCronograma "0..1" --> "1" Materia
+    AtividadeCronograma "0..1" --> "1" SessaoEstudo
+
+    Tarefa "1" --> "0..*" Lembrete
 
 ## 3. Detalhamento dos Módulos
 
