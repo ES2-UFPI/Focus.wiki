@@ -63,17 +63,27 @@ Regras de comunicação entre módulos (visão top-down):
 
 ### 1.3 Bibliotecas de terceiros e comunicação externa
 
+As tecnologias escolhidas para o Focus foram pensadas para um MVP mobile simples, funcional e com persistência local. Como o objetivo inicial é que o aplicativo funcione no próprio celular, sem depender obrigatoriamente de internet ou servidor externo, foram escolhidas ferramentas adequadas ao desenvolvimento mobile com armazenamento local.
+
 Bibliotecas principais usadas no app:
 
-- Flutter e Dart para interface e lógica do app mobile
-- Provider para gerenciamento de estado e notificação de mudanças na UI
-- sqflite para persistência local em SQLite
-- intl para formatação de datas/horários
+- **Flutter**: framework usado para construir a interface do aplicativo. Ele permite criar telas, botões, listas, formulários e componentes visuais para Android e iOS a partir de uma única base de código.
+
+- **Dart**: linguagem de programação usada pelo Flutter. No Focus, ela é utilizada para implementar as classes, regras de negócio e fluxos do aplicativo, como criação de tarefas, controle de sessões de estudo e manipulação dos dados.
+
+- **Provider**: biblioteca usada para gerenciamento de estado. Ela permite controlar informações que mudam durante o uso do app, como lista de tarefas, sessão de estudo em andamento, lembretes ativos e atividades do cronograma. Quando algum dado muda, o Provider notifica a interface para que a tela seja atualizada.
+
+- **SQLite**: banco de dados local usado para armazenar as informações do aplicativo diretamente no celular, como tarefas, matérias, cronograma, lembretes e sessões de estudo.
+
+- **sqflite**: biblioteca que permite ao Flutter acessar e manipular o banco SQLite. Ela funciona como uma ponte entre o código Dart e o banco de dados local.
+
+- **intl**: biblioteca usada para formatação de datas e horários. No Focus, ela ajuda a exibir prazos, horários de estudo e lembretes em formatos mais amigáveis para o usuário, como `dd/MM/yyyy` e `HH:mm`.
 
 Comunicação com outros sistemas:
 
-- No MVP atual, o app funciona sem comunicação obrigatória com sistemas externos
-- A arquitetura já deixa previsto um backend REST futuro para sincronização entre dispositivos
+- No MVP atual, o app funciona sem comunicação obrigatória com sistemas externos.
+- Os dados são armazenados localmente no dispositivo usando SQLite.
+- A arquitetura já deixa previsto um backend REST futuro para sincronização entre dispositivos.
 
 ## 2. Organização dos Módulos
 
