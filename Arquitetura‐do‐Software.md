@@ -89,13 +89,13 @@ Comunicação com outros sistemas:
 
 | Módulo | Papel no sistema |
 |---|---|
-| Usuário | Guarda dados básicos do estudante e preferências |
+| Estudante | Guarda dados básicos do usuário e preferências simples de estudo |
+| Matérias | Organiza tarefas e sessões de estudo por assunto ou disciplina |
 | Tarefas | Cria, edita, prioriza e acompanha tarefas acadêmicas |
-| Cronograma | Monta agenda de estudo e ajusta planejamento |
-| Sessões de Estudo (Pomodoro) | Controla tempo de foco, pausas e ciclos |
-| Lembretes | Dispara alertas de tarefas, provas e revisões |
-| Desempenho | Mostra histórico de estudo e indicadores |
-| Disciplinas | Organiza matérias, pré-requisitos e revisões |
+| Cronograma | Organiza tarefas, estudos e outras atividades em uma agenda |
+| Atividades do Cronograma | Representa cada item planejado dentro do cronograma |
+| Sessões de Estudo | Controla períodos de foco, duração e ciclos de estudo |
+| Lembretes | Dispara alertas relacionados a tarefas e atividades planejadas |
 
 ### 2.1 Diagrama de classes (entidades principais)
 ```mermaid
@@ -198,38 +198,97 @@ classDiagram
 
 ## 3. Detalhamento dos Módulos
 
-### 3.1 Tarefas
+### 3.1 Estudante
 
-O módulo de tarefas é o centro da organização diária.
-
-Funcionalidades principais:
-
-- Cadastro de tarefas com título, prazo e prioridade
-- Mudança de status (pendente, em andamento, concluída)
-- Filtro por disciplina e prazo
-- Base para alertas e para o cronograma
-
-### 3.2 Cronograma
-
-O cronograma transforma as tarefas em um plano de estudo real.
+O módulo de estudante representa o usuário principal do aplicativo. Ele concentra as informações básicas necessárias para personalizar a rotina de estudo dentro do Focus.
 
 Funcionalidades principais:
 
-- Distribuição de tarefas por dia/semana
-- Ajuste quando aparece nova tarefa ou muda prazo
-- Visualização da agenda de atividades
-- Apoio para ciclos de revisão
+- Cadastro e edição de dados básicos, como nome, e-mail, curso e semestre atual
+- Definição de preferências simples de estudo, como meta diária e turno preferido
+- Acesso às principais funcionalidades do app, como tarefas, cronograma e sessões de estudo
+- Associação do estudante às matérias, tarefas e cronograma
 
-### 3.3 Sessões de Estudo (Pomodoro)
+### 3.2 Matérias
 
-Esse módulo cuida da parte de foco.
+O módulo de matérias organiza as atividades acadêmicas por assunto ou disciplina. Ele evita que tarefas e sessões de estudo fiquem soltas no sistema, permitindo que o estudante acompanhe sua rotina por matéria.
 
 Funcionalidades principais:
 
-- Temporizador pomodoro (foco + pausa)
-- Registro de sessões concluídas
-- Associação da sessão com disciplina
-- Envio de dados para desempenho
+- Cadastro de matérias estudadas pelo estudante
+- Associação de tarefas a uma matéria
+- Associação de sessões de estudo a uma matéria
+- Consulta de tarefas e sessões relacionadas a cada matéria
+- Apoio à organização visual por cor ou identificação da matéria
+
+### 3.3 Tarefas
+
+O módulo de tarefas é responsável pelo controle das atividades acadêmicas que o estudante precisa realizar.
+
+Funcionalidades principais:
+
+- Cadastro de tarefas com título, descrição, prazo e prioridade
+- Mudança de status da tarefa, como pendente, em andamento ou concluída
+- Verificação de atraso com base no prazo definido
+- Associação da tarefa a uma matéria
+- Criação de lembretes relacionados a prazos importantes
+- Possibilidade de adicionar tarefas ao cronograma
+
+### 3.4 Cronograma
+
+O módulo de cronograma organiza as atividades do estudante em uma agenda. Ele permite planejar quando cada tarefa, estudo ou sessão será realizada.
+
+Funcionalidades principais:
+
+- Criação de um planejamento por dia, semana ou período
+- Organização de atividades em horários definidos
+- Listagem das atividades planejadas para um dia específico
+- Reorganização do cronograma quando houver mudança de prazo ou horário
+- Associação com tarefas, matérias e sessões de estudo
+
+### 3.5 AtividadeCronograma
+
+A classe AtividadeCronograma representa cada item planejado dentro do cronograma. Ela foi separada de Cronograma porque um cronograma pode conter várias atividades diferentes.
+
+Funcionalidades principais:
+
+- Representar uma atividade planejada com título, início, fim, tipo e status
+- Permitir o reagendamento de uma atividade
+- Marcar uma atividade como concluída
+- Calcular a duração da atividade
+- Relacionar uma atividade planejada a uma tarefa, matéria ou sessão de estudo
+
+Exemplos de atividades no cronograma:
+
+- Estudar Banco de Dados das 14h às 15h
+- Fazer tarefa de Engenharia de Software às 19h
+- Realizar sessão de estudo de Cálculo pela manhã
+- Revisar conteúdo antes de uma prova
+
+### 3.6 Sessões de Estudo
+
+O módulo de sessões de estudo representa os períodos de foco realizados pelo estudante. Ele pode ser usado para controlar ciclos de estudo, como Pomodoro, e registrar o tempo dedicado a uma matéria.
+
+Funcionalidades principais:
+
+- Iniciar uma sessão de estudo
+- Finalizar uma sessão de estudo
+- Registrar ciclos concluídos
+- Armazenar duração da sessão e quantidade de ciclos
+- Associar a sessão a uma matéria
+- Permitir que o estudante acompanhe quanto tempo dedicou aos estudos
+
+### 3.7 Lembretes
+
+O módulo de lembretes ajuda o estudante a não esquecer tarefas, prazos e atividades planejadas.
+
+Funcionalidades principais:
+
+- Criação de lembretes com mensagem, data e horário
+- Ativação e desativação de lembretes
+- Reagendamento de lembretes
+- Associação de lembretes a tarefas
+- Apoio ao cronograma, avisando o estudante sobre atividades importantes
 
 #### Diagrama de sequência (sessão de estudo)
 
