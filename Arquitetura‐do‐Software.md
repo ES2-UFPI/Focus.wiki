@@ -35,80 +35,130 @@ Funcionalidades previstas para evolução futura:
 
 ### 1.2 Fluxos básicos de uso do app
 
-Os fluxos abaixo representam formas comuns de uso do Focus pelo estudante. Eles mostram a interação entre o usuário, a interface, a camada de aplicação, as regras de domínio e o banco local.
+Os fluxos abaixo representam situações comuns de uso do Focus pelo estudante. A ideia é mostrar, de forma simples, como o usuário pode navegar pelas principais funcionalidades do aplicativo.
 
-#### Fluxo geral de criação de tarefa
-
-```mermaid
-sequenceDiagram
-  actor Estudante
-  participant UI as Interface do App
-  participant Provider as Provider
-  participant Dominio as Regra de Tarefa
-  participant Repo as TarefaRepository
-  participant DB as SQLite
-
-  Estudante->>UI: Preenche dados da tarefa
-  UI->>Provider: Solicita criação da tarefa
-  Provider->>Dominio: Valida prazo, prioridade e matéria
-  Dominio-->>Provider: Retorna tarefa válida
-  Provider->>Repo: Salvar tarefa
-  Repo->>DB: Inserir dados no SQLite
-  DB-->>Repo: Confirma gravação
-  Repo-->>Provider: Retorna tarefa salva
-  Provider-->>UI: Atualiza lista de tarefas
-```
-
-#### Fluxo geral de organização no cronograma
+#### Fluxo básico: cadastro e organização inicial
 
 ```mermaid
-sequenceDiagram
-  actor Estudante
-  participant UI as Interface do App
-  participant Provider as Provider
-  participant Cronograma as Regra de Cronograma
-  participant Repo as CronogramaRepository
-  participant DB as SQLite
+flowchart TD
+    A([Início]) --> B[Abrir o app Focus]
+    B --> C{Estudante já possui cadastro?}
 
-  Estudante->>UI: Escolhe uma tarefa ou estudo para agendar
-  UI->>Provider: Envia dados da atividade
-  Provider->>Cronograma: Cria atividade no cronograma
-  Cronograma-->>Provider: Retorna atividade planejada
-  Provider->>Repo: Salvar atividade
-  Repo->>DB: Gravar no SQLite
-  DB-->>Repo: Confirma gravação
-  Repo-->>Provider: Retorna cronograma atualizado
-  Provider-->>UI: Exibe atividade na agenda
+    C -- Não --> D[Cadastrar dados básicos]
+    D --> E[Informar nome, e-mail, curso e semestre]
+    E --> F[Definir meta diária e turno preferido]
+
+    C -- Sim --> G[Acessar tela inicial]
+    F --> G
+
+    G --> H{Deseja cadastrar uma matéria?}
+    H -- Sim --> I[Adicionar matéria]
+    I --> J[Informar nome, professor, cor e carga horária]
+    J --> K[Salvar matéria]
+    H -- Não --> L[Continuar usando o app]
+
+    K --> L
+    L --> M([Fim])
 ```
 
-#### Fluxo geral de sessão de estudo
+#### Fluxo básico: criação de tarefa
 
 ```mermaid
-sequenceDiagram
-  actor Estudante
-  participant UI as Interface do App
-  participant Provider as Provider
-  participant Sessao as Regra de Sessão de Estudo
-  participant Repo as SessaoRepository
-  participant DB as SQLite
+flowchart TD
+    A([Início]) --> B[Acessar tela de tarefas]
+    B --> C[Clicar em nova tarefa]
+    C --> D[Informar título, descrição, prazo e prioridade]
+    D --> E{A tarefa está ligada a uma matéria?}
 
-  Estudante->>UI: Inicia uma sessão de estudo
-  UI->>Provider: Solicita início da sessão
-  Provider->>Sessao: Iniciar contagem de tempo
-  Sessao-->>Provider: Sessão em andamento
+    E -- Sim --> F[Selecionar matéria]
+    E -- Não --> G[Manter tarefa sem matéria]
 
-  Estudante->>UI: Finaliza a sessão
-  UI->>Provider: Solicita finalização
-  Provider->>Sessao: Calcula duração e ciclos
-  Sessao-->>Provider: Retorna sessão finalizada
-  Provider->>Repo: Salvar sessão
-  Repo->>DB: Gravar sessão no SQLite
-  DB-->>Repo: Confirma gravação
-  Repo-->>Provider: Retorna sessão salva
-  Provider-->>UI: Atualiza histórico da matéria
+    F --> H[Salvar tarefa]
+    G --> H
+
+    H --> I{Deseja adicionar lembrete?}
+    I -- Sim --> J[Definir data e horário do lembrete]
+    J --> K[Salvar lembrete]
+    I -- Não --> L[Exibir tarefa na lista]
+
+    K --> L
+    L --> M([Fim])
 ```
 
-Esses fluxos seguem a lógica da arquitetura em camadas: a interface recebe a ação do estudante, o Provider coordena o estado da aplicação, as regras de domínio validam ou processam a ação, os repositórios acessam os dados e o SQLite armazena as informações localmente.
+#### Fluxo básico: organização no cronograma
+
+```mermaid
+flowchart TD
+    A([Início]) --> B[Acessar cronograma]
+    B --> C[Clicar em adicionar atividade]
+    C --> D{Tipo de atividade}
+
+    D -- Tarefa --> E[Selecionar tarefa existente]
+    D -- Estudo --> F[Selecionar matéria para estudar]
+    D -- Sessão de estudo --> G[Planejar sessão de foco]
+
+    E --> H[Definir data e horário]
+    F --> H
+    G --> H
+
+    H --> I{Horário está disponível?}
+    I -- Sim --> J[Salvar atividade no cronograma]
+    I -- Não --> K[Escolher outro horário]
+
+    K --> H
+    J --> L[Exibir atividade na agenda]
+    L --> M([Fim])
+```
+
+#### Fluxo básico: sessão de estudo
+
+```mermaid
+flowchart TD
+    A([Início]) --> B[Acessar tela de sessão de estudo]
+    B --> C{Deseja associar a uma matéria?}
+
+    C -- Sim --> D[Selecionar matéria]
+    C -- Não --> E[Iniciar sessão livre]
+
+    D --> F[Iniciar sessão de estudo]
+    E --> F
+
+    F --> G[Contador de tempo em andamento]
+    G --> H{Ciclo concluído?}
+
+    H -- Não --> G
+    H -- Sim --> I[Registrar ciclo]
+
+    I --> J{Deseja continuar estudando?}
+    J -- Sim --> G
+    J -- Não --> K[Finalizar sessão]
+
+    K --> L[Salvar duração e ciclos concluídos]
+    L --> M([Fim])
+```
+
+#### Fluxo básico: uso de lembretes
+
+```mermaid
+flowchart TD
+    A([Início]) --> B[Acessar tarefa ou atividade planejada]
+    B --> C{Deseja criar lembrete?}
+
+    C -- Não --> D[Manter sem lembrete]
+    C -- Sim --> E[Informar mensagem, data e horário]
+
+    E --> F[Salvar lembrete]
+    F --> G{Chegou a data e horário?}
+
+    G -- Não --> H[Lembrete permanece ativo]
+    G -- Sim --> I[Exibir alerta ao estudante]
+
+    H --> J([Fim])
+    I --> J
+    D --> J
+```
+
+Esses fluxos representam a usabilidade básica do Focus. Eles mostram as principais decisões do estudante dentro do app, como cadastrar matérias, criar tarefas, organizar o cronograma, iniciar sessões de estudo e configurar lembretes.
 
 ### 1.3 Arquitetura em camadas
 
