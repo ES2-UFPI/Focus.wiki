@@ -2,27 +2,131 @@
 
 ## 1. Visão Geral
 
-O Focus surge a partir de um problema bem comum na vida acadêmica: cada informação acaba ficando em um lugar diferente. Tarefas, horários, lembretes e planejamento acabam dispersos em vários aplicativos.
+O Focus surge a partir de um problema comum na vida acadêmica: cada informação acaba ficando em um lugar diferente. Tarefas, horários, lembretes e planejamento muitas vezes ficam dispersos em vários aplicativos ou anotações.
 
-A proposta do sistema é centralizar tudo em um único app mobile, ajudando o estudante a se organizar melhor, manter o foco e acompanhar o próprio desempenho.
+A proposta do sistema é centralizar essas informações em um único app mobile, ajudando o estudante a organizar tarefas, planejar horários, receber lembretes e manter sessões de foco nos estudos.
 
-### 1.1 Arquitetura em camadas
+### 1.1 Funcionalidades previstas para o MVP
 
-A estrutura do app foi separada em camadas para deixar o código mais organizado:
+Para o MVP do Focus, o sistema foi pensado com um conjunto simples de funcionalidades, priorizando organização acadêmica, planejamento e foco nos estudos. A ideia não é criar uma plataforma completa de gestão educacional, mas sim um aplicativo mobile funcional para ajudar o estudante a organizar sua rotina.
+
+Funcionalidades principais previstas:
+
+- **Cadastro do estudante**: permite registrar informações básicas, como nome, e-mail, curso, semestre atual, meta diária de estudo e turno preferido.
+
+- **Cadastro de matérias**: permite organizar tarefas e sessões de estudo por matéria ou assunto acadêmico, evitando que as atividades fiquem soltas no aplicativo.
+
+- **Gerenciamento de tarefas**: permite criar, editar, priorizar, alterar prazo e marcar tarefas como concluídas.
+
+- **Cronograma de estudos**: permite organizar tarefas, estudos e sessões em uma agenda, com data e horário definidos.
+
+- **Atividades do cronograma**: representa cada item planejado dentro do cronograma, como estudar uma matéria, fazer uma tarefa ou realizar uma sessão de estudo.
+
+- **Sessões de estudo**: permite iniciar, finalizar e registrar sessões de foco, incluindo duração e ciclos de estudo.
+
+- **Lembretes**: permite criar alertas relacionados a tarefas e atividades planejadas, ajudando o estudante a lembrar de prazos e compromissos.
+
+Funcionalidades previstas para evolução futura:
+
+- Sincronização com backend remoto
+- Uso da mesma conta em mais de um dispositivo
+- Relatórios mais detalhados de estudo
+- Notificações mais avançadas
+
+### 1.2 Fluxos básicos de uso do app
+
+Os fluxos abaixo representam formas comuns de uso do Focus pelo estudante. Eles mostram a interação entre o usuário, a interface, a camada de aplicação, as regras de domínio e o banco local.
+
+#### Fluxo geral de criação de tarefa
+
+```mermaid
+sequenceDiagram
+  actor Estudante
+  participant UI as Interface do App
+  participant Provider as Provider
+  participant Dominio as Regra de Tarefa
+  participant Repo as TarefaRepository
+  participant DB as SQLite
+
+  Estudante->>UI: Preenche dados da tarefa
+  UI->>Provider: Solicita criação da tarefa
+  Provider->>Dominio: Valida prazo, prioridade e matéria
+  Dominio-->>Provider: Retorna tarefa válida
+  Provider->>Repo: Salvar tarefa
+  Repo->>DB: Inserir dados no SQLite
+  DB-->>Repo: Confirma gravação
+  Repo-->>Provider: Retorna tarefa salva
+  Provider-->>UI: Atualiza lista de tarefas
+```
+
+#### Fluxo geral de organização no cronograma
+
+```mermaid
+sequenceDiagram
+  actor Estudante
+  participant UI as Interface do App
+  participant Provider as Provider
+  participant Cronograma as Regra de Cronograma
+  participant Repo as CronogramaRepository
+  participant DB as SQLite
+
+  Estudante->>UI: Escolhe uma tarefa ou estudo para agendar
+  UI->>Provider: Envia dados da atividade
+  Provider->>Cronograma: Cria atividade no cronograma
+  Cronograma-->>Provider: Retorna atividade planejada
+  Provider->>Repo: Salvar atividade
+  Repo->>DB: Gravar no SQLite
+  DB-->>Repo: Confirma gravação
+  Repo-->>Provider: Retorna cronograma atualizado
+  Provider-->>UI: Exibe atividade na agenda
+```
+
+#### Fluxo geral de sessão de estudo
+
+```mermaid
+sequenceDiagram
+  actor Estudante
+  participant UI as Interface do App
+  participant Provider as Provider
+  participant Sessao as Regra de Sessão de Estudo
+  participant Repo as SessaoRepository
+  participant DB as SQLite
+
+  Estudante->>UI: Inicia uma sessão de estudo
+  UI->>Provider: Solicita início da sessão
+  Provider->>Sessao: Iniciar contagem de tempo
+  Sessao-->>Provider: Sessão em andamento
+
+  Estudante->>UI: Finaliza a sessão
+  UI->>Provider: Solicita finalização
+  Provider->>Sessao: Calcula duração e ciclos
+  Sessao-->>Provider: Retorna sessão finalizada
+  Provider->>Repo: Salvar sessão
+  Repo->>DB: Gravar sessão no SQLite
+  DB-->>Repo: Confirma gravação
+  Repo-->>Provider: Retorna sessão salva
+  Provider-->>UI: Atualiza histórico da matéria
+```
+
+Esses fluxos seguem a lógica da arquitetura em camadas: a interface recebe a ação do estudante, o Provider coordena o estado da aplicação, as regras de domínio validam ou processam a ação, os repositórios acessam os dados e o SQLite armazena as informações localmente.
+
+### 1.3 Arquitetura em camadas
+
+A estrutura do app foi separada em camadas para deixar o código mais organizado.
 
 Padrão arquitetural adotado: arquitetura em camadas.
 
 Adaptação feita no Focus: como o MVP é local, todas as camadas rodam no próprio app mobile. Mesmo assim, cada uma tem um papel bem definido para não misturar responsabilidades.
 
-Visão top-down adotada: Focus App -> camadas -> módulos de domínio (Usuário, Tarefas, Cronograma, Sessões, Lembretes, Desempenho e Disciplinas).
+Visão top-down adotada: Focus App -> camadas -> módulos de domínio (Estudante, Matérias, Tarefas, Cronograma, Atividades do Cronograma, Sessões de Estudo e Lembretes).
 
-- Apresentação (UI): telas Flutter, componentes visuais e interação com o usuário.
-- Aplicação (estado e controle): organiza o fluxo da interface, controla estado com Provider e coordena as ações da tela.
-- Domínio (regras de negócio): concentra regras do sistema, como lógica de tarefas, cronograma, pomodoro, lembretes e progresso.
-- Dados (repositórios): fornece acesso aos dados de forma padronizada, sem expor detalhes do banco para as camadas de cima.
-- Infraestrutura (SQLite): implementa a persistência local usando sqflite sobre o banco SQLite.
+- **Apresentação (UI)**: telas Flutter, componentes visuais e interação com o usuário.
+- **Aplicação (estado e controle)**: organiza o fluxo da interface, controla estado com Provider e coordena as ações da tela.
+- **Domínio (regras de negócio)**: concentra regras do sistema, como lógica de tarefas, cronograma, sessões de estudo, lembretes e matérias.
+- **Dados (repositórios)**: fornece acesso aos dados de forma padronizada, sem expor detalhes do banco para as camadas de cima.
+- **Infraestrutura (SQLite)**: implementa a persistência local usando sqflite sobre o banco SQLite.
 
-#### Diagrama de camadas (visão básica)
+#### Diagrama de camadas
 
 ```mermaid
 flowchart TB
@@ -38,30 +142,31 @@ flowchart TB
   DATA <--> INFRA
 ```
 
-Essa separação deixa o código mais previsível, facilita manutenção e prepara o projeto para evoluir depois (ex.: backend remoto).
+Essa separação deixa o código mais previsível, facilita manutenção e prepara o projeto para evoluir depois, por exemplo, com a adição de um backend remoto.
 
-### 1.2 Como os módulos se comunicam
+### 1.4 Como os módulos se comunicam
 
-Fluxo básico:
+Fluxo básico de comunicação entre as camadas:
 
-1. A tela recebe ação do usuário
-2. A camada de aplicação (Provider e controle) atualiza estado e decide qual ação executar
-3. A camada de domínio aplica as regras de negócio
-4. A camada de dados (repositórios) faz leitura e escrita
-5. A infraestrutura persiste no SQLite e o resultado retorna até a UI
+1. A tela recebe uma ação do usuário
+2. A camada de aplicação, usando Provider, atualiza o estado e decide qual ação executar
+3. A camada de domínio aplica as regras de negócio necessárias
+4. A camada de dados, por meio dos repositórios, faz leitura e escrita
+5. A infraestrutura persiste os dados no SQLite
+6. O resultado retorna até a interface, que é atualizada para o usuário
 
 Esse fluxo ajuda a manter o código mais organizado e facilita futuras alterações no sistema.
 
-Regras de comunicação entre módulos (visão top-down):
+Regras de comunicação entre módulos:
 
-- A UI não chama banco diretamente; toda ação passa pela camada de aplicação.
-- A camada de aplicação orquestra os módulos de domínio (Tarefas, Cronograma, Sessões, Lembretes, Desempenho e Disciplinas).
+- A UI não chama o banco de dados diretamente; toda ação passa pela camada de aplicação.
+- A camada de aplicação orquestra os módulos de domínio, como Estudante, Matérias, Tarefas, Cronograma, Atividades do Cronograma, Sessões de Estudo e Lembretes.
 - Comunicação entre módulos de domínio acontece por regra de negócio, sem dependência direta da infraestrutura.
 - Cada módulo usa seu repositório para persistência, mantendo isolamento de responsabilidades.
-- Comunicação com sistema externo fica desacoplada e opcional (sincronização futura com backend).
-- Quando houver integração externa, ela é acionada pela camada de aplicação, e não diretamente pela UI ou pelo banco.
+- Comunicação com sistema externo fica desacoplada e opcional, pensando em uma possível sincronização futura com backend.
+- Quando houver integração externa, ela será acionada pela camada de aplicação, e não diretamente pela UI ou pelo banco.
 
-### 1.3 Bibliotecas de terceiros e comunicação externa
+### 1.5 Bibliotecas de terceiros e comunicação externa
 
 As tecnologias escolhidas para o Focus foram pensadas para um MVP mobile simples, funcional e com persistência local. Como o objetivo inicial é que o aplicativo funcione no próprio celular, sem depender obrigatoriamente de internet ou servidor externo, foram escolhidas ferramentas adequadas ao desenvolvimento mobile com armazenamento local.
 
@@ -84,6 +189,7 @@ Comunicação com outros sistemas:
 - No MVP atual, o app funciona sem comunicação obrigatória com sistemas externos.
 - Os dados são armazenados localmente no dispositivo usando SQLite.
 - A arquitetura já deixa previsto um backend REST futuro para sincronização entre dispositivos.
+
 
 ## 2. Organização dos Módulos
 
@@ -290,29 +396,6 @@ Funcionalidades principais:
 - Associação de lembretes a tarefas
 - Apoio ao cronograma, avisando o estudante sobre atividades importantes
 
-#### Diagrama de sequência (sessão de estudo)
-
-```mermaid
-sequenceDiagram
-  actor Estudante
-  participant Tela as TelaSessao
-  participant Provider as SessaoProvider
-  participant Servico as PomodoroService
-  participant RepoSessao as SessaoRepository
-  participant RepoProg as DesempenhoRepository
-
-  Estudante->>Tela: Iniciar sessão
-  Tela->>Provider: startSession(disciplina)
-  Provider->>Servico: iniciarPomodoro()
-
-  loop A cada ciclo concluído
-    Servico-->>Provider: cicloConcluido(minutos)
-    Provider->>RepoSessao: salvarSessao(...)
-    Provider->>RepoProg: salvarProgresso(...)
-  end
-
-  Provider-->>Tela: atualizar histórico e métricas
-```
 
 ## 4. Diagrama de Implantação
 
