@@ -61,53 +61,75 @@ flowchart TD
     L --> M([Fim])
 ```
 
-#### Fluxo básico: criação de tarefa
+#### Fluxo básico: criação de tarefa dentro de uma matéria
 
 ```mermaid
 flowchart TD
-    A([Início]) --> B[Acessar tela de tarefas]
-    B --> C[Clicar em nova tarefa]
-    C --> D[Informar título, descrição, prazo e prioridade]
-    D --> E{A tarefa está ligada a uma matéria?}
+    A([Início]) --> B[Acessar tela de matérias]
+    B --> C{Matéria já cadastrada?}
 
-    E -- Sim --> F[Selecionar matéria]
-    E -- Não --> G[Manter tarefa sem matéria]
+    C -- Não --> D[Cadastrar nova matéria]
+    D --> E[Informar dados da matéria]
+    E --> F[Salvar matéria]
 
-    F --> H[Salvar tarefa]
-    G --> H
+    C -- Sim --> G[Selecionar matéria]
+    F --> G
 
-    H --> I{Deseja adicionar lembrete?}
-    I -- Sim --> J[Definir data e horário do lembrete]
-    J --> K[Salvar lembrete]
-    I -- Não --> L[Exibir tarefa na lista]
+    G --> H[Acessar detalhes da matéria]
+    H --> I[Clicar em nova tarefa]
 
-    K --> L
-    L --> M([Fim])
+    I --> J[Informar título, descrição, prazo e prioridade]
+    J --> K[Salvar tarefa na matéria]
+
+    K --> L{Deseja adicionar lembrete?}
+    L -- Sim --> M[Definir data e horário do lembrete]
+    M --> N[Salvar lembrete vinculado à tarefa]
+
+    L -- Não --> O[Exibir tarefa na lista da matéria]
+    N --> O
+
+    O --> P{Deseja adicionar ao cronograma?}
+    P -- Sim --> Q[Definir data e horário da atividade]
+    Q --> R[Salvar atividade no cronograma]
+
+    P -- Não --> S[Manter apenas na matéria]
+    R --> T([Fim])
+    S --> T
 ```
 
-#### Fluxo básico: organização no cronograma
+#### Fluxo básico: visualização global no cronograma
 
 ```mermaid
 flowchart TD
     A([Início]) --> B[Acessar cronograma]
-    B --> C[Clicar em adicionar atividade]
-    C --> D{Tipo de atividade}
+    B --> C[Carregar tarefas e sessões planejadas]
+    C --> D{Aplicar filtro?}
 
-    D -- Tarefa --> E[Selecionar tarefa existente]
-    D -- Estudo --> F[Selecionar matéria para estudar]
-    D -- Sessão de estudo --> G[Planejar sessão de foco]
+    D -- Tarefas --> E[Exibir apenas tarefas]
+    D -- Sessões de estudo --> F[Exibir apenas sessões]
+    D -- Ambos --> G[Exibir tarefas e sessões]
+    D -- Não --> G
 
-    E --> H[Definir data e horário]
+    E --> H[Visualizar atividades no calendário]
     F --> H
     G --> H
 
-    H --> I{Horário está disponível?}
-    I -- Sim --> J[Salvar atividade no cronograma]
-    I -- Não --> K[Escolher outro horário]
+    H --> I{Deseja alterar alguma atividade?}
+    I -- Não --> J([Fim])
 
-    K --> H
-    J --> L[Exibir atividade na agenda]
-    L --> M([Fim])
+    I -- Sim --> K[Selecionar atividade]
+    K --> L{Tipo de alteração}
+
+    L -- Reagendar --> M[Escolher nova data e horário]
+    L -- Concluir --> N[Marcar atividade como concluída]
+    L -- Remover --> O[Remover atividade do cronograma]
+
+    M --> P[Salvar alteração]
+    N --> P
+    O --> P
+
+    P --> Q[Atualizar visualização do cronograma]
+    Q --> J
 ```
 
 #### Fluxo básico: sessão de estudo
@@ -158,7 +180,8 @@ flowchart TD
     D --> J
 ```
 
-Esses fluxos representam a usabilidade básica do Focus. Eles mostram as principais decisões do estudante dentro do app, como cadastrar matérias, criar tarefas, organizar o cronograma, iniciar sessões de estudo e configurar lembretes.
+Esses fluxos representam a usabilidade básica do Focus. A organização principal parte das matérias, pois é dentro delas que o estudante acompanha tarefas e sessões de estudo relacionadas a cada assunto. O cronograma funciona como uma visão global do planejamento, permitindo visualizar tarefas e sessões em um calendário, aplicar filtros e realizar alterações pontuais.
+
 
 ### 1.3 Arquitetura em camadas
 
