@@ -314,46 +314,6 @@ sequenceDiagram
   Provider-->>Tela: atualizar histórico e métricas
 ```
 
-### 3.4 Usuário
-
-Esse módulo concentra os dados do estudante e suas preferências de uso.
-
-Funcionalidades principais:
-
-- Cadastro/edição de informações básicas (nome, curso, semestre)
-- Configurações de rotina de estudo (duração de ciclo, metas)
-- Preferências de notificação
-
-### 3.5 Lembretes
-
-Esse módulo garante que prazos importantes não passem batidos.
-
-Funcionalidades principais:
-
-- Alertas de tarefas próximas do vencimento
-- Lembretes de prova e revisão
-- Agendamento de notificações com base no cronograma
-
-### 3.6 Desempenho
-
-Aqui fica a parte de acompanhamento da evolução do estudante.
-
-Funcionalidades principais:
-
-- Histórico de sessões de estudo
-- Consolidação de minutos estudados por disciplina
-- Indicadores de progresso por período
-
-### 3.7 Disciplinas
-
-Esse módulo organiza a estrutura acadêmica para apoiar o planejamento.
-
-Funcionalidades principais:
-
-- Cadastro e organização das matérias
-- Visualização de pré-requisitos e fluxo de disciplinas
-- Suporte aos ciclos de revisão por matéria
-
 ## 4. Padrões de Projeto
 
 ### 4.1 Singleton (banco de dados)
