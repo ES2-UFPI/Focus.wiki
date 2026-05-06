@@ -314,9 +314,9 @@ sequenceDiagram
   Provider-->>Tela: atualizar histórico e métricas
 ```
 
-## 5. Diagrama de Implantação
+## 4. Diagrama de Implantação
 
-### 5.1 Estrutura atual (MVP) e evolução futura
+### 4.1 Estrutura atual (MVP) e evolução futura
 
 ```mermaid
 flowchart LR
@@ -336,7 +336,7 @@ flowchart LR
     API --> CLOUD
 ```
 
-### 5.2 Explicação
+### 4.2 Explicação
 
 Hoje o app funciona 100% local no celular, o que atende bem ao MVP. Com isso, mesmo sem internet o estudante continua usando tarefas, cronograma, pomodoro e histórico.
 
@@ -349,7 +349,7 @@ Relação com requisitos não funcionais:
 - simplicidade de implantação: sem dependência de infraestrutura externa no MVP
 - evolutividade: arquitetura preparada para incluir API e banco em nuvem depois
 
-## 6. Definição Tecnológica
+## 5. Definição Tecnológica
 
 | Camada | Tecnologia | Justificativa |
 |---|---|---|
@@ -360,19 +360,15 @@ Relação com requisitos não funcionais:
 | Acesso ao banco | sqflite | Biblioteca consolidada para SQLite no Flutter |
 | Datas e formatação | intl | Facilita formatação de data/hora e localização |
 
-## 7. Conclusão
+## 6. Conclusão
 
 A arquitetura proposta atende bem ao objetivo do Focus, pois organiza o sistema em partes bem definidas e facilita a manutenção.
 
 Além disso, mesmo sendo um MVP local, o sistema já foi pensado para evoluir no futuro, permitindo integração com um backend sem grandes mudanças na estrutura atual.
 
-## 8. Grupo
+## 7. Grupo
 
 Caio Victor Ferreira do Nascimento  
 Samuel Furtado Fortes  
 Vinicius de Jesus Brito Nunes  
 Diogo de Oliveira Ribeiro Brito
-
-## 9. Link final
-
-https://github.com/ES2-UFPI/Focus/wiki/Arquitetura%E2%80%90do%E2%80%90Software
