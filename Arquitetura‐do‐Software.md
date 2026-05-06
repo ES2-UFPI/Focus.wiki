@@ -314,20 +314,6 @@ sequenceDiagram
   Provider-->>Tela: atualizar histórico e métricas
 ```
 
-## 4. Padrões de Projeto
-
-### 4.1 Singleton (banco de dados)
-
-A conexão com SQLite fica em uma única instância (ex: DatabaseSingleton). Isso evita abrir várias conexões sem necessidade e deixa o acesso mais seguro no app inteiro.
-
-Cenário no Focus: quando qualquer módulo (tarefas, cronograma, desempenho) precisa salvar ou ler dados, todos passam pela mesma instância de banco.
-
-### 4.2 Factory (criação de entidades)
-
-A criação de objetos como Tarefa, Disciplina e Sessão pode ficar em uma fábrica (EntityFactory). Isso ajuda a manter um padrão na criação dos objetos e evita repetir a mesma lógica em vários pontos do código.
-
-Cenário no Focus: ao criar uma nova tarefa ou sessão de estudo, a factory aplica valores padrão (status inicial, timestamps, campos obrigatórios) antes de persistir.
-
 ## 5. Diagrama de Implantação
 
 ### 5.1 Estrutura atual (MVP) e evolução futura
