@@ -149,12 +149,6 @@ O Focus utiliza uma arquitetura em camadas para separar responsabilidades e deix
 
 Como o MVP funciona localmente, todas as camadas rodam dentro do próprio app mobile. Mesmo assim, cada uma possui um papel específico.
 
-Visão top-down adotada:
-
-Focus App -> camadas -> módulos de domínio  
-(Estudante, Matérias, Tarefas, Cronograma, Atividades do Cronograma, Sessões de Estudo e Lembretes)
-
-Camadas principais:
 
 - **Apresentação (UI)**: telas Flutter, componentes visuais e interação com o usuário.
 - **Aplicação (estado e controle)**: coordena as ações da interface e controla estado com Provider.
@@ -182,15 +176,6 @@ flowchart TB
   APP --> VIEW
 ```
 
-Fluxo básico entre as camadas:
-
-1. O estudante realiza uma ação na interface
-2. A camada de aplicação recebe a ação e atualiza o estado
-3. A camada de domínio aplica as regras necessárias
-4. A camada de dados acessa ou salva informações
-5. O SQLite armazena os dados localmente
-6. A interface é atualizada para o usuário
-
 Regras de comunicação:
 
 - A interface não acessa o banco diretamente.
@@ -212,7 +197,6 @@ As tecnologias escolhidas foram pensadas para um MVP mobile simples, funcional e
 | sqflite | Biblioteca que permite o Flutter acessar o SQLite |
 | intl | Biblioteca usada para formatar datas e horários |
 
-No MVP atual, o Focus não depende de comunicação obrigatória com sistemas externos. Os dados são armazenados localmente no dispositivo. A arquitetura, porém, permite uma futura integração com backend REST para sincronização entre dispositivos.
 
 ## 2. Organização dos Módulos
 
