@@ -145,44 +145,33 @@ Esses fluxos representam a usabilidade básica do Focus. A organização princip
 
 ### 1.3 Arquitetura em camadas
 
-O Focus utiliza uma arquitetura em camadas para separar responsabilidades e deixar o código mais organizado.
+O Focus utiliza uma arquitetura em camadas para separar melhor as responsabilidades do sistema. Mesmo sendo um MVP local, essa organização ajuda a manter o código mais simples de entender, testar e modificar.
 
-Como o MVP funciona localmente, todas as camadas rodam dentro do próprio app mobile. Mesmo assim, cada uma possui um papel específico.
+As camadas principais são:
 
-
-- **Apresentação (UI)**: telas Flutter, componentes visuais e interação com o usuário.
-- **Aplicação (estado e controle)**: coordena as ações da interface e controla estado com Provider.
-- **Domínio (regras de negócio)**: concentra as regras de tarefas, matérias, cronograma, sessões de estudo e lembretes.
-- **Dados (repositórios)**: fornece acesso aos dados sem expor detalhes do banco para as camadas superiores.
-- **Infraestrutura (SQLite)**: implementa a persistência local usando SQLite por meio da biblioteca sqflite.
+- **Interface**: telas e componentes visuais feitos em Flutter.
+- **Aplicação**: controle de estado e fluxo das ações usando Provider.
+- **Domínio**: regras principais do app, como tarefas, matérias, cronograma, sessões de estudo e lembretes.
+- **Dados**: repositórios responsáveis por salvar e buscar informações.
+- **Banco local**: armazenamento dos dados no SQLite.
 
 #### Diagrama de camadas
 
 ```mermaid
 flowchart TB
-  VIEW[Apresentação - UI]
-  APP[Aplicação - Provider]
-  BIZ[Domínio - Regras de negócio]
-  DATA[Dados - Repositórios]
-  INFRA[Infraestrutura - SQLite]
+  UI[Interface]
+  APP[Aplicação]
+  DOM[Domínio]
+  DATA[Dados]
+  DB[(SQLite)]
 
-  VIEW --> APP
-  APP --> BIZ
-  BIZ --> DATA
-  DATA --> INFRA
-  INFRA --> DATA
-  DATA --> BIZ
-  BIZ --> APP
-  APP --> VIEW
+  UI --> APP
+  APP --> DOM
+  DOM --> DATA
+  DATA --> DB
 ```
 
-Regras de comunicação:
-
-- A interface não acessa o banco diretamente.
-- As ações passam pela camada de aplicação.
-- As regras principais ficam na camada de domínio.
-- Os repositórios fazem a ponte com o banco de dados.
-- A integração com backend fica prevista apenas como evolução futura.
+A interface não acessa o banco diretamente. As ações passam pela aplicação, seguem para as regras de domínio e só depois chegam aos repositórios e ao SQLite. Isso evita misturar tela, regra de negócio e persistência no mesmo lugar.
 
 ### 1.4 Tecnologias utilizadas
 
