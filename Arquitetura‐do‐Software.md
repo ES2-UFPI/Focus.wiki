@@ -267,12 +267,6 @@ A criação de objetos como Tarefa, Disciplina e Sessão pode ficar em uma fábr
 
 Cenário no Focus: ao criar uma nova tarefa ou sessão de estudo, a factory aplica valores padrão (status inicial, timestamps, campos obrigatórios) antes de persistir.
 
-### 4.3 Repository (acesso a dados)
-
-Os repositórios fazem a ponte entre regra de negócio e banco. Assim, a UI não precisa saber como o dado foi salvo. Isso facilita mudanças futuras, como trocar a persistência local por uma integração com backend.
-
-Cenário no Focus: o Provider de tarefas chama o TarefaRepository para listar, salvar e atualizar tarefas, sem conhecer detalhes de SQLite.
-
 ## 5. Diagrama de Implantação
 
 ### 5.1 Estrutura atual (MVP) e evolução futura
