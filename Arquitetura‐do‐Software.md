@@ -88,7 +88,7 @@ Comunicação com outros sistemas:
 | Disciplinas | Organiza matérias, pré-requisitos e revisões |
 
 ### 2.1 Diagrama de classes (entidades principais)
-
+```Mermaid
 classDiagram
     class Estudante {
       +int id
@@ -184,6 +184,8 @@ classDiagram
     AtividadeCronograma "0..1" --> "1" SessaoEstudo
 
     Tarefa "1" --> "0..*" Lembrete
+
+```
 
 ## 3. Detalhamento dos Módulos
 
