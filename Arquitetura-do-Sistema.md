@@ -4,7 +4,7 @@
 
 A arquitetura do Focus foi organizada em camadas, seguindo uma visão top-down da aplicação. Essa organização parte da interface usada pelo estudante e vai até os mecanismos responsáveis por armazenar, buscar e sincronizar os dados do sistema.
 
-O objetivo dessa divisão é separar responsabilidades. Assim, a interface não fica misturada com regras de negócio, e as regras do sistema não dependem diretamente de detalhes técnicos como banco de dados, API ou serviços externos.
+O padrão arquitetural adotado é a **arquitetura em camadas**, separando apresentação, aplicação, domínio, dados e infraestrutura. Essa divisão evita que a interface fique misturada com regras de negócio e impede que o domínio dependa diretamente de detalhes técnicos como banco de dados, API ou serviços externos.
 
 ```mermaid
 flowchart TB
@@ -23,8 +23,6 @@ flowchart TB
 O Focus é um aplicativo de planejamento e acompanhamento de estudos voltado a melhorar a rotina e a performance do estudante. Dentro dessa arquitetura, cada camada possui uma função específica para permitir que o sistema organize tarefas, sessões de estudo, metas, desempenho e grupos de forma estruturada.
 
 Essa separação também facilita a evolução do sistema. Por exemplo, o armazenamento pode começar com cache local e depois se integrar a um backend remoto sem que a interface precise ser completamente reescrita.
-
-O padrão arquitetural adotado é a **arquitetura em camadas**. Esse padrão foi adaptado ao contexto do Focus para separar interface, controle de fluxo, regras de negócio, acesso a dados e infraestrutura técnica.
 
 ## 2. Camada de Apresentação
 
@@ -147,13 +145,3 @@ Na comunicação remota, o sistema utiliza uma API REST para conectar o aplicati
 O sistema também pode utilizar um serviço externo de notificações push. Esse serviço permite enviar lembretes diretamente ao celular do estudante, mesmo quando o aplicativo não está aberto.
 
 Esses recursos externos não fazem parte das regras centrais do domínio. Eles são tratados como detalhes de infraestrutura e devem ser acessados somente pelas camadas adequadas.
-
-## 10. Padrão Arquitetural Adotado
-
-O padrão arquitetural adotado no Focus é a **arquitetura em camadas**.
-
-Esse padrão separa a aplicação em partes com responsabilidades diferentes: apresentação, aplicação, domínio, dados e infraestrutura. Com isso, a interface não acessa diretamente o banco de dados, o domínio não depende de detalhes técnicos e a infraestrutura fica isolada das regras principais do sistema.
-
-No Focus, essa arquitetura foi adaptada para permitir tanto funcionamento local quanto integração com backend remoto. O aplicativo pode utilizar cache local para melhorar desempenho, enquanto o backend remoto atende funcionalidades que dependem de conta, sincronização, grupos de estudo, metas coletivas e ranking.
-
-Essa escolha também facilita a manutenção e evolução do sistema. Caso uma tecnologia seja trocada, como o banco remoto ou o serviço de notificações, a alteração tende a ficar concentrada na camada de infraestrutura e nos repositórios, reduzindo impacto nas telas e nas regras de domínio.
