@@ -122,22 +122,3 @@ Essa implantação foi definida para atender aos requisitos funcionais e não fu
 | Desempenho local | O SQLite local pode manter cache e reduzir consultas repetidas ao backend |
 | Uso offline parcial | Algumas informações podem ser consultadas ou registradas temporariamente no dispositivo |
 | Segurança dos dados remotos | O aplicativo não acessa diretamente o banco remoto; a comunicação passa pelo backend |
-
-## 7. Justificativa da Implantação
-
-A presença do backend remoto é necessária porque o Focus não funciona apenas como um aplicativo individual local. Ele possui conta real, sincronização entre dispositivos, grupos de estudo, metas coletivas e ranking de participação.
-
-Essas funcionalidades exigem dados compartilhados entre usuários. Por isso, não seria adequado manter toda a aplicação apenas com SQLite local no celular.
-
-Ao mesmo tempo, o SQLite continua útil como cache local e apoio ao uso offline parcial. Assim, o aplicativo pode manter uma boa experiência no dispositivo, enquanto o backend garante sincronização, colaboração e recuperação dos dados.
-
-O serviço de notificações push também é importante porque permite lembrar o estudante sobre tarefas, provas, sessões planejadas e eventos de grupo mesmo quando o aplicativo não está aberto.
-
-```mermaid
-flowchart TD
-    A[Dados individuais simples] --> B[Podem usar cache local]
-    C[Dados compartilhados] --> D[Precisam do backend]
-    E[Grupos, metas coletivas e ranking] --> D
-    F[Conta e sincronização] --> D
-    G[Lembretes e avisos importantes] --> H[Serviço de notificações push]
-```
