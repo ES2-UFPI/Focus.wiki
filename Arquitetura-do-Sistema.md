@@ -78,6 +78,10 @@ A existência dessa camada também permite justificar melhor a evolução do Foc
 
 Além da divisão em camadas, o Focus também é organizado em módulos funcionais. Esses módulos representam agrupamentos de responsabilidades do sistema, não classes individuais.
 
+Um módulo é uma área funcional do sistema, ou seja, uma parte responsável por agrupar funcionalidades relacionadas. Por exemplo, o módulo Acadêmico reúne funcionalidades ligadas a matérias, tarefas acadêmicas e provas. Já o módulo de Sessões de Estudo reúne funcionalidades ligadas ao planejamento, execução e registro das sessões.
+
+De forma geral, a diferença é: **camada** representa um nível arquitetural do sistema; **módulo** representa uma área funcional do sistema; e **classe** representa um objeto ou conceito do domínio.
+
 Os módulos ajudam a dividir o sistema por áreas de funcionamento. Dessa forma, a arquitetura fica mais clara e cada parte do sistema possui uma responsabilidade bem definida.
 
 | Módulo / Subsistema | Responsabilidade geral |
