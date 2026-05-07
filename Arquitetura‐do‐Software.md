@@ -2,204 +2,236 @@
 
 ## 1. Visão Geral
 
-O Focus surge a partir de um problema comum na vida acadêmica: tarefas, horários, lembretes e planejamento muitas vezes ficam espalhados em vários aplicativos ou anotações.
+O Focus é um aplicativo de planejamento e acompanhamento de estudos voltado a melhorar a rotina e a performance do estudante. Ele permite organizar tarefas, planejar sessões de estudo, registrar tempo estudado e acompanhar resultados individuais ou em grupos de estudo.
 
-A proposta do sistema é centralizar essas informações em um único app mobile, ajudando o estudante a organizar matérias, tarefas, sessões de estudo, lembretes e cronograma.
+A proposta do sistema não é apenas funcionar como uma agenda de tarefas. O objetivo é apoiar o estudante em três pontos principais:
 
-### 1.1 Funcionalidades do MVP
+- planejamento da rotina de estudos;
+- execução e registro das sessões de estudo;
+- acompanhamento da performance individual e coletiva.
 
-Para o MVP, o Focus foi pensado como um aplicativo simples e funcional, voltado para organização acadêmica e foco nos estudos.
+O estudante pode utilizar o Focus de forma individual ou participar de grupos de estudo vinculados a matérias. Dessa forma, o sistema atende tanto quem deseja organizar a própria rotina quanto quem estuda de forma colaborativa.
 
-Funcionalidades principais:
+### 1.1 Funcionalidades principais
 
-- **Cadastro do estudante**: registro de dados básicos, como nome, e-mail, curso, semestre atual, meta diária de estudo e turno preferido.
-- **Cadastro de matérias**: organização das tarefas e sessões de estudo por matéria ou assunto.
-- **Gerenciamento de tarefas**: criação, edição, priorização, alteração de prazo e conclusão de tarefas.
-- **Sessões de estudo**: controle de períodos de foco, duração e ciclos de estudo.
-- **Cronograma**: visualização global das tarefas e sessões planejadas, com filtros e alterações pontuais.
-- **Lembretes**: alertas relacionados a tarefas e atividades importantes.
+As principais funcionalidades consideradas na arquitetura proposta são:
 
-Funcionalidades previstas para evolução futura:
+- organização de matérias estudadas pelo usuário;
+- registro de tarefas acadêmicas, como trabalhos, listas, seminários e entregas;
+- registro de provas vinculadas às matérias;
+- planejamento manual de sessões de estudo;
+- cronometragem e registro de sessões realizadas;
+- preenchimento de objetivos, observações ou checklist dentro de uma sessão de estudo;
+- definição de metas individuais gerais ou por matéria;
+- acompanhamento de indicadores de performance, como tempo estudado, frequência, sessões concluídas e tarefas entregues no prazo;
+- participação em grupos de estudo vinculados a matérias;
+- metas coletivas e ranking gamificado dentro dos grupos;
+- lembretes manuais ou automáticos para tarefas, provas e sessões planejadas;
+- sincronização de dados entre dispositivos e participantes dos grupos.
 
-- Sincronização com backend remoto
-- Uso da mesma conta em mais de um dispositivo
-- Relatórios mais detalhados de estudo
-- Notificações mais avançadas
+### 1.2 Organização top-down
 
-### 1.2 Fluxos básicos de uso do app
-
-Os fluxos abaixo representam situações comuns de uso do Focus pelo estudante. A ideia é mostrar, de forma simples, como o usuário interage com as principais funcionalidades do aplicativo.
-
-#### Fluxo básico: organização inicial
-
-```mermaid
-flowchart TD
-    A([Início]) --> B[Abrir o app]
-    B --> C{Possui cadastro?}
-
-    C -- Não --> D[Cadastrar estudante]
-    D --> E[Informar dados básicos]
-    E --> F[Definir meta e turno preferido]
-
-    C -- Sim --> G[Acessar tela inicial]
-    F --> G
-
-    G --> H{Deseja cadastrar matéria?}
-    H -- Sim --> I[Cadastrar matéria]
-    H -- Não --> J[Usar app]
-
-    I --> J
-    J --> K([Fim])
-```
-
-#### Fluxo básico: criação de tarefa dentro de uma matéria
+A arquitetura do Focus foi organizada de forma top-down, partindo da aplicação como um todo até seus módulos principais.
 
 ```mermaid
 flowchart TD
-    A([Início]) --> B[Acessar matérias]
-    B --> C{Matéria cadastrada?}
-
-    C -- Não --> D[Cadastrar matéria]
-    D --> E[Selecionar matéria]
-
-    C -- Sim --> E[Selecionar matéria]
-
-    E --> F[Criar tarefa]
-    F --> G[Informar título, prazo e prioridade]
-    G --> H[Salvar tarefa na matéria]
-
-    H --> I{Adicionar lembrete?}
-    I -- Sim --> J[Definir data e horário]
-    J --> K[Salvar lembrete]
-
-    I -- Não --> L{Adicionar ao cronograma?}
-    K --> L
-
-    L -- Sim --> M[Definir data e horário]
-    M --> N[Exibir no cronograma]
-
-    L -- Não --> O[Manter apenas na matéria]
-    N --> P([Fim])
-    O --> P
+    A[Focus App] --> B[Módulo de Acesso e Perfil]
+    A --> C[Módulo Acadêmico]
+    A --> D[Módulo de Planejamento]
+    A --> E[Módulo de Sessões de Estudo]
+    A --> F[Módulo de Desempenho]
+    A --> G[Módulo de Grupos de Estudo]
+    A --> H[Módulo de Notificações]
+    A --> I[Módulo de Persistência e Sincronização]
 ```
 
-#### Fluxo básico: visualização global no cronograma
+### 1.3 Módulos principais
 
-```mermaid
-flowchart TD
-    A([Início]) --> B[Acessar cronograma]
-    B --> C[Visualizar tarefas e sessões]
-    C --> D{Aplicar filtro?}
+| Módulo | Responsabilidade |
+|---|---|
+| Acesso e Perfil | Gerencia conta, autenticação e dados básicos do estudante |
+| Acadêmico | Organiza matérias, tarefas acadêmicas e provas |
+| Planejamento | Permite planejar sessões de estudo e visualizar a rotina por dia ou semana |
+| Sessões de Estudo | Controla sessões cronometradas, registros e checklists de estudo |
+| Desempenho | Calcula indicadores individuais de estudo e progresso |
+| Grupos de Estudo | Gerencia grupos por matéria, metas coletivas e ranking |
+| Notificações | Controla lembretes manuais e automáticos |
+| Persistência e Sincronização | Gerencia backend, banco remoto, cache local e sincronização |
 
-    D -- Tarefas --> E[Mostrar tarefas]
-    D -- Sessões --> F[Mostrar sessões]
-    D -- Ambos --> G[Mostrar tudo]
-    D -- Não --> G
+### 1.4 Regras de comunicação entre módulos
 
-    E --> H{Alterar atividade?}
-    F --> H
-    G --> H
-
-    H -- Não --> I([Fim])
-    H -- Sim --> J[Selecionar atividade]
-
-    J --> K{Ação}
-    K -- Reagendar --> L[Alterar data ou horário]
-    K -- Concluir --> M[Marcar como concluída]
-    K -- Remover --> N[Remover do cronograma]
-
-    L --> O[Atualizar cronograma]
-    M --> O
-    N --> O
-    O --> I
-```
-
-#### Fluxo básico: sessão de estudo
-
-```mermaid
-flowchart TD
-    A([Início]) --> B[Acessar sessão de estudo]
-    B --> C{Associar a uma matéria?}
-
-    C -- Sim --> D[Selecionar matéria]
-    C -- Não --> E[Iniciar sessão livre]
-
-    D --> F[Iniciar sessão]
-    E --> F
-
-    F --> G[Contador em andamento]
-    G --> H{Ciclo concluído?}
-
-    H -- Não --> G
-    H -- Sim --> I[Registrar ciclo]
-
-    I --> J{Continuar estudando?}
-    J -- Sim --> G
-    J -- Não --> K[Finalizar sessão]
-
-    K --> L[Salvar duração e ciclos]
-    L --> M([Fim])
-```
-
-Esses fluxos representam a usabilidade básica do Focus. A organização principal parte das matérias, pois é dentro delas que o estudante acompanha tarefas e sessões de estudo. O cronograma funciona como uma visão global do planejamento, permitindo visualizar tarefas e sessões em um calendário, aplicar filtros e realizar alterações pontuais.
-
-### 1.3 Arquitetura em camadas
-
-O Focus utiliza uma arquitetura em camadas para separar melhor as responsabilidades do sistema. Mesmo sendo um MVP local, essa organização ajuda a manter o código mais simples de entender, testar e modificar.
-
-As camadas principais são:
-
-- **Interface**: telas e componentes visuais feitos em Flutter.
-- **Aplicação**: controle de estado e fluxo das ações usando Provider.
-- **Domínio**: regras principais do app, como tarefas, matérias, cronograma, sessões de estudo e lembretes.
-- **Dados**: repositórios responsáveis por salvar e buscar informações.
-- **Banco local**: armazenamento dos dados no SQLite.
-
-#### Diagrama de camadas
+A comunicação entre os módulos segue uma arquitetura em camadas. A interface não acessa diretamente o banco de dados. As ações do usuário passam pela aplicação, seguem para as regras de domínio e chegam aos repositórios, que cuidam da comunicação com o armazenamento local e remoto.
 
 ```mermaid
 flowchart TB
-  UI[Interface]
-  APP[Aplicação]
-  DOM[Domínio]
-  DATA[Dados]
-  DB[(SQLite)]
+    UI[Interface Flutter]
+    APP[Aplicação / Provider]
+    DOM[Domínio]
+    REPO[Repositórios]
+    LOCAL[(SQLite Local)]
+    API[Backend REST]
+    CLOUD[(Banco Remoto)]
 
-  UI --> APP
-  APP --> DOM
-  DOM --> DATA
-  DATA --> DB
+    UI --> APP
+    APP --> DOM
+    DOM --> REPO
+    REPO --> LOCAL
+    REPO --> API
+    API --> CLOUD
 ```
 
-A interface não acessa o banco diretamente. As ações passam pela aplicação, seguem para as regras de domínio e só depois chegam aos repositórios e ao SQLite. Isso evita misturar tela, regra de negócio e persistência no mesmo lugar.
+Regras principais:
 
-### 1.4 Tecnologias utilizadas
+- a interface não acessa diretamente o banco de dados;
+- a camada de aplicação controla o estado e coordena as ações do usuário;
+- o domínio concentra as regras principais do sistema;
+- os repositórios isolam o acesso aos dados;
+- o SQLite é usado como cache ou armazenamento local;
+- o backend remoto é usado para autenticação, sincronização, grupos, metas coletivas e ranking;
+- os dados de grupo precisam ser sincronizados entre os participantes.
 
-As tecnologias escolhidas foram pensadas para um MVP mobile simples, funcional e com armazenamento local.
+### 1.5 Bibliotecas e comunicação externa
+
+As principais tecnologias consideradas são:
 
 | Tecnologia | Papel no projeto |
 |---|---|
-| Flutter | Framework usado para criar a interface mobile do app |
-| Dart | Linguagem usada para implementar a lógica do aplicativo |
+| Flutter | Construção da interface mobile |
+| Dart | Linguagem de programação usada no app |
 | Provider | Gerenciamento de estado e atualização da interface |
-| SQLite | Banco de dados local usado para salvar as informações no celular |
-| sqflite | Biblioteca que permite o Flutter acessar o SQLite |
-| intl | Biblioteca usada para formatar datas e horários |
+| SQLite | Cache ou armazenamento local no dispositivo |
+| sqflite | Biblioteca para acesso ao SQLite no Flutter |
+| intl | Formatação de datas e horários |
+| Backend REST | Comunicação entre app, usuários e banco remoto |
+| Banco remoto | Armazenamento de contas, grupos, metas, ranking e dados sincronizados |
 
+O backend remoto é justificado por requisitos como conta real, uso em múltiplos dispositivos, grupos de estudo, metas coletivas e ranking. Esses dados não podem depender apenas de um banco local no celular, pois precisam ser compartilhados e sincronizados entre diferentes usuários.
 
-## 2. Organização dos Módulos
+## 2. Detalhamento dos Módulos
 
-| Módulo | Papel no sistema |
-|---|---|
-| Estudante | Guarda dados básicos e preferências simples de estudo |
-| Matérias | Organiza tarefas e sessões de estudo por assunto |
-| Tarefas | Controla atividades acadêmicas com prazo e prioridade |
-| Cronograma | Exibe tarefas e sessões em uma visão global |
-| Atividades do Cronograma | Representa cada item exibido no cronograma |
-| Sessões de Estudo | Registra períodos de foco e ciclos de estudo |
-| Lembretes | Alerta o estudante sobre tarefas e atividades importantes |
+### 2.1 Módulo de Acesso e Perfil
 
-### 2.1 Diagrama de classes
+Esse módulo gerencia a identificação do estudante no sistema.
+
+Principais responsabilidades:
+
+- criar e autenticar a conta do estudante;
+- manter dados básicos do perfil;
+- permitir acesso aos dados em diferentes dispositivos;
+- associar o estudante às suas matérias, grupos e registros de estudo.
+
+Esse módulo é importante porque o Focus possui funcionalidades colaborativas e sincronização. Sem conta real, não seria possível identificar corretamente os participantes de grupos nem recuperar dados em outro dispositivo.
+
+### 2.2 Módulo Acadêmico
+
+Esse módulo organiza a base acadêmica do estudante.
+
+Principais responsabilidades:
+
+- organizar matérias estudadas;
+- registrar tarefas acadêmicas vinculadas a uma matéria;
+- registrar provas e datas importantes;
+- permitir que tarefas, provas e sessões sejam relacionadas ao contexto acadêmico correto.
+
+Neste módulo, tarefa acadêmica representa uma demanda da escola ou universidade, como trabalho, lista, seminário ou entrega. Já prova representa um evento avaliativo com data definida.
+
+### 2.3 Módulo de Planejamento
+
+Esse módulo permite que o estudante organize sua rotina de estudos.
+
+Principais responsabilidades:
+
+- planejar sessões de estudo manualmente;
+- associar sessões a matérias;
+- opcionalmente relacionar sessões a tarefas acadêmicas;
+- visualizar sessões, tarefas e provas por dia ou semana;
+- permitir reagendamento de sessões planejadas.
+
+O cronograma, nesse contexto, não é tratado como uma classe central do domínio. Ele funciona como uma visualização do planejamento, exibindo sessões planejadas, provas e tarefas próximas do prazo.
+
+### 2.4 Módulo de Sessões de Estudo
+
+Esse módulo controla a execução dos períodos de estudo.
+
+Principais responsabilidades:
+
+- iniciar, pausar e finalizar sessões de estudo;
+- registrar duração real da sessão;
+- registrar o status da sessão, como planejada, em andamento, concluída ou cancelada;
+- permitir anotações, objetivos ou checklist dentro da sessão;
+- associar a sessão a uma matéria;
+- permitir sessões individuais ou coletivas.
+
+A sessão de estudo é um conceito central do Focus, pois ela representa tanto o planejamento quanto a execução real do estudo.
+
+### 2.5 Módulo de Desempenho
+
+Esse módulo acompanha a performance do estudante.
+
+Principais responsabilidades:
+
+- calcular tempo total estudado;
+- calcular frequência de estudo;
+- contar sessões concluídas;
+- acompanhar tarefas concluídas e tarefas concluídas no prazo;
+- comparar metas planejadas com resultados obtidos;
+- exibir evolução individual por período.
+
+As métricas de desempenho permitem que o estudante acompanhe se está mantendo uma rotina consistente de estudo.
+
+### 2.6 Módulo de Grupos de Estudo
+
+Esse módulo permite o uso coletivo do Focus.
+
+Principais responsabilidades:
+
+- criar grupos de estudo vinculados a matérias;
+- permitir entrada em grupos por convite ou código;
+- registrar sessões coletivas;
+- acompanhar metas coletivas;
+- gerar ranking gamificado dos participantes;
+- sincronizar dados entre membros do grupo.
+
+O grupo de estudo é vinculado a uma matéria para manter o contexto acadêmico claro. Por exemplo, um grupo pode ser criado para Banco de Dados, Cálculo ou Estrutura de Dados.
+
+### 2.7 Módulo de Notificações
+
+Esse módulo controla os lembretes do sistema.
+
+Principais responsabilidades:
+
+- criar lembretes manuais definidos pelo estudante;
+- gerar lembretes automáticos com base em regras internas;
+- alertar sobre tarefas próximas do prazo;
+- alertar sobre provas;
+- alertar sobre sessões de estudo planejadas;
+- alertar sobre metas individuais ou coletivas.
+
+Exemplos de lembretes automáticos:
+
+- lembrar uma sessão de estudo 30 minutos antes;
+- lembrar uma prova alguns dias antes;
+- lembrar uma tarefa próxima do prazo.
+
+### 2.8 Módulo de Persistência e Sincronização
+
+Esse módulo gerencia o armazenamento dos dados.
+
+Principais responsabilidades:
+
+- salvar dados locais no dispositivo;
+- sincronizar dados com o backend;
+- recuperar dados do estudante em outro dispositivo;
+- armazenar informações compartilhadas de grupos;
+- manter dados de metas, ranking e sessões coletivas atualizados.
+
+O SQLite pode ser usado como cache local ou armazenamento offline parcial. O backend remoto é necessário para funcionalidades que envolvem múltiplos usuários, como grupos, metas coletivas e ranking.
+
+## 3. Modelo de Domínio
+
+O modelo de domínio representa as principais classes do sistema. Diferente dos módulos, que agrupam responsabilidades funcionais, as classes representam conceitos importantes do domínio do Focus.
+
+### 3.1 Diagrama de classes
 
 ```mermaid
 classDiagram
@@ -208,68 +240,97 @@ classDiagram
       +String nome
       +String email
       +String curso
-      +int semestreAtual
-      +int metaDiariaEstudoMin
-      +String turnoPreferido
-      +cadastrarMateria()
-      +iniciarSessaoEstudo()
-      +visualizarCronograma()
+      +criarSessaoEstudo()
+      +acompanharDesempenho()
+      +participarGrupo()
     }
 
     class Materia {
       +int id
       +String nome
-      +String professor
+      +String descricao
       +String cor
-      +int cargaHorariaSemanal
-      +adicionarTarefa()
       +listarTarefas()
-      +calcularTempoEstudado()
+      +listarSessoes()
+      +listarProvas()
     }
 
-    class Tarefa {
+    class TarefaAcademica {
       +int id
       +String titulo
       +String descricao
       +DateTime prazo
+      +String prioridade
       +String status
-      +int prioridade
       +marcarComoConcluida()
       +alterarPrazo()
       +verificarAtraso()
     }
 
-    class Cronograma {
-      +int id
-      +DateTime dataInicio
-      +DateTime dataFim
-      +String tipoVisualizacao
-      +listarAtividades()
-      +filtrarAtividades()
-      +atualizarAtividade()
-    }
-
-    class AtividadeCronograma {
+    class Prova {
       +int id
       +String titulo
-      +DateTime inicio
-      +DateTime fim
-      +String tipo
-      +String status
-      +reagendar()
-      +marcarComoConcluida()
-      +calcularDuracao()
+      +DateTime data
+      +String conteudo
+      +adicionarLembrete()
+      +alterarData()
     }
 
     class SessaoEstudo {
       +int id
-      +DateTime data
-      +int duracaoMin
-      +int ciclos
+      +DateTime inicioPrevisto
+      +DateTime fimPrevisto
+      +DateTime inicioReal
+      +DateTime fimReal
       +String status
-      +iniciarSessao()
-      +finalizarSessao()
-      +registrarCiclo()
+      +String tipo
+      +String observacoes
+      +iniciar()
+      +finalizar()
+      +reagendar()
+      +calcularDuracao()
+    }
+
+    class MetaEstudo {
+      +int id
+      +String tipo
+      +String periodo
+      +int valorAlvo
+      +int valorAtual
+      +verificarProgresso()
+      +marcarComoAtingida()
+    }
+
+    class GrupoEstudo {
+      +int id
+      +String nome
+      +String codigoConvite
+      +criarSessaoColetiva()
+      +definirMetaColetiva()
+      +gerarRanking()
+    }
+
+    class MetaGrupo {
+      +int id
+      +String tipo
+      +String periodo
+      +int valorAlvo
+      +int valorAtual
+      +verificarProgresso()
+    }
+
+    class ParticipacaoSessao {
+      +int id
+      +int tempoParticipacaoMin
+      +bool confirmada
+      +registrarParticipacao()
+    }
+
+    class RankingGrupo {
+      +int id
+      +String periodo
+      +calcularPontuacao()
+      +listarParticipantes()
     }
 
     class Lembrete {
@@ -277,6 +338,7 @@ classDiagram
       +String mensagem
       +DateTime dataHora
       +String tipo
+      +bool automatico
       +bool ativo
       +ativar()
       +desativar()
@@ -284,131 +346,181 @@ classDiagram
     }
 
     Estudante "1" --> "*" Materia
-    Estudante "1" --> "1" Cronograma
-
-    Materia "1" --> "*" Tarefa
+    Materia "1" --> "*" TarefaAcademica
+    Materia "1" --> "*" Prova
     Materia "1" --> "*" SessaoEstudo
 
-    Cronograma "1" --> "*" AtividadeCronograma
+    Estudante "1" --> "*" SessaoEstudo
+    Estudante "1" --> "*" MetaEstudo
 
-    AtividadeCronograma "0..1" --> "1" Tarefa
-    AtividadeCronograma "0..1" --> "1" Materia
-    AtividadeCronograma "0..1" --> "1" SessaoEstudo
+    GrupoEstudo "*" --> "1" Materia
+    GrupoEstudo "1" --> "*" SessaoEstudo
+    GrupoEstudo "1" --> "*" MetaGrupo
+    GrupoEstudo "1" --> "1" RankingGrupo
 
-    Tarefa "1" --> "0..*" Lembrete
+    SessaoEstudo "1" --> "*" ParticipacaoSessao
+    Estudante "1" --> "*" ParticipacaoSessao
+
+    TarefaAcademica "1" --> "*" Lembrete
+    Prova "1" --> "*" Lembrete
+    SessaoEstudo "1" --> "*" Lembrete
 ```
 
-O diagrama representa as principais entidades do Focus. O estudante organiza sua rotina por matérias. Dentro de cada matéria, podem existir tarefas e sessões de estudo. O cronograma reúne essas informações em uma visão global, permitindo visualizar e alterar atividades planejadas. Os lembretes ficam associados principalmente às tarefas.
+### 3.2 Explicação das principais classes
 
-## 3. Detalhamento dos Módulos
+- **Estudante** representa o usuário do sistema.
+- **Materia** organiza o contexto acadêmico das tarefas, provas e sessões.
+- **TarefaAcademica** representa demandas com prazo, como trabalhos e listas.
+- **Prova** representa avaliações com data definida.
+- **SessaoEstudo** representa um período planejado ou realizado de estudo.
+- **MetaEstudo** representa metas individuais, gerais ou por matéria.
+- **GrupoEstudo** representa grupos vinculados a matérias.
+- **MetaGrupo** representa metas coletivas do grupo.
+- **ParticipacaoSessao** registra a participação de estudantes em sessões coletivas.
+- **RankingGrupo** calcula a classificação dos membros do grupo.
+- **Lembrete** representa alertas manuais ou automáticos.
 
-### 3.1 Estudante
+## 4. Fluxos Principais
 
-Representa o usuário principal do aplicativo.
+### 4.1 Fluxo de estudo individual
 
-Principais responsabilidades:
+```mermaid
+flowchart TD
+    A([Início]) --> B[Selecionar matéria]
+    B --> C[Planejar sessão de estudo]
+    C --> D[Definir data, horário e objetivo]
+    D --> E{Deseja lembrete?}
+    E -- Sim --> F[Criar lembrete]
+    E -- Não --> G[Salvar sessão]
+    F --> G
+    G --> H[Iniciar sessão no horário planejado]
+    H --> I[Registrar tempo e observações]
+    I --> J[Atualizar desempenho]
+    J --> K([Fim])
+```
 
-- Armazenar dados básicos, como nome, e-mail, curso e semestre
-- Guardar preferências simples, como meta diária e turno preferido
-- Acessar matérias, sessões de estudo e cronograma
+### 4.2 Fluxo de acompanhamento de desempenho
 
-### 3.2 Matérias
+```mermaid
+flowchart TD
+    A([Início]) --> B[Registrar sessão concluída]
+    B --> C[Atualizar tempo estudado]
+    C --> D[Atualizar frequência]
+    D --> E[Comparar com metas]
+    E --> F{Meta atingida?}
+    F -- Sim --> G[Marcar progresso positivo]
+    F -- Não --> H[Exibir pendência]
+    G --> I[Atualizar painel de desempenho]
+    H --> I
+    I --> J([Fim])
+```
 
-Organiza as atividades acadêmicas por assunto ou disciplina.
+### 4.3 Fluxo de grupo de estudo
 
-Principais responsabilidades:
+```mermaid
+flowchart TD
+    A([Início]) --> B[Entrar em grupo por matéria]
+    B --> C[Visualizar sessões coletivas]
+    C --> D[Participar de sessão]
+    D --> E[Registrar participação]
+    E --> F[Atualizar meta coletiva]
+    F --> G[Atualizar ranking]
+    G --> H([Fim])
+```
 
-- Cadastrar matérias estudadas pelo estudante
-- Agrupar tarefas relacionadas a cada matéria
-- Associar sessões de estudo a uma matéria
+## 5. Diagrama de Implantação
 
-### 3.3 Tarefas
-
-Controla as atividades acadêmicas que o estudante precisa realizar.
-
-Principais responsabilidades:
-
-- Criar tarefas com título, descrição, prazo e prioridade
-- Alterar status, prazo e prioridade
-- Vincular tarefas a lembretes e ao cronograma
-
-### 3.4 Cronograma
-
-Funciona como uma visão global do planejamento do estudante.
-
-Principais responsabilidades:
-
-- Exibir tarefas e sessões planejadas
-- Permitir filtros por tipo de atividade
-- Permitir alterações pontuais, como reagendar, concluir ou remover uma atividade
-
-### 3.5 Atividades do Cronograma
-
-Representa cada item exibido dentro do cronograma.
-
-Principais responsabilidades:
-
-- Representar uma tarefa, sessão ou estudo planejado
-- Guardar data, horário, tipo e status da atividade
-- Permitir reagendamento ou conclusão da atividade
-
-### 3.6 Sessões de Estudo
-
-Representa os períodos de foco realizados pelo estudante.
-
-Principais responsabilidades:
-
-- Iniciar e finalizar sessões de estudo
-- Registrar duração e ciclos concluídos
-- Associar a sessão a uma matéria
-
-### 3.7 Lembretes
-
-Ajuda o estudante a não esquecer tarefas e atividades importantes.
-
-Principais responsabilidades:
-
-- Criar alertas com mensagem, data e horário
-- Ativar, desativar ou reagendar lembretes
-- Associar lembretes a tarefas
-
-## 4. Diagrama de Implantação
-
-### 4.1 Estrutura atual e evolução futura
+O diagrama de implantação mostra onde cada parte do sistema roda fisicamente.
 
 ```mermaid
 flowchart LR
-    subgraph Celular[Dispositivo Mobile]
-        APP[App Focus - Flutter]
-        DB[(SQLite local)]
+    subgraph Celular[Dispositivo do Estudante]
+        UI[Interface Flutter]
+        APP[Aplicação / Provider]
+        DOMAIN[Domínio local]
+        REPO[Repositórios]
+        CACHE[(SQLite Local / Cache)]
     end
 
-    APP --> DB
-
-    subgraph Futuro[Evolução futura]
+    subgraph Servidor[Servidor Remoto]
         API[Backend REST]
-        CLOUD[(Banco em nuvem)]
+        AUTH[Serviço de Autenticação]
+        SERVICES[Serviços de Domínio]
+        REMOTEDB[(Banco Remoto)]
     end
 
-    APP -. sincronização futura .-> API
-    API --> CLOUD
+    subgraph Externo[Serviços Externos]
+        PUSH[Serviço de Notificações Push]
+    end
+
+    UI --> APP
+    APP --> DOMAIN
+    DOMAIN --> REPO
+    REPO --> CACHE
+    REPO <--> API
+
+    API --> AUTH
+    API --> SERVICES
+    SERVICES --> REMOTEDB
+    SERVICES --> PUSH
+    PUSH --> UI
 ```
 
-### 4.2 Explicação
+### 5.1 Mapeamento físico das camadas
 
-No MVP, o Focus funciona localmente no celular. Isso permite que o estudante use tarefas, matérias, cronograma, sessões de estudo e lembretes mesmo sem internet.
+| Parte | Onde roda | Responsabilidade |
+|---|---|---|
+| Interface Flutter | Celular do estudante | Exibir telas e receber ações do usuário |
+| Provider / Aplicação | Celular do estudante | Controlar estado e coordenar ações da interface |
+| Domínio local | Celular do estudante | Executar regras simples de validação e manipulação local |
+| Repositórios | Celular do estudante | Decidir se busca/salva dados localmente ou no backend |
+| SQLite local | Celular do estudante | Cache, armazenamento temporário e suporte offline parcial |
+| Backend REST | Servidor remoto | Expor serviços para autenticação, sincronização e grupos |
+| Serviços de domínio | Servidor remoto | Processar regras de grupo, metas coletivas e ranking |
+| Banco remoto | Servidor remoto | Armazenar contas, grupos, sessões sincronizadas, metas e ranking |
+| Notificações push | Serviço externo | Enviar alertas para o estudante |
 
-A persistência local com SQLite favorece baixa latência, simplicidade de implantação e funcionamento offline.
+### 5.2 Justificativa da implantação
 
-No futuro, a arquitetura permite adicionar um backend REST para sincronizar os dados entre dispositivos, sem mudar completamente a estrutura do aplicativo.
+O uso de backend remoto é necessário porque o Focus possui funcionalidades que dependem de dados compartilhados entre usuários, como grupos de estudo, metas coletivas e ranking. Além disso, a conta real permite sincronização entre dispositivos e recuperação dos dados do estudante.
 
-## 5. Conclusão
+O SQLite local pode ser usado para cache e suporte offline parcial, permitindo que algumas informações sejam consultadas ou registradas temporariamente mesmo sem conexão. Quando houver conexão, os dados são sincronizados com o backend.
 
-A arquitetura proposta atende ao objetivo do Focus por organizar o sistema em partes simples e bem definidas.
+## 6. Definição Tecnológica
 
-A separação em camadas facilita a manutenção do código, enquanto o uso de armazenamento local torna o MVP mais simples e funcional. Além disso, a estrutura permite evolução futura, como sincronização com backend e recursos mais avançados de acompanhamento.
+| Tecnologia | Justificativa |
+|---|---|
+| Flutter | Permite criar a interface mobile do aplicativo com uma única base de código |
+| Dart | Linguagem usada pelo Flutter para implementar a lógica do app |
+| Provider | Gerencia estado da aplicação e atualização da interface |
+| SQLite | Armazena dados locais e cache no dispositivo |
+| sqflite | Permite o acesso ao SQLite dentro do Flutter |
+| intl | Facilita formatação de datas e horários |
+| Backend REST | Permite comunicação entre app, banco remoto e usuários |
+| Banco remoto | Armazena dados sincronizados, grupos, metas e ranking |
+| Serviço de notificações push | Permite envio de lembretes e alertas ao estudante |
 
-## 6. Grupo
+## 7. Padrões Arquiteturais e de Projeto
+
+### 7.1 Arquitetura em camadas
+
+O sistema utiliza arquitetura em camadas para separar interface, aplicação, domínio, dados e infraestrutura. Essa separação evita que regras de negócio, telas e persistência fiquem misturadas.
+
+### 7.2 Repository
+
+O padrão Repository é utilizado para isolar o acesso aos dados. Assim, a aplicação não precisa saber se os dados vêm do SQLite local ou do backend remoto.
+
+### 7.3 Observer / Provider
+
+O Provider atua como mecanismo de gerenciamento de estado. Quando uma informação muda, como uma sessão concluída ou uma meta atualizada, a interface é notificada e atualizada.
+
+## 8. Conclusão
+
+A arquitetura proposta para o Focus busca atender a um sistema de planejamento e acompanhamento de estudos com uso individual e colaborativo.
+
+A separação em módulos evita misturar responsabilidades. A arquitetura em camadas organiza o código e facilita manutenção. O backend remoto é justificado pelas funcionalidades de conta, sincronização, grupos de estudo, metas coletivas e ranking. O SQLite local permanece útil como cache e apoio ao uso offline parcial.
+
+## 9. Grupo
 
 Caio Victor Ferreira do Nascimento  
 Samuel Furtado Fortes  
