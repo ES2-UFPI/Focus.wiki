@@ -1,5 +1,3 @@
-# Arquitetura: Visão Geral
-
 ## 1. Visão Geral da Arquitetura
 
 A arquitetura do Focus foi organizada em camadas, seguindo uma visão top-down da aplicação. Essa organização parte da interface usada pelo estudante e vai até os mecanismos responsáveis por armazenar, buscar e sincronizar os dados do sistema.
