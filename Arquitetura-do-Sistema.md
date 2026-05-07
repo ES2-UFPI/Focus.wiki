@@ -1,3 +1,5 @@
+# Arquitetura: Visão Geral
+
 ## 1. Visão Geral da Arquitetura
 
 A arquitetura do Focus foi organizada em camadas, seguindo uma visão top-down da aplicação. Essa organização parte da interface usada pelo estudante e vai até os mecanismos responsáveis por armazenar, buscar e sincronizar os dados do sistema.
@@ -21,6 +23,8 @@ flowchart TB
 O Focus é um aplicativo de planejamento e acompanhamento de estudos voltado a melhorar a rotina e a performance do estudante. Dentro dessa arquitetura, cada camada possui uma função específica para permitir que o sistema organize tarefas, sessões de estudo, metas, desempenho e grupos de forma estruturada.
 
 Essa separação também facilita a evolução do sistema. Por exemplo, o armazenamento pode começar com cache local e depois se integrar a um backend remoto sem que a interface precise ser completamente reescrita.
+
+O padrão arquitetural adotado é a **arquitetura em camadas**. Esse padrão foi adaptado ao contexto do Focus para separar interface, controle de fluxo, regras de negócio, acesso a dados e infraestrutura técnica.
 
 ## 2. Camada de Apresentação
 
@@ -72,7 +76,26 @@ Essa camada é a mais próxima das tecnologias externas. Por isso, ela deve fica
 
 A existência dessa camada também permite justificar melhor a evolução do Focus. Como o sistema possui conta real, grupos de estudo, metas coletivas, ranking e sincronização entre dispositivos, parte da infraestrutura precisa existir fora do celular, em um backend remoto.
 
-## 7. Comunicação entre Camadas
+## 7. Visão Geral dos Módulos e Subsistemas
+
+Além da divisão em camadas, o Focus também é organizado em módulos funcionais. Esses módulos representam agrupamentos de responsabilidades do sistema, não classes individuais.
+
+Os módulos ajudam a dividir o sistema por áreas de funcionamento. Dessa forma, a arquitetura fica mais clara e cada parte do sistema possui uma responsabilidade bem definida.
+
+| Módulo / Subsistema | Responsabilidade geral |
+|---|---|
+| Acesso e Perfil | Gerencia conta, autenticação e dados básicos do estudante |
+| Acadêmico | Organiza matérias, tarefas acadêmicas e provas |
+| Planejamento de Estudos | Permite planejar sessões e visualizar a rotina de estudos |
+| Sessões de Estudo | Controla execução, registro e conclusão das sessões |
+| Desempenho | Calcula métricas, metas e evolução do estudante |
+| Grupos de Estudo | Gerencia grupos, sessões coletivas, metas coletivas e ranking |
+| Notificações | Envia lembretes sobre sessões, provas, tarefas e grupos |
+| Persistência e Sincronização | Controla cache local, backend, banco remoto e sincronização |
+
+O detalhamento de cada módulo será apresentado em uma página própria da Wiki. Nesta página, eles aparecem apenas como uma visão geral dos subsistemas que compõem o Focus.
+
+## 8. Comunicação entre Camadas e Módulos
 
 A comunicação entre as camadas segue uma ordem definida. A camada de apresentação envia ações para a camada de aplicação, que coordena o fluxo e chama a camada de domínio. O domínio aplica as regras necessárias e utiliza a camada de dados para buscar ou salvar informações.
 
@@ -97,3 +120,40 @@ flowchart LR
     APP --> UI
 ```
 
+A comunicação entre os módulos também deve respeitar essa arquitetura. Um módulo não deve acessar diretamente a infraestrutura de outro módulo. Quando uma funcionalidade precisa de dados ou regras de outra parte do sistema, essa comunicação deve passar pelas camadas adequadas, principalmente pela aplicação, domínio e repositórios.
+
+Por exemplo, o módulo de Desempenho pode usar informações de sessões de estudo concluídas para calcular métricas do estudante. Porém, ele não deve acessar diretamente o banco de dados. Esse acesso deve ser feito por meio da camada de dados.
+
+Exemplo de fluxo:
+
+```text
+O estudante conclui uma sessão de estudo.
+A interface envia essa ação para a aplicação.
+A aplicação chama as regras de domínio da sessão.
+O domínio atualiza o status e a duração da sessão.
+A camada de dados salva a informação.
+O desempenho é atualizado com base nos dados da sessão.
+A interface exibe o novo progresso do estudante.
+```
+
+## 9. Bibliotecas, Serviços e Sistemas Externos
+
+A arquitetura do Focus utiliza bibliotecas e serviços de apoio para implementar as funcionalidades do sistema.
+
+No aplicativo mobile, o Flutter é usado para construção da interface, Dart como linguagem principal e Provider para gerenciamento de estado. Para armazenamento local, pode ser utilizado SQLite com a biblioteca sqflite, permitindo cache e suporte offline parcial.
+
+Na comunicação remota, o sistema utiliza uma API REST para conectar o aplicativo ao backend. O backend é responsável por operações como autenticação, sincronização de dados, grupos de estudo, metas coletivas e ranking.
+
+O sistema também pode utilizar um serviço externo de notificações push. Esse serviço permite enviar lembretes diretamente ao celular do estudante, mesmo quando o aplicativo não está aberto.
+
+Esses recursos externos não fazem parte das regras centrais do domínio. Eles são tratados como detalhes de infraestrutura e devem ser acessados somente pelas camadas adequadas.
+
+## 10. Padrão Arquitetural Adotado
+
+O padrão arquitetural adotado no Focus é a **arquitetura em camadas**.
+
+Esse padrão separa a aplicação em partes com responsabilidades diferentes: apresentação, aplicação, domínio, dados e infraestrutura. Com isso, a interface não acessa diretamente o banco de dados, o domínio não depende de detalhes técnicos e a infraestrutura fica isolada das regras principais do sistema.
+
+No Focus, essa arquitetura foi adaptada para permitir tanto funcionamento local quanto integração com backend remoto. O aplicativo pode utilizar cache local para melhorar desempenho, enquanto o backend remoto atende funcionalidades que dependem de conta, sincronização, grupos de estudo, metas coletivas e ranking.
+
+Essa escolha também facilita a manutenção e evolução do sistema. Caso uma tecnologia seja trocada, como o banco remoto ou o serviço de notificações, a alteração tende a ficar concentrada na camada de infraestrutura e nos repositórios, reduzindo impacto nas telas e nas regras de domínio.
