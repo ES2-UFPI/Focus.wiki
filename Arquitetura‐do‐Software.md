@@ -10,7 +10,7 @@ A proposta do sistema não é apenas funcionar como uma agenda de tarefas. O obj
 - execução e registro das sessões de estudo;
 - acompanhamento da performance individual e coletiva.
 
-O estudante pode utilizar o Focus de forma individual ou participar de grupos de estudo vinculados a matérias. Dessa forma, o sistema atende tanto quem deseja organizar a própria rotina quanto quem estuda de forma colaborativa.
+O estudante pode utilizar o Focus de forma individual ou participar de grupos de estudo. No uso individual, o foco está na organização de tarefas, provas, sessões e metas pessoais. No uso coletivo, o foco está em grupos de estudo, metas compartilhadas e ranking de participação.
 
 ### 1.1 Funcionalidades principais
 
@@ -29,85 +29,95 @@ As principais funcionalidades consideradas na arquitetura proposta são:
 - lembretes manuais ou automáticos para tarefas, provas e sessões planejadas;
 - sincronização de dados entre dispositivos e participantes dos grupos.
 
-### 1.2 Organização top-down
+### 1.2 Visão top-down da arquitetura
 
-A arquitetura do Focus foi organizada de forma top-down, partindo da aplicação como um todo até seus módulos principais.
-
-```mermaid
-flowchart TD
-    A[Focus App] --> B[Módulo de Acesso e Perfil]
-    A --> C[Módulo Acadêmico]
-    A --> D[Módulo de Planejamento]
-    A --> E[Módulo de Sessões de Estudo]
-    A --> F[Módulo de Desempenho]
-    A --> G[Módulo de Grupos de Estudo]
-    A --> H[Módulo de Notificações]
-    A --> I[Módulo de Persistência e Sincronização]
-```
-
-### 1.3 Módulos principais
-
-| Módulo | Responsabilidade |
-|---|---|
-| Acesso e Perfil | Gerencia conta, autenticação e dados básicos do estudante |
-| Acadêmico | Organiza matérias, tarefas acadêmicas e provas |
-| Planejamento | Permite planejar sessões de estudo e visualizar a rotina por dia ou semana |
-| Sessões de Estudo | Controla sessões cronometradas, registros e checklists de estudo |
-| Desempenho | Calcula indicadores individuais de estudo e progresso |
-| Grupos de Estudo | Gerencia grupos por matéria, metas coletivas e ranking |
-| Notificações | Controla lembretes manuais e automáticos |
-| Persistência e Sincronização | Gerencia backend, banco remoto, cache local e sincronização |
-
-### 1.4 Regras de comunicação entre módulos
-
-A comunicação entre os módulos segue uma arquitetura em camadas. A interface não acessa diretamente o banco de dados. As ações do usuário passam pela aplicação, seguem para as regras de domínio e chegam aos repositórios, que cuidam da comunicação com o armazenamento local e remoto.
+A arquitetura do Focus foi organizada em camadas. Essa visão top-down parte da interface utilizada pelo estudante e desce até os mecanismos de dados e infraestrutura.
 
 ```mermaid
 flowchart TB
-    UI[Interface Flutter]
-    APP[Aplicação / Provider]
-    DOM[Domínio]
-    REPO[Repositórios]
-    LOCAL[(SQLite Local)]
-    API[Backend REST]
-    CLOUD[(Banco Remoto)]
+  VIEW[Camada de Apresentação]
+  APP[Camada de Aplicação]
+  DOMAIN[Camada de Domínio]
+  DATA[Camada de Dados]
+  INFRA[Camada de Infraestrutura]
 
-    UI --> APP
-    APP --> DOM
-    DOM --> REPO
-    REPO --> LOCAL
-    REPO --> API
-    API --> CLOUD
+  VIEW --> APP
+  APP --> DOMAIN
+  DOMAIN --> DATA
+  DATA --> INFRA
 ```
 
-Regras principais:
+Cada camada possui uma responsabilidade específica:
+
+- **Camada de Apresentação**: contém as telas, componentes visuais e interação com o usuário.
+- **Camada de Aplicação**: coordena as ações vindas da interface e controla o estado da aplicação.
+- **Camada de Domínio**: concentra as regras principais do sistema.
+- **Camada de Dados**: define repositórios e interfaces para acesso aos dados.
+- **Camada de Infraestrutura**: implementa recursos técnicos, como banco local, backend, banco remoto e notificações.
+
+Essa organização evita misturar interface, regra de negócio e persistência no mesmo lugar.
+
+### 1.3 Comunicação entre camadas
+
+O fluxo básico de comunicação segue esta ordem:
+
+1. O estudante executa uma ação na interface.
+2. A camada de aplicação recebe a ação e coordena o fluxo.
+3. A camada de domínio aplica as regras necessárias.
+4. A camada de dados acessa os repositórios.
+5. A infraestrutura salva, busca ou sincroniza as informações.
+
+```mermaid
+flowchart TB
+    UI[Apresentação / Flutter]
+    PROVIDER[Aplicação / Provider]
+    DOMINIO[Domínio]
+    REPOS[Dados / Repositórios]
+    SQLITE[(SQLite Local)]
+    API[Backend REST]
+    REMOTO[(Banco Remoto)]
+    PUSH[Serviço de Notificações]
+
+    UI --> PROVIDER
+    PROVIDER --> DOMINIO
+    DOMINIO --> REPOS
+    REPOS --> SQLITE
+    REPOS --> API
+    API --> REMOTO
+    API --> PUSH
+```
+
+Regras principais de comunicação:
 
 - a interface não acessa diretamente o banco de dados;
-- a camada de aplicação controla o estado e coordena as ações do usuário;
-- o domínio concentra as regras principais do sistema;
+- a camada de aplicação coordena as ações do usuário;
+- o domínio concentra as regras principais do Focus;
 - os repositórios isolam o acesso aos dados;
-- o SQLite é usado como cache ou armazenamento local;
-- o backend remoto é usado para autenticação, sincronização, grupos, metas coletivas e ranking;
-- os dados de grupo precisam ser sincronizados entre os participantes.
+- o SQLite pode ser usado como cache local ou apoio offline parcial;
+- o backend remoto é usado para conta, sincronização, grupos, metas coletivas e ranking;
+- dados de grupos precisam ser compartilhados entre os participantes, por isso não podem depender apenas do banco local.
 
-### 1.5 Bibliotecas e comunicação externa
+### 1.4 Bibliotecas e comunicação externa
 
-As principais tecnologias consideradas são:
+As principais tecnologias e comunicações externas consideradas são:
 
-| Tecnologia | Papel no projeto |
+| Tecnologia / Serviço | Papel no sistema |
 |---|---|
 | Flutter | Construção da interface mobile |
-| Dart | Linguagem de programação usada no app |
-| Provider | Gerenciamento de estado e atualização da interface |
-| SQLite | Cache ou armazenamento local no dispositivo |
-| sqflite | Biblioteca para acesso ao SQLite no Flutter |
+| Dart | Linguagem usada no desenvolvimento do app |
+| Provider | Gerenciamento de estado na camada de aplicação |
+| SQLite | Armazenamento local e cache no dispositivo |
+| sqflite | Biblioteca de acesso ao SQLite no Flutter |
 | intl | Formatação de datas e horários |
-| Backend REST | Comunicação entre app, usuários e banco remoto |
+| Backend REST | Comunicação entre aplicativo, usuários e banco remoto |
 | Banco remoto | Armazenamento de contas, grupos, metas, ranking e dados sincronizados |
+| Serviço de notificações push | Envio de lembretes e alertas ao estudante |
 
-O backend remoto é justificado por requisitos como conta real, uso em múltiplos dispositivos, grupos de estudo, metas coletivas e ranking. Esses dados não podem depender apenas de um banco local no celular, pois precisam ser compartilhados e sincronizados entre diferentes usuários.
+O backend remoto é justificado por requisitos como conta real, sincronização entre dispositivos, grupos de estudo, metas coletivas e ranking. Essas funcionalidades exigem dados compartilhados entre usuários e não seriam atendidas apenas com um banco local no celular.
 
 ## 2. Detalhamento dos Módulos
+
+Os módulos representam agrupamentos funcionais do sistema. Eles não são classes individuais. Cada módulo reúne responsabilidades relacionadas a uma parte importante do Focus.
 
 ### 2.1 Módulo de Acesso e Perfil
 
@@ -120,7 +130,7 @@ Principais responsabilidades:
 - permitir acesso aos dados em diferentes dispositivos;
 - associar o estudante às suas matérias, grupos e registros de estudo.
 
-Esse módulo é importante porque o Focus possui funcionalidades colaborativas e sincronização. Sem conta real, não seria possível identificar corretamente os participantes de grupos nem recuperar dados em outro dispositivo.
+Esse módulo é necessário porque o Focus possui funcionalidades colaborativas e sincronização. Sem conta real, não seria possível identificar corretamente os participantes dos grupos nem recuperar dados em outro dispositivo.
 
 ### 2.2 Módulo Acadêmico
 
@@ -131,11 +141,11 @@ Principais responsabilidades:
 - organizar matérias estudadas;
 - registrar tarefas acadêmicas vinculadas a uma matéria;
 - registrar provas e datas importantes;
-- permitir que tarefas, provas e sessões sejam relacionadas ao contexto acadêmico correto.
+- relacionar tarefas, provas e sessões ao contexto acadêmico correto.
 
-Neste módulo, tarefa acadêmica representa uma demanda da escola ou universidade, como trabalho, lista, seminário ou entrega. Já prova representa um evento avaliativo com data definida.
+Neste módulo, tarefa acadêmica representa uma demanda da escola ou universidade, como trabalho, lista, seminário ou entrega. Prova representa um evento avaliativo com data definida.
 
-### 2.3 Módulo de Planejamento
+### 2.3 Módulo de Planejamento de Estudos
 
 Esse módulo permite que o estudante organize sua rotina de estudos.
 
@@ -162,7 +172,7 @@ Principais responsabilidades:
 - associar a sessão a uma matéria;
 - permitir sessões individuais ou coletivas.
 
-A sessão de estudo é um conceito central do Focus, pois ela representa tanto o planejamento quanto a execução real do estudo.
+A sessão de estudo é um conceito central do Focus, pois representa tanto o planejamento quanto a execução real do estudo.
 
 ### 2.5 Módulo de Desempenho
 
@@ -215,7 +225,7 @@ Exemplos de lembretes automáticos:
 
 ### 2.8 Módulo de Persistência e Sincronização
 
-Esse módulo gerencia o armazenamento dos dados.
+Esse módulo gerencia o armazenamento e a sincronização dos dados.
 
 Principais responsabilidades:
 
@@ -295,6 +305,7 @@ classDiagram
       +int id
       +String tipo
       +String periodo
+      +String escopo
       +int valorAlvo
       +int valorAtual
       +verificarProgresso()
@@ -370,7 +381,7 @@ classDiagram
 
 - **Estudante** representa o usuário do sistema.
 - **Materia** organiza o contexto acadêmico das tarefas, provas e sessões.
-- **TarefaAcademica** representa demandas com prazo, como trabalhos e listas.
+- **TarefaAcademica** representa demandas com prazo, como trabalhos, listas e seminários.
 - **Prova** representa avaliações com data definida.
 - **SessaoEstudo** representa um período planejado ou realizado de estudo.
 - **MetaEstudo** representa metas individuais, gerais ou por matéria.
@@ -381,6 +392,8 @@ classDiagram
 - **Lembrete** representa alertas manuais ou automáticos.
 
 ## 4. Fluxos Principais
+
+Os fluxos abaixo apresentam cenários centrais do sistema. Eles não representam todos os casos possíveis, mas ajudam a entender como as principais partes do Focus se relacionam.
 
 ### 4.1 Fluxo de estudo individual
 
@@ -435,16 +448,16 @@ O diagrama de implantação mostra onde cada parte do sistema roda fisicamente.
 ```mermaid
 flowchart LR
     subgraph Celular[Dispositivo do Estudante]
-        UI[Interface Flutter]
-        APP[Aplicação / Provider]
-        DOMAIN[Domínio local]
-        REPO[Repositórios]
+        UI[Camada de Apresentação - Flutter]
+        APP[Camada de Aplicação - Provider]
+        DOMAIN[Camada de Domínio Local]
+        REPO[Camada de Dados - Repositórios]
         CACHE[(SQLite Local / Cache)]
     end
 
     subgraph Servidor[Servidor Remoto]
         API[Backend REST]
-        AUTH[Serviço de Autenticação]
+        AUTH[Autenticação]
         SERVICES[Serviços de Domínio]
         REMOTEDB[(Banco Remoto)]
     end
@@ -470,13 +483,14 @@ flowchart LR
 
 | Parte | Onde roda | Responsabilidade |
 |---|---|---|
-| Interface Flutter | Celular do estudante | Exibir telas e receber ações do usuário |
-| Provider / Aplicação | Celular do estudante | Controlar estado e coordenar ações da interface |
-| Domínio local | Celular do estudante | Executar regras simples de validação e manipulação local |
-| Repositórios | Celular do estudante | Decidir se busca/salva dados localmente ou no backend |
-| SQLite local | Celular do estudante | Cache, armazenamento temporário e suporte offline parcial |
+| Apresentação | Celular do estudante | Exibir telas e receber ações do usuário |
+| Aplicação | Celular do estudante | Controlar estado e coordenar ações da interface |
+| Domínio local | Celular do estudante | Executar regras simples e validações locais |
+| Dados / Repositórios | Celular do estudante | Decidir se busca ou salva dados localmente ou no backend |
+| SQLite local | Celular do estudante | Cache e suporte offline parcial |
 | Backend REST | Servidor remoto | Expor serviços para autenticação, sincronização e grupos |
-| Serviços de domínio | Servidor remoto | Processar regras de grupo, metas coletivas e ranking |
+| Autenticação | Servidor remoto | Identificar estudantes e controlar acesso |
+| Serviços de domínio | Servidor remoto | Processar regras de grupos, metas coletivas e ranking |
 | Banco remoto | Servidor remoto | Armazenar contas, grupos, sessões sincronizadas, metas e ranking |
 | Notificações push | Serviço externo | Enviar alertas para o estudante |
 
@@ -485,6 +499,15 @@ flowchart LR
 O uso de backend remoto é necessário porque o Focus possui funcionalidades que dependem de dados compartilhados entre usuários, como grupos de estudo, metas coletivas e ranking. Além disso, a conta real permite sincronização entre dispositivos e recuperação dos dados do estudante.
 
 O SQLite local pode ser usado para cache e suporte offline parcial, permitindo que algumas informações sejam consultadas ou registradas temporariamente mesmo sem conexão. Quando houver conexão, os dados são sincronizados com o backend.
+
+Essa organização atende a requisitos como:
+
+- acesso à conta em mais de um dispositivo;
+- recuperação de dados após troca de aparelho;
+- participação em grupos de estudo;
+- sincronização de sessões coletivas;
+- atualização de metas e ranking;
+- envio de lembretes e notificações.
 
 ## 6. Definição Tecnológica
 
@@ -504,7 +527,7 @@ O SQLite local pode ser usado para cache e suporte offline parcial, permitindo q
 
 ### 7.1 Arquitetura em camadas
 
-O sistema utiliza arquitetura em camadas para separar interface, aplicação, domínio, dados e infraestrutura. Essa separação evita que regras de negócio, telas e persistência fiquem misturadas.
+O Focus utiliza arquitetura em camadas para separar apresentação, aplicação, domínio, dados e infraestrutura. Essa separação evita que telas, regras de negócio e persistência fiquem misturadas.
 
 ### 7.2 Repository
 
@@ -518,7 +541,7 @@ O Provider atua como mecanismo de gerenciamento de estado. Quando uma informaç�
 
 A arquitetura proposta para o Focus busca atender a um sistema de planejamento e acompanhamento de estudos com uso individual e colaborativo.
 
-A separação em módulos evita misturar responsabilidades. A arquitetura em camadas organiza o código e facilita manutenção. O backend remoto é justificado pelas funcionalidades de conta, sincronização, grupos de estudo, metas coletivas e ranking. O SQLite local permanece útil como cache e apoio ao uso offline parcial.
+A separação em camadas organiza o código e facilita manutenção. A divisão em módulos evita misturar responsabilidades funcionais. O backend remoto é justificado pelas funcionalidades de conta, sincronização, grupos de estudo, metas coletivas e ranking. O SQLite local permanece útil como cache e apoio ao uso offline parcial.
 
 ## 9. Grupo
 
