@@ -97,16 +97,3 @@ flowchart LR
     APP --> UI
 ```
 
-Exemplo de fluxo dentro do Focus:
-
-```text
-O estudante conclui uma sessão de estudo.
-A interface envia essa ação para a aplicação.
-A aplicação chama as regras de domínio da sessão.
-O domínio calcula duração, status e impacto no desempenho.
-A camada de dados solicita o salvamento da sessão.
-A infraestrutura persiste localmente ou sincroniza com o backend.
-A interface é atualizada com o novo progresso do estudante.
-```
-
-Essa comunicação evita dependências indevidas entre partes do sistema. A interface não acessa diretamente o banco, o domínio não depende da tecnologia de persistência, e a infraestrutura permanece isolada como detalhe técnico.
