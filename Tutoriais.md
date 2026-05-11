@@ -23,7 +23,7 @@ Cada tutorial deve possuir uma videoaula correspondente.
 
 | Nº | Tutorial | Tecnologia principal | Vídeo |
 |---|---|---|---|
-| 1 | Preparação do Ambiente | Git, Flutter, Python, Docker, Django | [https://youtu.be/YzzOEyAX7ho]() |
+| 1 | Preparação do Ambiente | Git, Flutter, Python, Docker, Django | (https://youtu.be/YzzOEyAX7ho) |
 | 2 | Backend com Django, DRF e PostgreSQL | Django, DRF, PostgreSQL | [Adicionar link do vídeo]() |
 | 3 | Aplicativo Flutter Básico | Flutter, Dart | [Adicionar link do vídeo]() |
 | 4 | Comunicação Flutter com API | Flutter, HTTP, API REST | [Adicionar link do vídeo]() |
