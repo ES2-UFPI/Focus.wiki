@@ -4,10 +4,18 @@
 
 Esta página reúne os tutoriais básicos das tecnologias utilizadas no desenvolvimento do **Focus**.
 
-Os tutoriais seguem um exemplo único: **tarefas de estudo**.  
-Esse exemplo permite demonstrar ambiente, backend, banco de dados, aplicativo mobile, comunicação com servidor, persistência local, gerenciamento de estado e notificações.
+Os tutoriais usam como exemplo principal uma funcionalidade simples de **tarefas de estudo**, permitindo demonstrar:
 
-Cada tutorial deve conter também o link da videoaula correspondente.
+- preparação do ambiente;
+- criação do backend;
+- criação do aplicativo mobile;
+- persistência no servidor;
+- comunicação entre Flutter e API;
+- persistência local;
+- gerenciamento de estado;
+- notificações locais.
+
+Cada tutorial deve possuir uma videoaula correspondente.
 
 ---
 
@@ -15,13 +23,13 @@ Cada tutorial deve conter também o link da videoaula correspondente.
 
 | Nº | Tutorial | Tecnologia principal | Vídeo |
 |---|---|---|---|
-| 1 | Preparação do Ambiente | Git, Flutter, Python, Docker | [Adicionar link do vídeo]() |
+| 1 | Preparação do Ambiente | Git, Flutter, Python, Docker, Django | [Adicionar link do vídeo]() |
 | 2 | Backend com Django, DRF e PostgreSQL | Django, DRF, PostgreSQL | [Adicionar link do vídeo]() |
 | 3 | Aplicativo Flutter Básico | Flutter, Dart | [Adicionar link do vídeo]() |
 | 4 | Comunicação Flutter com API | Flutter, HTTP, API REST | [Adicionar link do vídeo]() |
 | 5 | Persistência Local | SQLite, sqflite | [Adicionar link do vídeo]() |
 | 6 | Gerenciamento de Estado | Provider | [Adicionar link do vídeo]() |
-| 7 | Notificações Locais | Flutter Local Notifications | [Adicionar link do vídeo]() |
+| 7 | Notificações Locais | flutter_local_notifications | [Adicionar link do vídeo]() |
 
 ---
 
@@ -29,42 +37,60 @@ Cada tutorial deve conter também o link da videoaula correspondente.
 
 ## Objetivo
 
-Preparar a máquina para desenvolver o **Focus**, instalando as ferramentas necessárias para mobile, backend, banco de dados e versionamento.
+Preparar o ambiente de desenvolvimento do **Focus** e criar a estrutura inicial do projeto.
 
-## Ferramentas necessárias
+Ao final deste tutorial, o integrante deve ter:
 
-| Ferramenta | Uso no projeto |
-|---|---|
-| Git | Clonar o repositório e versionar o código |
-| VS Code | Editor recomendado |
-| Flutter SDK | Desenvolvimento do aplicativo mobile |
-| Android Studio | Emulador Android e SDK |
-| Python | Desenvolvimento do backend |
-| Docker Desktop | Execução do PostgreSQL local |
-| Docker Compose | Subir serviços do projeto de forma padronizada |
+- Flutter funcionando;
+- Python funcionando;
+- Docker funcionando;
+- projeto Flutter criado em `mobile/`;
+- projeto Django criado em `backend/`;
+- PostgreSQL local rodando com Docker Compose.
 
-## Passo a passo
+---
 
-### 1. Verificar Git
+## 1. Instalar as ferramentas
+
+| Ferramenta | Link | Uso no projeto |
+|---|---|---|
+| Git | [Download do Git](https://git-scm.com/downloads) | Clonar o repositório e versionar o código |
+| VS Code | [Download do VS Code](https://code.visualstudio.com/download) | Editor recomendado |
+| Flutter SDK | [Instalação do Flutter](https://docs.flutter.dev/install) | Desenvolvimento do app mobile |
+| Android Studio | [Download do Android Studio](https://developer.android.com/studio) | Android SDK e emulador |
+| Python | [Download do Python](https://www.python.org/downloads/) | Desenvolvimento do backend |
+| Docker Desktop | [Download do Docker Desktop](https://www.docker.com/get-started/) | Execução do PostgreSQL local |
+
+---
+
+## 2. Verificar instalações
+
+Verifique se as ferramentas foram instaladas corretamente.
+
+### Git
 
 ```bash
 git --version
 ```
 
-### 2. Verificar Flutter
+Documentação: [Git Docs](https://git-scm.com/doc)
+
+### Flutter
 
 ```bash
 flutter --version
 flutter doctor
 ```
 
-Caso existam pendências relacionadas ao Android, configurar o Android Studio e executar:
+Caso apareça pendência de licenças Android:
 
 ```bash
 flutter doctor --android-licenses
 ```
 
-### 3. Verificar Python
+Documentação: [Flutter Docs](https://docs.flutter.dev/)
+
+### Python
 
 ```bash
 python --version
@@ -78,18 +104,32 @@ py --version
 py -m pip --version
 ```
 
-### 4. Verificar Docker
+Documentação: [Python Docs](https://docs.python.org/3/)
+
+### Docker
+
+Com o Docker Desktop aberto:
 
 ```bash
 docker --version
 docker compose version
 ```
 
-### 5. Clonar o repositório
+Documentação: [Docker Docs](https://docs.docker.com/)
+
+---
+
+## 3. Clonar o repositório
 
 ```bash
 git clone <url-do-repositorio>
 cd focus
+```
+
+Caso as pastas ainda não existam:
+
+```bash
+mkdir backend mobile docs
 ```
 
 Estrutura esperada:
@@ -102,25 +142,71 @@ focus/
 └── README.md
 ```
 
-## Resultado esperado
+---
 
-Ao final deste tutorial, o integrante deve conseguir executar comandos do Git, Flutter, Python e Docker.
+## 4. Criar o projeto Flutter
+
+O app mobile será criado na pasta `mobile`.
+
+```bash
+cd mobile
+```
+
+Se existir `.gitkeep`, ele pode ser removido:
+
+```bash
+rm .gitkeep
+```
+
+Criar o projeto Flutter:
+
+```bash
+flutter create .
+```
+
+Baixar dependências:
+
+```bash
+flutter pub get
+```
+
+Rodar o app:
+
+```bash
+flutter run
+```
+
+Documentações úteis:
+
+- [Flutter Docs](https://docs.flutter.dev/)
+- [Dart Docs](https://dart.dev/docs)
+- [Flutter Cookbook](https://docs.flutter.dev/cookbook)
 
 ---
 
-# Tutorial 2: Backend com Django, DRF e PostgreSQL
+## 5. Criar o projeto Django
 
-## Objetivo
+O backend será criado na pasta `backend`.
 
-Criar uma API REST simples para cadastrar e listar tarefas de estudo, usando **Django**, **Django REST Framework** e **PostgreSQL**.
+Voltar para a raiz:
 
-Esse tutorial cobre a persistência no servidor.
+```bash
+cd ..
+```
 
-## Passo a passo
+Entrar no backend:
 
-### 1. Criar ambiente virtual
+```bash
+cd backend
+```
 
-Dentro da pasta `backend`:
+Se existir `.gitkeep`, ele pode ser removido:
+
+```bash
+rm .gitkeep
+```
+
+Criar ambiente virtual:
 
 ```bash
 python -m venv .venv
@@ -138,28 +224,71 @@ Ativar no Linux/macOS:
 source .venv/bin/activate
 ```
 
-### 2. Instalar dependências
+Atualizar o `pip`:
 
 ```bash
-pip install django djangorestframework psycopg[binary] drf-spectacular
+python -m pip install --upgrade pip
 ```
 
-Gerar o arquivo de dependências:
+Instalar dependências iniciais:
+
+```bash
+pip install django djangorestframework "psycopg[binary]" drf-spectacular
+```
+
+Salvar dependências:
 
 ```bash
 pip freeze > requirements.txt
 ```
 
-### 3. Criar projeto Django
+Criar projeto Django:
 
 ```bash
 django-admin startproject config .
+```
+
+Criar app inicial:
+
+```bash
 python manage.py startapp tarefas
 ```
 
-### 4. Criar PostgreSQL com Docker Compose
+Rodar migrations iniciais:
 
-Na raiz do projeto, criar o arquivo `docker-compose.yml`:
+```bash
+python manage.py migrate
+```
+
+Rodar servidor:
+
+```bash
+python manage.py runserver
+```
+
+Acessar:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Documentações úteis:
+
+- [Django Docs](https://docs.djangoproject.com/)
+- [Django REST Framework](https://www.django-rest-framework.org/)
+- [drf-spectacular](https://drf-spectacular.readthedocs.io/)
+
+---
+
+## 6. Criar PostgreSQL com Docker Compose
+
+Voltar para a raiz do projeto:
+
+```bash
+cd ..
+```
+
+Criar `docker-compose.yml`:
 
 ```yaml
 services:
@@ -185,20 +314,28 @@ Subir o banco:
 docker compose up -d
 ```
 
-### 5. Configurar apps no Django
+Verificar se está rodando:
 
-No arquivo `config/settings.py`, adicionar:
-
-```python
-INSTALLED_APPS = [
-    # apps padrão do Django
-    'rest_framework',
-    'drf_spectacular',
-    'tarefas',
-]
+```bash
+docker ps
 ```
 
-Configurar o banco:
+Parar o banco:
+
+```bash
+docker compose down
+```
+
+Documentações úteis:
+
+- [PostgreSQL Docs](https://www.postgresql.org/docs/)
+- [Docker Compose Docs](https://docs.docker.com/compose/)
+
+---
+
+## 7. Configurar Django com PostgreSQL
+
+No arquivo `backend/config/settings.py`, alterar `DATABASES` para:
 
 ```python
 DATABASES = {
@@ -213,9 +350,152 @@ DATABASES = {
 }
 ```
 
-### 6. Criar model de tarefa
+Rodar migrations usando PostgreSQL:
 
-Em `tarefas/models.py`:
+```bash
+cd backend
+```
+
+Ativar o ambiente virtual, se necessário:
+
+```bash
+.venv\Scripts\activate
+```
+
+Executar:
+
+```bash
+python manage.py migrate
+```
+
+Rodar o servidor:
+
+```bash
+python manage.py runserver
+```
+
+---
+
+## 8. Criar `.gitignore`
+
+Na raiz do projeto, criar `.gitignore`:
+
+```gitignore
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.pub-cache/
+mobile/.pub/
+
+# Android / Gradle
+mobile/android/.gradle/
+mobile/android/app/build/
+
+# Python / Django
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/.env
+backend/db.sqlite3
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db
+```
+
+---
+
+## Resultado esperado
+
+Ao final, a estrutura deve estar parecida com:
+
+```text
+focus/
+├── backend/
+│   ├── config/
+│   ├── tarefas/
+│   ├── manage.py
+│   └── requirements.txt
+├── mobile/
+│   ├── android/
+│   ├── ios/
+│   ├── lib/
+│   ├── pubspec.yaml
+│   └── test/
+├── docs/
+├── docker-compose.yml
+├── .gitignore
+└── README.md
+```
+
+---
+
+# Tutorial 2: Backend com Django, DRF e PostgreSQL
+
+## Objetivo
+
+Criar uma API REST simples para cadastrar, listar, editar e excluir tarefas de estudo.
+
+Esse tutorial cobre a persistência no servidor usando **Django**, **Django REST Framework** e **PostgreSQL**.
+
+Documentações:
+
+- [Django Docs](https://docs.djangoproject.com/)
+- [Django REST Framework](https://www.django-rest-framework.org/)
+- [PostgreSQL Docs](https://www.postgresql.org/docs/)
+
+---
+
+## 1. Ativar ambiente virtual
+
+Dentro de `backend`:
+
+```bash
+.venv\Scripts\activate
+```
+
+No Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 2. Configurar apps no Django
+
+No arquivo `backend/config/settings.py`, adicionar os apps:
+
+```python
+INSTALLED_APPS = [
+    # apps padrão do Django
+
+    'rest_framework',
+    'drf_spectacular',
+
+    'tarefas',
+]
+```
+
+Adicionar também a configuração do schema da API:
+
+```python
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+```
+
+---
+
+## 3. Criar model de tarefa
+
+Em `backend/tarefas/models.py`:
 
 ```python
 from django.db import models
@@ -230,9 +510,11 @@ class Tarefa(models.Model):
         return self.titulo
 ```
 
-### 7. Criar serializer
+---
 
-Criar `tarefas/serializers.py`:
+## 4. Criar serializer
+
+Criar `backend/tarefas/serializers.py`:
 
 ```python
 from rest_framework import serializers
@@ -244,9 +526,11 @@ class TarefaSerializer(serializers.ModelSerializer):
         fields = '__all__'
 ```
 
-### 8. Criar viewset
+---
 
-Em `tarefas/views.py`:
+## 5. Criar viewset
+
+Em `backend/tarefas/views.py`:
 
 ```python
 from rest_framework.viewsets import ModelViewSet
@@ -258,14 +542,17 @@ class TarefaViewSet(ModelViewSet):
     serializer_class = TarefaSerializer
 ```
 
-### 9. Criar rotas
+---
 
-Em `config/urls.py`:
+## 6. Criar rotas da API
+
+Em `backend/config/urls.py`:
 
 ```python
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from tarefas.views import TarefaViewSet
 
 router = DefaultRouter()
@@ -274,14 +561,26 @@ router.register(r'tarefas', TarefaViewSet)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
+
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 ]
 ```
 
-### 10. Rodar migrations e servidor
+---
+
+## 7. Rodar migrations
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
+```
+
+---
+
+## 8. Rodar servidor
+
+```bash
 python manage.py runserver
 ```
 
@@ -291,9 +590,17 @@ A API ficará disponível em:
 http://127.0.0.1:8000/api/tarefas/
 ```
 
+A documentação Swagger ficará em:
+
+```text
+http://127.0.0.1:8000/api/docs/
+```
+
+---
+
 ## Resultado esperado
 
-Ao final deste tutorial, deve ser possível criar, listar, editar e excluir tarefas pela API.
+Ao final, deve ser possível criar, listar, editar e excluir tarefas pela API.
 
 ---
 
@@ -303,27 +610,34 @@ Ao final deste tutorial, deve ser possível criar, listar, editar e excluir tare
 
 Criar uma tela simples no Flutter para exibir tarefas de estudo.
 
-Esse tutorial funciona como um exemplo inicial mais funcional que um “Hello World”.
+Esse tutorial funciona como um exemplo inicial mais útil que um “Hello World”.
 
-## Passo a passo
+Documentações:
 
-### 1. Criar projeto Flutter
+- [Flutter Docs](https://docs.flutter.dev/)
+- [Dart Docs](https://dart.dev/docs)
 
-Dentro da pasta `mobile`:
+---
+
+## 1. Entrar no projeto mobile
 
 ```bash
-flutter create .
+cd mobile
 ```
 
-### 2. Rodar o app
+---
+
+## 2. Rodar o app
 
 ```bash
 flutter run
 ```
 
-### 3. Criar tela com lista de tarefas
+---
 
-Substituir o conteúdo de `lib/main.dart` por:
+## 3. Criar tela de tarefas
+
+Substituir o conteúdo de `mobile/lib/main.dart` por:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -372,9 +686,19 @@ class ListaTarefasPage extends StatelessWidget {
 }
 ```
 
+---
+
+## 4. Executar novamente
+
+```bash
+flutter run
+```
+
+---
+
 ## Resultado esperado
 
-Ao final deste tutorial, o app deve exibir uma lista simples de tarefas de estudo.
+O app deve exibir uma lista simples de tarefas de estudo.
 
 ---
 
@@ -386,19 +710,48 @@ Consumir a API criada no Django e exibir as tarefas no aplicativo Flutter.
 
 Esse tutorial cobre a comunicação entre aplicativo mobile e servidor.
 
-## Passo a passo
+Documentações:
 
-### 1. Adicionar dependência HTTP
+- [Pacote HTTP](https://pub.dev/packages/http)
+- [Django REST Framework](https://www.django-rest-framework.org/)
 
-Dentro da pasta `mobile`:
+---
+
+## 1. Preparar o backend para acesso pelo app
+
+No arquivo `backend/config/settings.py`, ajustar `ALLOWED_HOSTS` para ambiente local:
+
+```python
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '10.0.2.2']
+```
+
+Rodar o backend aceitando conexões locais:
+
+```bash
+python manage.py runserver 0.0.0.0:8000
+```
+
+Observação:
+
+```text
+No emulador Android, o endereço 10.0.2.2 representa o localhost da máquina.
+```
+
+---
+
+## 2. Adicionar dependência HTTP no Flutter
+
+Dentro de `mobile`:
 
 ```bash
 flutter pub add http
 ```
 
-### 2. Criar model de tarefa
+---
 
-Criar `lib/tarefa.dart`:
+## 3. Criar model de tarefa
+
+Criar `mobile/lib/tarefa.dart`:
 
 ```dart
 class Tarefa {
@@ -425,9 +778,11 @@ class Tarefa {
 }
 ```
 
-### 3. Criar serviço de API
+---
 
-Criar `lib/tarefa_api.dart`:
+## 4. Criar serviço de API
+
+Criar `mobile/lib/tarefa_api.dart`:
 
 ```dart
 import 'dart:convert';
@@ -450,25 +805,42 @@ class TarefaApi {
 }
 ```
 
-Observação:
+---
 
-```text
-No emulador Android, usa-se 10.0.2.2 para acessar o localhost da máquina.
-No navegador ou desktop, pode ser necessário usar localhost ou 127.0.0.1.
-```
+## 5. Exibir tarefas da API
 
-### 4. Exibir tarefas da API
-
-Exemplo de tela:
+Substituir `mobile/lib/main.dart` por:
 
 ```dart
 import 'package:flutter/material.dart';
 import 'tarefa.dart';
 import 'tarefa_api.dart';
 
-class ListaTarefasApiPage extends StatelessWidget {
-  ListaTarefasApiPage({super.key});
+void main() {
+  runApp(const FocusApp());
+}
 
+class FocusApp extends StatelessWidget {
+  const FocusApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Focus',
+      theme: ThemeData(useMaterial3: true),
+      home: const ListaTarefasApiPage(),
+    );
+  }
+}
+
+class ListaTarefasApiPage extends StatefulWidget {
+  const ListaTarefasApiPage({super.key});
+
+  @override
+  State<ListaTarefasApiPage> createState() => _ListaTarefasApiPageState();
+}
+
+class _ListaTarefasApiPageState extends State<ListaTarefasApiPage> {
   final TarefaApi api = TarefaApi();
 
   @override
@@ -509,9 +881,11 @@ class ListaTarefasApiPage extends StatelessWidget {
 }
 ```
 
+---
+
 ## Resultado esperado
 
-Ao final deste tutorial, o app deve buscar tarefas do Django e exibir os dados na tela.
+O app deve buscar as tarefas cadastradas na API Django e exibir os dados na tela.
 
 ---
 
@@ -521,19 +895,29 @@ Ao final deste tutorial, o app deve buscar tarefas do Django e exibir os dados n
 
 Salvar tarefas localmente no aplicativo usando **SQLite** com **sqflite**.
 
-Esse tutorial cobre a persistência local no dispositivo.
+Esse tutorial cobre persistência local no dispositivo.
 
-## Passo a passo
+Documentações:
 
-### 1. Adicionar dependências
+- [Pacote sqflite](https://pub.dev/packages/sqflite)
+- [Pacote path](https://pub.dev/packages/path)
+- [Flutter SQLite Cookbook](https://docs.flutter.dev/cookbook/persistence/sqlite)
+
+---
+
+## 1. Adicionar dependências
+
+Dentro de `mobile`:
 
 ```bash
 flutter pub add sqflite path
 ```
 
-### 2. Criar banco local
+---
 
-Criar `lib/tarefa_database.dart`:
+## 2. Criar banco local
+
+Criar `mobile/lib/tarefa_database.dart`:
 
 ```dart
 import 'package:path/path.dart';
@@ -582,17 +966,98 @@ class TarefaDatabase {
 }
 ```
 
-### 3. Uso esperado
+---
 
-A classe `TarefaDatabase` permite:
+## 3. Testar na interface
 
-- criar o banco local;
-- salvar tarefas no dispositivo;
-- listar tarefas salvas.
+Substituir `mobile/lib/main.dart` por:
+
+```dart
+import 'package:flutter/material.dart';
+import 'tarefa_database.dart';
+
+void main() {
+  runApp(const FocusApp());
+}
+
+class FocusApp extends StatelessWidget {
+  const FocusApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Focus',
+      theme: ThemeData(useMaterial3: true),
+      home: const TarefasLocaisPage(),
+    );
+  }
+}
+
+class TarefasLocaisPage extends StatefulWidget {
+  const TarefasLocaisPage({super.key});
+
+  @override
+  State<TarefasLocaisPage> createState() => _TarefasLocaisPageState();
+}
+
+class _TarefasLocaisPageState extends State<TarefasLocaisPage> {
+  final database = TarefaDatabase();
+  List<Map<String, dynamic>> tarefas = [];
+
+  Future<void> carregarTarefas() async {
+    final dados = await database.listarTarefas();
+
+    setState(() {
+      tarefas = dados;
+    });
+  }
+
+  Future<void> adicionarTarefa() async {
+    await database.inserirTarefa(
+      'Estudar SQLite',
+      'Salvar dados localmente no app',
+    );
+
+    await carregarTarefas();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    carregarTarefas();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Tarefas Locais'),
+      ),
+      body: ListView.builder(
+        itemCount: tarefas.length,
+        itemBuilder: (context, index) {
+          final tarefa = tarefas[index];
+
+          return ListTile(
+            title: Text(tarefa['titulo']),
+            subtitle: Text(tarefa['descricao'] ?? ''),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: adicionarTarefa,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+```
+
+---
 
 ## Resultado esperado
 
-Ao final deste tutorial, o aplicativo deve conseguir armazenar tarefas localmente, mesmo sem comunicação com o servidor.
+O app deve salvar e listar tarefas no banco local do dispositivo.
 
 ---
 
@@ -604,17 +1069,25 @@ Usar **Provider** para atualizar a interface quando a lista de tarefas for alter
 
 Esse tutorial se relaciona com o padrão **Observer** definido na arquitetura.
 
-## Passo a passo
+Documentação:
 
-### 1. Adicionar Provider
+- [Pacote Provider](https://pub.dev/packages/provider)
+
+---
+
+## 1. Adicionar Provider
+
+Dentro de `mobile`:
 
 ```bash
 flutter pub add provider
 ```
 
-### 2. Criar provider de tarefas
+---
 
-Criar `lib/tarefa_provider.dart`:
+## 2. Criar provider de tarefas
+
+Criar `mobile/lib/tarefa_provider.dart`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -636,9 +1109,11 @@ class TarefaProvider extends ChangeNotifier {
 }
 ```
 
-### 3. Registrar provider no app
+---
 
-No `main.dart`:
+## 3. Registrar provider e consumir na tela
+
+Substituir `mobile/lib/main.dart` por:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -659,16 +1134,14 @@ class FocusApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: TarefasProviderPage(),
+    return MaterialApp(
+      title: 'Focus',
+      theme: ThemeData(useMaterial3: true),
+      home: const TarefasProviderPage(),
     );
   }
 }
-```
 
-### 4. Consumir provider na tela
-
-```dart
 class TarefasProviderPage extends StatelessWidget {
   const TarefasProviderPage({super.key});
 
@@ -701,9 +1174,11 @@ class TarefasProviderPage extends StatelessWidget {
 }
 ```
 
+---
+
 ## Resultado esperado
 
-Ao final deste tutorial, a tela deve atualizar automaticamente quando uma tarefa for adicionada ou removida.
+A tela deve atualizar automaticamente quando uma tarefa for adicionada ou removida.
 
 ---
 
@@ -715,17 +1190,37 @@ Criar uma notificação local simples para lembrar o estudante de uma tarefa ou 
 
 Esse tutorial cobre uma tecnologia específica do Focus.
 
-## Passo a passo
+Documentação:
 
-### 1. Adicionar dependência
+- [Pacote flutter_local_notifications](https://pub.dev/packages/flutter_local_notifications)
+
+---
+
+## 1. Adicionar dependência
+
+Dentro de `mobile`:
 
 ```bash
 flutter pub add flutter_local_notifications
 ```
 
-### 2. Criar serviço de notificações
+---
 
-Criar `lib/notificacao_service.dart`:
+## 2. Configurar permissão no Android
+
+No arquivo `mobile/android/app/src/main/AndroidManifest.xml`, adicionar a permissão dentro da tag `<manifest>`:
+
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+```
+
+Em versões recentes do Android, também pode ser necessário permitir notificações nas configurações do aplicativo.
+
+---
+
+## 3. Criar serviço de notificações
+
+Criar `mobile/lib/notificacao_service.dart`:
 
 ```dart
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -742,6 +1237,11 @@ class NotificacaoService {
     );
 
     await plugin.initialize(settings);
+
+    await plugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
   }
 
   Future<void> mostrarNotificacao() async {
@@ -764,26 +1264,81 @@ class NotificacaoService {
 }
 ```
 
-### 3. Usar a notificação no app
+---
 
-Exemplo de uso:
+## 4. Testar notificação na tela
+
+Substituir `mobile/lib/main.dart` por:
 
 ```dart
-final notificacaoService = NotificacaoService();
+import 'package:flutter/material.dart';
+import 'notificacao_service.dart';
 
-await notificacaoService.inicializar();
-await notificacaoService.mostrarNotificacao();
+void main() {
+  runApp(const FocusApp());
+}
+
+class FocusApp extends StatelessWidget {
+  const FocusApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Focus',
+      theme: ThemeData(useMaterial3: true),
+      home: const NotificacaoPage(),
+    );
+  }
+}
+
+class NotificacaoPage extends StatefulWidget {
+  const NotificacaoPage({super.key});
+
+  @override
+  State<NotificacaoPage> createState() => _NotificacaoPageState();
+}
+
+class _NotificacaoPageState extends State<NotificacaoPage> {
+  final notificacaoService = NotificacaoService();
+
+  @override
+  void initState() {
+    super.initState();
+    notificacaoService.inicializar();
+  }
+
+  Future<void> mostrarNotificacao() async {
+    await notificacaoService.mostrarNotificacao();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Notificações Locais'),
+      ),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: mostrarNotificacao,
+          child: const Text('Mostrar notificação'),
+        ),
+      ),
+    );
+  }
+}
 ```
+
+---
 
 ## Resultado esperado
 
-Ao final deste tutorial, o aplicativo deve conseguir exibir uma notificação local simples para o estudante.
+Ao clicar no botão, o aplicativo deve exibir uma notificação local.
 
 ---
 
 # Checklist Final
 
-Antes de responder a atividade, verificar se a Wiki possui:
+Antes de enviar a atividade, verificar se a página possui:
 
 | Item solicitado | Onde foi atendido |
 |---|---|
@@ -794,13 +1349,14 @@ Antes de responder a atividade, verificar se a Wiki possui:
 | Comunicação com servidor | Tutorial 4 |
 | Tecnologia específica do software | Tutorial 7 |
 | Gerenciamento de estado | Tutorial 6 |
+| Links de documentação e instalação | Ao longo dos tutoriais |
 | Links das videoaulas | Tabela inicial |
 
 ---
 
 # Link para Entrega
 
-Após finalizar a página na Wiki, responder a atividade com o link:
+Após finalizar a página na Wiki, responder a atividade com:
 
 ```text
 Link da Wiki dos Tutoriais: <colar-link-da-pagina>
