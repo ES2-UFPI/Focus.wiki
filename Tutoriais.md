@@ -1,25 +1,6 @@
 # Tutoriais do Projeto Focus
 
-## 1. Objetivo
-
-Esta página reúne os tutoriais básicos das tecnologias utilizadas no desenvolvimento do **Focus**.
-
-Os tutoriais usam como exemplo principal uma funcionalidade simples de **tarefas de estudo**, permitindo demonstrar:
-
-- preparação do ambiente;
-- criação do backend;
-- criação do aplicativo mobile;
-- persistência no servidor;
-- comunicação entre Flutter e API;
-- persistência local;
-- gerenciamento de estado;
-- notificações locais.
-
-Cada tutorial deve possuir uma videoaula correspondente.
-
----
-
-## 2. Lista de Tutoriais
+## 1. Lista de Tutoriais
 
 | Nº | Tutorial | Tecnologia principal | Vídeo |
 |---|---|---|---|
