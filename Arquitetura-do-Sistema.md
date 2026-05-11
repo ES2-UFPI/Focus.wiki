@@ -2,9 +2,11 @@
 
 ## 1. Visão Geral da Arquitetura
 
-A arquitetura do Focus foi organizada em camadas, seguindo uma visão top-down da aplicação. Essa organização parte da interface usada pelo estudante e vai até os mecanismos responsáveis por armazenar, buscar e sincronizar os dados do sistema.
+A arquitetura do **Focus** foi definida com base na necessidade de organizar um aplicativo que não se limita ao cadastro de tarefas, mas que também envolve planejamento de estudos, acompanhamento de sessões, cálculo de desempenho, metas, grupos, ranking, notificações e sincronização de dados.
 
-O padrão arquitetural adotado é a **arquitetura em camadas**, separando apresentação, aplicação, domínio, dados e infraestrutura. Essa divisão evita que a interface fique misturada com regras de negócio e impede que o domínio dependa diretamente de detalhes técnicos como banco de dados, API ou serviços externos.
+Por esse motivo, a aplicação foi estruturada em camadas, separando responsabilidades de interface, fluxo da aplicação, regras de negócio, acesso a dados e infraestrutura. Essa divisão permite que o sistema evolua sem concentrar lógica importante nas telas ou acoplar diretamente as regras do aplicativo a detalhes técnicos, como banco local, API REST ou serviços externos.
+
+O padrão adotado é uma **arquitetura em camadas**, pois ele atende bem ao contexto atual do projeto: um aplicativo mobile com regras de domínio próprias, necessidade de persistência local, possibilidade de operação parcialmente offline e integração futura com backend remoto.
 
 ```mermaid
 flowchart TB
@@ -20,69 +22,59 @@ flowchart TB
     D <--> E
 ```
 
-O Focus é um aplicativo de planejamento e acompanhamento de estudos voltado a melhorar a rotina e a performance do estudante. Dentro dessa arquitetura, cada camada possui uma função específica para permitir que o sistema organize tarefas, sessões de estudo, metas, desempenho e grupos de forma estruturada.
+Essa escolha também favorece a manutenção do projeto pela equipe, já que cada parte do sistema passa a ter um papel mais definido. Alterações na interface, nas regras de estudo, no armazenamento local ou na comunicação com servidor podem ser feitas com menor impacto sobre as demais partes da aplicação.
 
-Essa separação também facilita a evolução do sistema. Por exemplo, o armazenamento pode começar com cache local e depois se integrar a um backend remoto sem que a interface precise ser completamente reescrita.
+---
 
-## 2. Camada de Apresentação
+## 2. Camadas da Aplicação
 
-A camada de apresentação representa a parte visual do aplicativo, ou seja, tudo aquilo com que o estudante interage diretamente. Nessa camada ficam as telas, botões, formulários, listas, cards, gráficos e demais componentes visuais do Focus.
+### 2.1 Camada de Apresentação
 
-É por meio dessa camada que o estudante acessa funcionalidades como visualizar tarefas, iniciar sessões de estudo, acompanhar metas, consultar desempenho e participar de grupos. A camada de apresentação deve apenas exibir informações e capturar ações do usuário, sem conter regras de negócio complexas.
+A camada de apresentação será responsável pela interface mobile do **Focus**, implementada com **Flutter**. Ela concentra as telas e componentes visuais usados pelo estudante para interagir com funcionalidades como tarefas, sessões de estudo, metas, desempenho e grupos.
 
-No Focus, essa camada será implementada com Flutter. As telas enviam eventos para a camada de aplicação, como “iniciar sessão”, “salvar tarefa”, “abrir grupo” ou “visualizar desempenho”. A partir disso, a camada de aplicação assume o controle do fluxo.
+A decisão de manter essa camada restrita à exibição de dados e captura de ações evita que regras importantes fiquem espalhadas pela interface. No contexto do Focus, isso é importante porque funcionalidades como conclusão de sessão, cálculo de progresso e atualização de metas não devem depender diretamente da forma como uma tela foi construída.
 
-Essa separação evita que a interface acesse diretamente banco de dados ou serviços externos. Com isso, as telas ficam mais simples, reutilizáveis e fáceis de manter.
+Assim, a apresentação envia eventos para a camada de aplicação, como iniciar uma sessão, concluir uma tarefa, consultar desempenho ou acessar um grupo, mantendo a interface mais simples e substituível.
 
-## 3. Camada de Aplicação
+### 2.2 Camada de Aplicação
 
-A camada de aplicação é responsável por coordenar as ações do usuário dentro do sistema. Ela recebe os eventos vindos da interface, controla o estado da aplicação e decide quais regras ou operações precisam ser executadas.
+A camada de aplicação coordena os casos de uso do sistema. Ela recebe as ações vindas da interface, organiza o fluxo necessário e aciona as regras e repositórios adequados.
 
-No Focus, essa camada atua como intermediária entre a interface e o domínio. Por exemplo, quando o estudante finaliza uma sessão de estudo, a aplicação recebe essa ação, aciona as regras necessárias, solicita o salvamento dos dados e atualiza as informações exibidas na tela.
+No Focus, essa camada é importante porque muitas funcionalidades envolvem mais de uma operação. Por exemplo, ao concluir uma sessão de estudo, o sistema pode precisar validar a sessão, registrar sua duração, atualizar o desempenho do estudante, salvar os dados e refletir essa alteração na interface.
 
-Essa camada também é responsável por manter a interface sincronizada com o estado atual do sistema. Para isso, pode ser utilizado o Provider, que permite notificar a interface quando uma informação muda, como uma meta atualizada ou uma sessão concluída.
+O uso do **Provider** se encaixa nessa camada como mecanismo de gerenciamento de estado, permitindo que a interface acompanhe mudanças relevantes sem assumir a responsabilidade pelas regras do sistema.
 
-A camada de aplicação não deve conter toda a regra de negócio do sistema. Seu papel principal é orquestrar o fluxo: receber ações, chamar o domínio, acessar repositórios quando necessário e atualizar a apresentação.
+### 2.3 Camada de Domínio
 
-## 4. Camada de Domínio
+A camada de domínio concentra as regras centrais do **Focus**. É nela que ficam as decisões relacionadas ao funcionamento real da aplicação, como cálculo de progresso, status de tarefas, conclusão de sessões, metas individuais, metas coletivas, desempenho e ranking.
 
-A camada de domínio concentra as principais regras de negócio do Focus. Ela representa o comportamento central do sistema, independentemente da interface, do banco de dados ou da tecnologia usada para comunicação externa.
+Essa separação é necessária porque o valor principal do Focus está justamente nessas regras. O sistema não é apenas uma interface para salvar dados; ele precisa interpretar a rotina do estudante e transformar registros de estudo em acompanhamento de evolução.
 
-Nessa camada ficam regras relacionadas a tarefas acadêmicas, provas, sessões de estudo, metas, desempenho, grupos de estudo, ranking e lembretes. Por exemplo, é no domínio que se define quando uma tarefa está atrasada, quando uma sessão foi concluída ou como o progresso de uma meta deve ser calculado.
+Ao manter essas regras no domínio, a aplicação evita duplicações e reduz o risco de comportamentos inconsistentes entre diferentes telas ou módulos.
 
-O domínio também ajuda a manter o sistema mais consistente. Em vez de espalhar regras pelas telas ou pelos repositórios, as decisões importantes ficam concentradas em uma camada própria, facilitando manutenção e testes.
+### 2.4 Camada de Dados
 
-No Focus, essa camada é essencial porque o sistema não deve ser apenas um cadastro de tarefas. As regras de desempenho, metas, sessões de estudo e grupos são o que tornam a aplicação mais ligada ao acompanhamento real da rotina do estudante.
+A camada de dados será responsável por intermediar o acesso às informações do sistema por meio de repositórios. Esses repositórios permitem que as camadas superiores solicitem dados sem depender diretamente da origem dessas informações.
 
-## 5. Camada de Dados
+Essa escolha é importante para o Focus porque o projeto pode combinar armazenamento local, cache e dados remotos. Uma sessão de estudo, por exemplo, pode ser salva localmente e depois sincronizada com o backend. Para o domínio, o mais importante é obter ou persistir a informação; os detalhes de SQLite, API ou sincronização ficam isolados nas camadas inferiores.
 
-A camada de dados é responsável por intermediar o acesso às informações utilizadas pelo sistema. Ela não representa o banco de dados em si, mas sim os componentes que fazem a ponte entre o domínio e os mecanismos de armazenamento.
+Com isso, o sistema se torna mais preparado para mudanças futuras na estratégia de armazenamento.
 
-No Focus, essa camada pode ser representada por repositórios, como repositórios de sessões, tarefas, metas, grupos e lembretes. Esses repositórios escondem das camadas superiores se a informação vem de um banco local, de uma API remota ou de um cache.
+### 2.5 Camada de Infraestrutura
 
-Essa abordagem evita que o domínio dependa diretamente de detalhes técnicos. Por exemplo, uma regra de desempenho não precisa saber se as sessões estudadas foram carregadas do SQLite ou do backend remoto; ela apenas solicita os dados necessários por meio do repositório.
+A camada de infraestrutura concentra os recursos técnicos externos ou específicos de implementação, como banco local, API REST, autenticação, banco remoto e notificações.
 
-A camada de dados também facilita mudanças futuras. Se o sistema trocar a forma de armazenamento ou adicionar sincronização com servidor, as alterações ficam concentradas nessa camada e na infraestrutura, sem afetar diretamente a interface ou as regras principais.
+No contexto do Focus, essa camada é necessária porque algumas funcionalidades dependem de recursos fora do aplicativo mobile. Grupos de estudo, ranking, metas coletivas, conta de usuário e sincronização entre dispositivos exigem comunicação com um backend remoto. Já lembretes de provas, tarefas e sessões planejadas dependem de serviços de notificação.
 
-## 6. Camada de Infraestrutura
+Ao isolar esses recursos na infraestrutura, o restante da aplicação não fica preso a uma tecnologia específica. Isso permite trocar ou adaptar ferramentas sem comprometer as regras principais do sistema.
 
-A camada de infraestrutura contém os recursos técnicos que dão suporte ao funcionamento do sistema. Ela implementa detalhes como banco de dados local, comunicação com backend, autenticação, banco remoto e notificações.
+---
 
-No Focus, essa camada pode incluir SQLite para cache local ou suporte offline parcial, uma API REST para comunicação com o servidor, um banco remoto para dados sincronizados e serviços de notificação para alertas de tarefas, provas e sessões planejadas.
+## 3. Módulos e Subsistemas
 
-Essa camada é a mais próxima das tecnologias externas. Por isso, ela deve ficar isolada das regras principais do sistema. O domínio não deve depender diretamente de comandos SQL, chamadas HTTP ou APIs de notificação.
+Além da divisão em camadas, o Focus será organizado em módulos funcionais. Essa divisão não representa uma separação física obrigatória em aplicações diferentes, mas sim uma forma de agrupar responsabilidades relacionadas dentro do sistema.
 
-A existência dessa camada também permite justificar melhor a evolução do Focus. Como o sistema possui conta real, grupos de estudo, metas coletivas, ranking e sincronização entre dispositivos, parte da infraestrutura precisa existir fora do celular, em um backend remoto.
-
-## 7. Visão Geral dos Módulos e Subsistemas
-
-Além da divisão em camadas, o Focus também é organizado em módulos funcionais. Esses módulos representam agrupamentos de responsabilidades do sistema, não classes individuais.
-
-Um módulo é uma área funcional do sistema, ou seja, uma parte responsável por agrupar funcionalidades relacionadas. Por exemplo, o módulo Acadêmico reúne funcionalidades ligadas a matérias, tarefas acadêmicas e provas. Já o módulo de Sessões de Estudo reúne funcionalidades ligadas ao planejamento, execução e registro das sessões.
-
-De forma geral, a diferença é: **camada** representa um nível arquitetural do sistema; **módulo** representa uma área funcional do sistema; e **classe** representa um objeto ou conceito do domínio.
-
-Os módulos ajudam a dividir o sistema por áreas de funcionamento. Dessa forma, a arquitetura fica mais clara e cada parte do sistema possui uma responsabilidade bem definida.
+A escolha por módulos ajuda a manter a arquitetura mais organizada, principalmente porque o Focus possui áreas com responsabilidades bem distintas: autenticação, rotina acadêmica, sessões de estudo, desempenho, grupos e notificações.
 
 | Módulo / Subsistema | Responsabilidade geral |
 |---|---|
@@ -95,13 +87,13 @@ Os módulos ajudam a dividir o sistema por áreas de funcionamento. Dessa forma,
 | Notificações | Envia lembretes sobre sessões, provas, tarefas e grupos |
 | Persistência e Sincronização | Controla cache local, backend, banco remoto e sincronização |
 
-O detalhamento de cada módulo será apresentado em uma página própria da Wiki. Nesta página, eles aparecem apenas como uma visão geral dos subsistemas que compõem o Focus.
+Essa organização facilita a evolução do projeto porque cada módulo passa a ter um foco claro. Por exemplo, mudanças no ranking não devem afetar diretamente o cadastro de tarefas, assim como ajustes na autenticação não devem alterar a lógica de cálculo de desempenho.
 
-## 8. Comunicação entre Camadas e Módulos
+---
 
-A comunicação entre as camadas segue uma ordem definida. A camada de apresentação envia ações para a camada de aplicação, que coordena o fluxo e chama a camada de domínio. O domínio aplica as regras necessárias e utiliza a camada de dados para buscar ou salvar informações.
+## 4. Comunicação entre Camadas e Módulos
 
-A camada de dados, por sua vez, acessa a infraestrutura adequada, como SQLite local, API REST, banco remoto ou serviço de notificações. Depois que a operação é concluída, o resultado retorna pelas camadas até chegar novamente à interface.
+A comunicação entre as camadas segue um fluxo controlado, evitando que partes mais externas do sistema acessem diretamente detalhes internos ou técnicos. A interface aciona a aplicação; a aplicação coordena o caso de uso; o domínio aplica as regras necessárias; a camada de dados acessa ou salva informações; e a infraestrutura executa os detalhes técnicos.
 
 ```mermaid
 flowchart LR
@@ -122,30 +114,58 @@ flowchart LR
     APP --> UI
 ```
 
-A comunicação entre os módulos também deve respeitar essa arquitetura. Um módulo não deve acessar diretamente a infraestrutura de outro módulo. Quando uma funcionalidade precisa de dados ou regras de outra parte do sistema, essa comunicação deve passar pelas camadas adequadas, principalmente pela aplicação, domínio e repositórios.
+Essa comunicação foi definida dessa forma para evitar acoplamento direto entre tela, banco de dados e serviços externos. No Focus, isso é especialmente importante porque uma mesma ação pode afetar diferentes partes do sistema.
 
-Por exemplo, o módulo de Desempenho pode usar informações de sessões de estudo concluídas para calcular métricas do estudante. Porém, ele não deve acessar diretamente o banco de dados. Esse acesso deve ser feito por meio da camada de dados.
+Por exemplo, ao concluir uma sessão de estudo, o sistema pode registrar a sessão, atualizar o desempenho, verificar metas e sincronizar os dados. Mesmo envolvendo mais de um módulo, esse fluxo deve passar pelas camadas adequadas, sem que uma tela ou módulo acesse diretamente a infraestrutura de outro.
 
 Exemplo de fluxo:
 
 ```text
 O estudante conclui uma sessão de estudo.
-A interface envia essa ação para a aplicação.
-A aplicação chama as regras de domínio da sessão.
-O domínio atualiza o status e a duração da sessão.
-A camada de dados salva a informação.
-O desempenho é atualizado com base nos dados da sessão.
-A interface exibe o novo progresso do estudante.
+A apresentação envia essa ação para a aplicação.
+A aplicação coordena o caso de uso de conclusão da sessão.
+O domínio valida e atualiza as informações da sessão.
+A camada de dados persiste a alteração.
+O desempenho é recalculado com base nos dados atualizados.
+A interface recebe o novo estado e exibe o progresso atualizado.
 ```
 
-## 9. Bibliotecas, Serviços e Sistemas Externos
+Dessa forma, os módulos podem colaborar entre si sem quebrar a organização arquitetural do sistema.
 
-A arquitetura do Focus utiliza bibliotecas e serviços de apoio para implementar as funcionalidades do sistema.
+---
 
-No aplicativo mobile, o Flutter é usado para construção da interface, Dart como linguagem principal e Provider para gerenciamento de estado. Para armazenamento local, pode ser utilizado SQLite com a biblioteca sqflite, permitindo cache e suporte offline parcial.
+## 5. Bibliotecas, Serviços e Sistemas Externos
 
-Na comunicação remota, o sistema utiliza uma API REST para conectar o aplicativo ao backend. O backend é responsável por operações como autenticação, sincronização de dados, grupos de estudo, metas coletivas e ranking.
+As tecnologias escolhidas para o **Focus** foram definidas com base nas necessidades atuais do projeto e na possibilidade de evolução futura da aplicação.
 
-O sistema também pode utilizar um serviço externo de notificações push. Esse serviço permite enviar lembretes diretamente ao celular do estudante, mesmo quando o aplicativo não está aberto.
+No aplicativo mobile, o **Flutter** será utilizado por permitir o desenvolvimento multiplataforma com uma única base de código. O **Dart** será a linguagem principal da aplicação, e o **Provider** será usado para gerenciamento de estado por atender bem ao nível de complexidade inicial do projeto.
 
-Esses recursos externos não fazem parte das regras centrais do domínio. Eles são tratados como detalhes de infraestrutura e devem ser acessados somente pelas camadas adequadas.
+Para armazenamento local, o uso de **SQLite** com **sqflite** é adequado porque o Focus pode se beneficiar de cache e suporte offline parcial, principalmente em funcionalidades como tarefas, sessões planejadas e histórico de estudos.
+
+A comunicação com o backend será feita por meio de uma **API REST**. Essa escolha é suficiente para o escopo do projeto, pois permite integrar autenticação, sincronização, grupos de estudo, ranking e metas coletivas de forma clara e padronizada.
+
+As notificações serão tratadas como serviço externo de infraestrutura, já que lembretes de provas, tarefas e sessões precisam funcionar mesmo quando o aplicativo não estiver aberto.
+
+Essas bibliotecas e serviços não definem a regra de negócio do Focus. Eles dão suporte técnico à aplicação e, por isso, ficam isolados das decisões centrais do domínio.
+
+---
+
+## 6. Decisões Arquiteturais
+
+A arquitetura proposta prioriza clareza, separação de responsabilidades e possibilidade de evolução. Considerando o escopo atual do Focus, uma arquitetura em camadas é suficiente para organizar o projeto sem adicionar complexidade desnecessária.
+
+A aplicação não foi planejada como microsserviços, pois o sistema ainda possui um escopo inicial concentrado e uma equipe reduzida. Separar o backend em vários serviços neste momento aumentaria a complexidade de desenvolvimento, testes, deploy e comunicação entre partes do sistema sem trazer ganho proporcional.
+
+Também não há necessidade inicial de uma arquitetura serverless, pois o Focus depende de fluxos contínuos de autenticação, sincronização, grupos, ranking e persistência de dados, que se encaixam melhor em uma API backend tradicional.
+
+Dessa forma, a solução adotada mantém o projeto simples o suficiente para ser desenvolvido e mantido pela equipe, mas organizado o bastante para permitir crescimento futuro.
+
+---
+
+## 7. Considerações Finais
+
+A arquitetura do Focus foi pensada para sustentar as principais necessidades do projeto: organização da rotina de estudos, acompanhamento de desempenho, interação entre estudantes, notificações e sincronização de dados.
+
+A separação em camadas evita que decisões de interface, regra de negócio e infraestrutura fiquem misturadas. Já a divisão em módulos funcionais facilita a leitura do sistema e a distribuição das responsabilidades entre as partes da aplicação.
+
+Com essa organização, o Focus pode iniciar com uma estrutura mais simples, mas preparada para evoluir conforme novas funcionalidades forem adicionadas.
