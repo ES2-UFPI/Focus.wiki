@@ -24,7 +24,7 @@ Cada tutorial deve possuir uma videoaula correspondente.
 | Nº | Tutorial | Tecnologia principal | Vídeo |
 |---|---|---|---|
 | 1 | Preparação do Ambiente | Git, Flutter, Python, Docker, Django | (https://youtu.be/YzzOEyAX7ho) |
-| 2 | Persistência Local Back-end | (https://youtu.be/VJEZ1rnEz7U) |
+| 2 | Persistência Local Back-end | Django, Django REST Framework, Docker (PostgreSQL) | (https://youtu.be/VJEZ1rnEz7U) |
 | 3 | Aplicativo Flutter Básico | Flutter, Dart | [Adicionar link do vídeo]() |
 | 4 | Comunicação Flutter com API | Flutter, HTTP, API REST | [Adicionar link do vídeo]() |
 | 5 | Persistência Local Mobile | SQLite, sqflite | [Adicionar link do vídeo]() |
