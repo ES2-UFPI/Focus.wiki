@@ -1,6 +1,6 @@
 # Tutoriais do Projeto Focus
 
-## 1. Lista de Tutoriais
+## Lista de Tutoriais
 
 | Nº | Tutorial | Tecnologia principal | Vídeo |
 |---|---|---|---|
