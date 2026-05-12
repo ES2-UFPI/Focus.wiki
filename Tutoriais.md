@@ -7,7 +7,7 @@
 | 1 | Preparação do Ambiente | Git, Flutter, Python, Docker, Django | (https://youtu.be/YzzOEyAX7ho) |
 | 2 | Persistência Back-end Servidor | Django, Django REST Framework, Docker, PostgreSQL | (https://youtu.be/VJEZ1rnEz7U) |
 | 3 | Persistência Mobile Local | SQLite, sqflite | (https://drive.google.com/file/d/1qOznxa2QIGbTmxCFzQLQ-1erZlPgIx57/view?usp=drive_link) |
-| 4 | Comunicação Flutter API | Flutter, HTTP, API REST | [Adicionar link do vídeo]() |
+| 4 | Comunicação Flutter API | Flutter, HTTP, API REST | (https://www.youtube.com/watch?v=uxLfCIbKznE) |
 | 5 | Aplicativo Flutter Básico | Flutter, Dart | [Adicionar link do vídeo]() |
 
 ---
