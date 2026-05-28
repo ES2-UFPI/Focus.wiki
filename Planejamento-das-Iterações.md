@@ -6,7 +6,7 @@
 | Data       | Versão | Descrição                                          | Ator           |
 | ---------- | ------ | -------------------------------------------------- | -------------- |
 | 13/05/2026 | 0.1    | Sprint 1: Planejamento inicial                     | Caio Victor    |
-| 27/05/2026 | 0.2    | Sprint 1: Encerramento, review e retrospective     | Equipe Focus   |
+| 27/05/2026 | 0.2    | Sprint 1: Encerramento, review e retrospective     | Diogo Oliveira |
  
 ---
  
@@ -26,9 +26,9 @@
  
 | Papel                                    | Nome           |
 | ---------------------------------------- | -------------- |
-| Líder da Sprint, Desenvolvedor e Revisor | Caio Victor    |
+| Líder da Sprint, Desenvolvedor e Revisor | Diogo Oliveira |
 | Desenvolvedor e Revisor                  | Samuel Furtado |
-| Desenvolvedor e Revisor                  | Diogo Oliveira |
+| Desenvolvedor e Revisor                  | Caio Victor    |
 | Desenvolvedor e Revisor                  | Vinicius Nunes |
  
 ## Objetivo da Sprint
