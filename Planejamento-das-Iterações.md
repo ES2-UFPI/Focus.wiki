@@ -19,7 +19,7 @@
 | ---------- | ----- |
 | Data de Início | 19/05/2026 |
 | Data de Término | 28/05/2026 |
-| Total de Pontos | 34 |
+| Total de Pontos |  |
 | Duração | 9 dias |
 | Líder da Sprint | Diogo Oliveira |
 
