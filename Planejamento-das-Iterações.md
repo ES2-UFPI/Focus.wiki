@@ -21,7 +21,7 @@
 | Data de Término | 28/05/2026 |
 | Total de Pontos | 34 |
 | Duração | 9 dias |
-| Líder da Sprint | Caio Victor |
+| Líder da Sprint | Diogo Oliveira |
 
 ---
 
