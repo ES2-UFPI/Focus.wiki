@@ -1,6 +1,6 @@
 # Atalhos
 
-- [1ª Iteração](#1-iteração)
+- [1ª Iteração (Sprint I)](#1-iteração)
 
 # Histórico de revisões deste documento
 
