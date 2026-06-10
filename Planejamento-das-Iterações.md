@@ -45,9 +45,9 @@
 | Validadores de segurança e consistência horária | #193 | 3 | Caio Victor | [ X ] |
 | Desenvolvimento do endpoint de agenda cronológica | #194 | 5 | Caio Victor | [ X ] |
 | Motor de recomendações de estudos | #195 | 5 | Caio Victor | [ X ] |
-| Tela de atividades acadêmicas (frontend) | #197 | 3 | Samuel Furtado | [ X ] |
-| Formulário de cadastro e edição de eventos (frontend) | #198 | 3 | Samuel Furtado | [ X ] |
-| Grade semanal de eventos (frontend) | #199 | 3 | Samuel Furtado | [ X ] |
+| Tela de atividades acadêmicas (frontend) | #197 | 4 | Samuel Furtado | [ X ] |
+| Formulário de cadastro e edição de eventos (frontend) | #198 | 5 | Samuel Furtado | [ X ] |
+| Grade semanal de eventos (frontend) | #199 | 4 | Samuel Furtado | [ X ] |
 | Integração com API autenticada de eventos (frontend) | #200 | 2 | Samuel Furtado | [ X ] |
 | Criar entidade e CRUD de metas semanais | #20 | 2 | Vinicius Nunes | [ ] |
 | Implementar acompanhamento de metas | #20 | 1 | Vinicius Nunes | [ ] |
