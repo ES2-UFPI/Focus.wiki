@@ -41,14 +41,14 @@
 | Criar rotas e serviços de ciclo de estudos | #17 | 2 | Diogo Oliveira | [ ] |
 | Implementar algoritmo de priorização automática | #21 | 3 | Diogo Oliveira | [ ] |
 | Criar endpoint de tarefas priorizadas | #21 | 2 | Diogo Oliveira | [ ] |
-| Criar estrutura de sugestões de estudo | #18 | 2 | Samuel Furtado | [ ] |
-| Implementar lógica de recomendação de estudos | #18 | 3 | Samuel Furtado | [ ] |
-| Criar endpoints de sugestões | #24 | 1 | Samuel Furtado | [ ] |
-| Implementar cálculo de tempo por disciplina | #24 | 2 | Samuel Furtado | [ ] |
-| Criar estrutura de revisões automáticas | #19 | 2 | Caio Victor | [ ] |
-| Implementar geração automática de revisões | #19 | 3 | Caio Victor | [ ] |
-| Criar estrutura base do dashboard | #22 | 2 | Caio Victor | [ ] |
-| Implementar gráficos e métricas do dashboard | #22 | 3 | Caio Victor | [ ] |
+| Modelagem e estrutura de eventos acadêmicos | #192 | 1 | Caio Victor | [ X ] |
+| Validadores de segurança e consistência horária | #193 | 2 | Caio Victor | [ X ] |
+| Desenvolvimento do endpoint de agenda cronológica | #194 | 3 | Caio Victor | [ X ] |
+| Motor de recomendações de estudos | #195 | 3 | Caio Victor | [ X ] |
+| Tela de atividades acadêmicas (frontend) | #197 | 3 | Samuel Furtado | [ X ] |
+| Formulário de cadastro e edição de eventos (frontend) | #198 | 3 | Samuel Furtado | [ X ] |
+| Grade semanal de eventos (frontend) | #199 | 3 | Samuel Furtado | [ X ] |
+| Integração com API autenticada de eventos (frontend) | #200 | 2 | Samuel Furtado | [ X ] |
 | Criar entidade e CRUD de metas semanais | #20 | 2 | Vinicius Nunes | [ ] |
 | Implementar acompanhamento de metas | #20 | 1 | Vinicius Nunes | [ ] |
 | Criar formulário de feedback pós-estudo | #25 | 2 | Vinicius Nunes | [ ] |
