@@ -6,8 +6,7 @@
 
 | Data       | Versão | Descrição                                      | Ator           |
 | ---------- | ------- | ---------------------------------------------- | -------------- |
-| 13/05/2026 | 0.1     | Sprint 1: Planejamento inicial                 | Caio Victor    |
-| 27/05/2026 | 0.2     | Sprint 1: Encerramento, review e retrospective | Diogo Oliveira |
+| 27/05/2026 | 0.2     | Sprint 1: Planejamento da Sprint | Diogo Oliveira |
 
 ---
 
@@ -17,10 +16,10 @@
 
 | Descrição | Valor |
 | ---------- | ----- |
-| Data de Início | 19/05/2026 |
-| Data de Término | 28/05/2026 |
+| Data de Início | 28/05/2026 |
+| Data de Término | 11/06/2026 |
 | Total de Pontos |  |
-| Duração | 9 dias |
+| Duração | 14 dias |
 | Líder da Sprint | Diogo Oliveira |
 
 ---
