@@ -41,10 +41,10 @@
 | Criar rotas e serviços de ciclo de estudos | #17 | 2 | Diogo Oliveira | [ ] |
 | Implementar algoritmo de priorização automática | #21 | 3 | Diogo Oliveira | [ ] |
 | Criar endpoint de tarefas priorizadas | #21 | 2 | Diogo Oliveira | [ ] |
-| Modelagem e estrutura de eventos acadêmicos | #192 | 1 | Caio Victor | [ X ] |
-| Validadores de segurança e consistência horária | #193 | 2 | Caio Victor | [ X ] |
-| Desenvolvimento do endpoint de agenda cronológica | #194 | 3 | Caio Victor | [ X ] |
-| Motor de recomendações de estudos | #195 | 3 | Caio Victor | [ X ] |
+| Modelagem e estrutura de eventos acadêmicos | #192 | 2 | Caio Victor | [ X ] |
+| Validadores de segurança e consistência horária | #193 | 3 | Caio Victor | [ X ] |
+| Desenvolvimento do endpoint de agenda cronológica | #194 | 5 | Caio Victor | [ X ] |
+| Motor de recomendações de estudos | #195 | 5 | Caio Victor | [ X ] |
 | Tela de atividades acadêmicas (frontend) | #197 | 3 | Samuel Furtado | [ X ] |
 | Formulário de cadastro e edição de eventos (frontend) | #198 | 3 | Samuel Furtado | [ X ] |
 | Grade semanal de eventos (frontend) | #199 | 3 | Samuel Furtado | [ X ] |
