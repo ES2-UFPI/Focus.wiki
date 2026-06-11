@@ -53,6 +53,6 @@
 | o novo AppScaffold FRONT END| issue (#212) | 3 | Vinicius Nunes | [ ] |
 | Biblioteca de Materiais para o novo AppScaffold | #207 | 3 | Vinicius Nunes | [ ] |
 | Tela de Gerenciamento de Atividades Acadêmicas | #203 | 4 | Vinicius Nunes | [ ] |
-| To-do List vinculada aos eventos de Atividades Acadêmicas | #214 | 6 | Vinicius Nunes | [ ] |
+| To-do List vinculada aos eventos de Atividades Acadêmicas | #214 | 5 | Vinicius Nunes | [ ] |
 
 ## Implementado
