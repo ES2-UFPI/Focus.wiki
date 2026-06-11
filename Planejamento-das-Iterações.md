@@ -55,5 +55,3 @@
 | Implementar armazenamento e visualização de feedbacks | #25 | 3 | Vinicius Nunes | [ ] |
 
 ## Implementado
-
-_A preencher ao final da Sprint._
