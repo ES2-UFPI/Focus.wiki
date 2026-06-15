@@ -1,32 +1,4 @@
-# Retrospectiva e Documentação da Iteração I
-
-## Sprint Retrospective
-
-### Objetivo
-
-melhoria incremental contínua, inspeção e adaptação dos processos de trabalho do Time de Scrum;
-
-### Foco
-
-desenvolvimento do Sprint, avaliando:
-
-* processos de trabalho
-* dinâmicas, comportamentos e práticas
-* ferramentas utilizadas e ambiente
-
-### Ao final
-
-planejar melhorias necessárias.
-
-### Diretiva da retrospectiva
-
-Não julgar desempenho/interesse individual, o importante é identificar problemas e trabalhar p/ melhorar o processo de desenvolvimento.
-
-> “Independente do que descobrirmos, entendemos e verdadeiramente acreditamos que todos fizeram o melhor trabalho que puderam, dados o que sabiam no momento, suas competências e habilidades, os recursos disponíveis, e a situação que se apresentou.” (Kerth, 2001)
-
----
-
-# Documentar encerramento da Iteração na Wiki
+# Sprint Retrospective
 
 ## Sprint Review
 
