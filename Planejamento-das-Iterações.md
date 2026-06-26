@@ -160,6 +160,7 @@
 | | | | | Caio Victor | [ ] |
 | | | | | Caio Victor | [ ] |
 | | | | | Caio Victor | [ ] |
-| | | | | Vinicius Nunes | [ ] |
-| | | | | Vinicius Nunes | [ ] |
-| | | | | Vinicius Nunes | [ ] |
+|Melhorar e repaginar a tela de gerenciamento de atividades academicas | |#214 | | Vinicius Nunes | [ ] |
+|Pomodoro | |#34 | | Vinicius Nunes | [ ] |
+|sessão de notas| |#223 | | Vinicius Nunes | [ ] |
+|Revisão Inteligente/sessão| |#224 | | Vinicius Nunes | [ ] |
