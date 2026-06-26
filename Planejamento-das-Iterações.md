@@ -120,3 +120,45 @@
 * Atualizar a documentação do projeto sempre que houver alterações relevantes na configuração do ambiente.
 * Realizar integrações mais frequentes das funcionalidades desenvolvidas.
 * Revisar o fluxo de trabalho com Git para reduzir conflitos de merge e facilitar a resolução quando ocorrerem.
+
+
+
+
+
+## 2ª Iteração
+
+### Sprint Planning
+
+| Descrição | Valor |
+|-----------|-------|
+| Data de Início | |
+| Data de Término | |
+| Total de Pontos | |
+| Duração | |
+| Líder | Samuel Furtado |
+
+### Funções
+
+| Função | Nome |
+|--------|------|
+| Líder da Sprint, Desenvolvedor e Revisor | Samuel Furtado |
+| Desenvolvedor e Revisor | Diogo Oliveira |
+| Desenvolvedor e Revisor | Caio Victor |
+| Desenvolvedor e Revisor | Vinicius Nunes |
+
+### Planejamento da Sprint
+
+| História de Usuário | Atividade | Issue | Pontos | Responsável | Finalizada |
+|---------------------|-----------|-------|---------|-------------|------------|
+| | | | | Samuel Furtado | [ ] |
+| | | | | Samuel Furtado | [ ] |
+| | | | | Samuel Furtado | [ ] |
+| | | | | Diogo Oliveira | [ ] |
+| | | | | Diogo Oliveira | [ ] |
+| | | | | Diogo Oliveira | [ ] |
+| | | | | Caio Victor | [ ] |
+| | | | | Caio Victor | [ ] |
+| | | | | Caio Victor | [ ] |
+| | | | | Vinicius Nunes | [ ] |
+| | | | | Vinicius Nunes | [ ] |
+| | | | | Vinicius Nunes | [ ] |
