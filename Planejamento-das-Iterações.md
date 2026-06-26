@@ -131,10 +131,10 @@
 
 | Descrição | Valor |
 |-----------|-------|
-| Data de Início | |
-| Data de Término | |
+| Data de Início |25/06/2026 |
+| Data de Término |09/07/2026 |
 | Total de Pontos | |
-| Duração | |
+| Duração |14 dias|
 | Líder | Samuel Furtado |
 
 ### Funções
