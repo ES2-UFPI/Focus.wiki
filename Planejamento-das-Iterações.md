@@ -153,7 +153,8 @@
 | | | | | Samuel Furtado | [ ] |
 | | | | | Samuel Furtado | [ ] |
 | | | | | Samuel Furtado | [ ] |
-| | | | | Diogo Oliveira | [ ] |
+| Acompanhamento do progresso da semana | |#23 |3| Diogo Oliveira | [ ] |
+|Detecção de negligência da matéria | |#29 |5| Diogo Oliveira | [ ] |
 | | | | | Diogo Oliveira | [ ] |
 | | | | | Diogo Oliveira | [ ] |
 | | | | | Caio Victor | [ ] |
