@@ -162,7 +162,7 @@
 |Biblioteca de Materiais | | #220 | 1 | Caio Victor | [ ] |
 |Biblioteca de Materiais | | #221 | 5 | Caio Victor | [ ] |
 |Biblioteca de Materiais | | #222 | 8 | Caio Victor | [ ] |
-| Melhorar e repaginar a tela de gerenciamento de atividades academicas | | #214 | | Vinicius Nunes |
-| Pomodoro | | #34 |  | Vinicius Nunes |
-| sessão de notas | | #223 | | Vinicius Nunes |
-| Revisão Inteligente/sessão | | #224 | | Vinicius Nunes |
+| Melhorar e repaginar a tela de gerenciamento de atividades academicas | | #214 |3| Vinicius Nunes |
+| Pomodoro | | #34 | 5 | Vinicius Nunes |
+| sessão de notas | | #223 |2 | Vinicius Nunes |
+| Revisão Inteligente/sessão | | #224 |3 | Vinicius Nunes |
