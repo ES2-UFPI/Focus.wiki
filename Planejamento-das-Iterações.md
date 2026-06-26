@@ -155,8 +155,8 @@
 | | | | | Samuel Furtado | [ ] |
 | Acompanhamento do progresso da semana | |#23 |3| Diogo Oliveira | [ ] |
 |Detecção de negligência da matéria | |#29 |5| Diogo Oliveira | [ ] |
-| | | | | Diogo Oliveira | [ ] |
-| | | | | Diogo Oliveira | [ ] |
+|Gerenciamento de carga horária| |#24 |2| Diogo Oliveira | [ ] |
+|Feedback comparativo entre seções| |#28 |3| Diogo Oliveira | [ ] |
 | | | | | Caio Victor | [ ] |
 | | | | | Caio Victor | [ ] |
 | | | | | Caio Victor | [ ] |
