@@ -157,10 +157,11 @@
 |Detecção de negligência da matéria | |#29 |5| Diogo Oliveira | [ ] |
 |Gerenciamento de carga horária| |#24 |2| Diogo Oliveira | [ ] |
 |Feedback comparativo entre seções| |#28 |3| Diogo Oliveira | [ ] |
-| | | | | Caio Victor | [ ] |
-| | | | | Caio Victor | [ ] |
-| | | | | Caio Victor | [ ] |
-|Melhorar e repaginar a tela de gerenciamento de atividades academicas | |#214 | | Vinicius Nunes | [ ] |
-|Pomodoro | |#34 | | Vinicius Nunes | [ ] |
-|sessão de notas| |#223 | | Vinicius Nunes | [ ] |
-|Revisão Inteligente/sessão| |#224 | | Vinicius Nunes | [ ] |
+|Biblioteca de Materiais | | #155 | 3 | Caio Victor | [ ] |
+|Biblioteca de Materiais | | #156 | 2 | Caio Victor | [ ] |
+|Biblioteca de Materiais | | #220 | 1 | Caio Victor | [ ] |
+|Biblioteca de Materiais | | #221 | 5 | Caio Victor | [ ] |
+|Biblioteca de Materiais | | #222 | 8 | Caio Victor | [ ] |
+| | | | | Vinicius Nunes | [ ] |
+| | | | | Vinicius Nunes | [ ] |
+| | | | | Vinicius Nunes | [ ] |
