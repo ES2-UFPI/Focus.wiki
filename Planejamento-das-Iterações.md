@@ -146,7 +146,7 @@
 | Desenvolvedor e Revisor | Caio Victor |
 | Desenvolvedor e Revisor | Vinicius Nunes |
 
-### Planejamento da Sprint
+### Planejamento da Sprint II
 
 | História de Usuário | Atividade | Issue | Pontos | Responsável | Finalizada |
 |---------------------|-----------|-------|---------|-------------|------------|
