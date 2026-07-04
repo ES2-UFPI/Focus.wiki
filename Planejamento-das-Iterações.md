@@ -162,7 +162,7 @@
 |Biblioteca de Materiais | | #220 | 1 | Caio Victor | [ ] |
 |Biblioteca de Materiais | | #221 | 5 | Caio Victor | [ ] |
 |Biblioteca de Materiais | | #222 | 8 | Caio Victor | [ ] |
-| Melhorar tela de Atividade academicas.(Frontend,Backend,testes) |   | #214 | 3 | Vinicius Nunes |  |
-| Implementar Pomodoro.(Frontend,Backend,testes) |   | #34 | 3 | Vinicius Nunes |[ ]|
-| Criar a sessão de notas.(Frontend,Backend,testes)|   | #223 | 4 | Vinicius Nunes |  |
-| Criar Revisão Inteligente/sessão.(frontend,backend e testes) |   | #224 | 5 | Vinicius Nunes | |
+| Melhorar tela de Atividade academicas.(Frontend,Backend,testes) |   | #224 | 3 | Vinicius Nunes |  |
+| Implementar Pomodoro.(Frontend,Backend,testes) |   | #225 | 3 | Vinicius Nunes |[ ]|
+| Criar a sessão de notas.(Frontend,Backend,testes)|   | #226 | 4 | Vinicius Nunes |  |
+| Criar Revisão Inteligente/sessão.(frontend,backend e testes) |   | #227 | 5 | Vinicius Nunes | |
