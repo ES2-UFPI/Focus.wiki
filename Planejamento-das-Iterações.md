@@ -148,7 +148,7 @@
 
 ### Planejamento da Sprint II
 
-| História de Usuário | Atividade | Issue | Pontos | Responsável | Finalizada |
+| História de Usuário | Atividade(s) | Issue | Pontos | Responsável | Finalizada |
 |---------------------|-----------|-------|---------|-------------|------------|
 | | | | | Samuel Furtado | [ ] |
 | | | | | Samuel Furtado | [ ] |
@@ -157,11 +157,10 @@
 |Detecção de negligência da matéria | |#29 |5| Diogo Oliveira | [ ] |
 |Gerenciamento de carga horária| |#24 |2| Diogo Oliveira | [ ] |
 |Feedback comparativo entre seções| |#28 |3| Diogo Oliveira | [ ] |
-|Biblioteca de Materiais | | #155 | 3 | Caio Victor | [ ] |
-|Biblioteca de Materiais | | #156 | 2 | Caio Victor | [ ] |
-|Biblioteca de Materiais | | #220 | 1 | Caio Victor | [ ] |
-|Biblioteca de Materiais | | #221 | 5 | Caio Victor | [ ] |
-|Biblioteca de Materiais | | #222 | 8 | Caio Victor | [ ] |
+|Insights de Desempenho #245 | Criar o modelo de dados dos indicadores do aluno; criar os dados simulados (mock) para desenvolvimento e testes; criar o serviço responsável por buscar e organizar os dados de insights; criar a tela inicial do módulo de Insights; criar o card de insight; adicionar a entrada de Insights no menu lateral; integrar a tela de Insights à navegação principal do app. | #247 | 3 | Caio Victor | [X] |
+|Insights de Desempenho #245| Criar o painel principal com a listagem de insights; implementar o feed priorizado, ordenando os insights por relevância; criar o resumo editorial com a contextualização geral do desempenho do aluno; criar a tira de indicadores-chave (KPIs); implementar a seção de recomendações de ação; implementar filtros por matéria; implementar ações rápidas sobre os insights; criar o modo calmo de visualização; criar a tela de configurações para ajustar as preferências de exibição | #248 | 8 | Caio Victor | [X] |
+|Insights de Desempenho #245 | Criar a tela de detalhe de um insight específico; exibir o foco de estudo da semana na tela de detalhe; criar a visão de evolução do aluno ao longo do tempo; estudar e integrar uma biblioteca de gráficos; implementar o gráfico de destaque com o indicador principal; exibir as evidências que sustentam cada insight; ampliar a jornada de evolução com mais pontos de dados históricos. | #249 | 8 | Caio Victor | [X] |
+|Insights de Desempenho #245 | Implementar o controle de feedback do aluno sobre cada insight; implementar a ação pré-preenchida a partir da recomendação recebida; preparar o serviço de dados para funcionar de forma assíncrona; implementar os estados de carregamento, erro e nova tentativa; ajustar o contraste visual do feedback negativo; mapear os dados coletados x calculados para a integração com o backend. | #250 | 5 | Caio Victor | [X] |
 | Melhorar tela de Atividade academicas.(Frontend,Backend,testes) |   | #224 | 3 | Vinicius Nunes |[ ]|
 | Implementar Pomodoro.(Frontend,Backend,testes) |   | #225 | 3 | Vinicius Nunes |[ ]|
 | Criar a sessão de notas.(Frontend,Backend,testes)|   | #226 | 4 | Vinicius Nunes |  |
