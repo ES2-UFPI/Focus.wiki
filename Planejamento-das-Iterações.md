@@ -153,9 +153,9 @@
 | | | | | Samuel Furtado | [ ] |
 | | | | | Samuel Furtado | [ ] |
 | | | | | Samuel Furtado | [ ] |
-| Acompanhamento do progresso da semana #23 | | |3| Diogo Oliveira | [ ] |
-|Detecção de negligência da matéria #29 | | |5| Diogo Oliveira | [ ] |
-|Gerenciamento de carga horária #24| | |2| Diogo Oliveira | [ ] |
+| Acompanhamento do progresso da semana #23 | #239 | |3| Diogo Oliveira | [ ] |
+|Detecção de negligência da matéria #29 |#254 | |5| Diogo Oliveira | [ ] |
+|Gerenciamento de carga horária #24| |#252 |2| Diogo Oliveira | [ ] |
 |Feedback comparativo entre seções #28| | |3| Diogo Oliveira | [ ] |
 |Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar o modelo de dados dos indicadores do aluno; criar os dados simulados (mock) para desenvolvimento e testes; criar o serviço responsável por buscar e organizar os dados de insights; criar a tela inicial do módulo de Insights; criar o card de insight; adicionar a entrada de Insights no menu lateral; integrar a tela de Insights à navegação principal do app. | [#247](https://github.com/ES2-UFPI/Focus/issues/247) | 3 | Caio Victor | [X] |
 |Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245)| Criar o painel principal com a listagem de insights; implementar o feed priorizado, ordenando os insights por relevância; criar o resumo editorial com a contextualização geral do desempenho do aluno; criar a tira de indicadores-chave (KPIs); implementar a seção de recomendações de ação; implementar filtros por matéria; implementar ações rápidas sobre os insights; criar o modo calmo de visualização; criar a tela de configurações para ajustar as preferências de exibição | [#248](https://github.com/ES2-UFPI/Focus/issues/248) | 8 | Caio Victor | [X] |
