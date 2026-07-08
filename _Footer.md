@@ -1,6 +1,6 @@
  Membro | Desempenho | Avaliação |
 |---------|------------|-----------|
-| Diogo Oliveira | Desenvolveu funcionalidades centrais do módulo de consistência de estudos, incluindo criação de sessões de estudo, listagem de sessões da semana atual e ranking de disciplinas por horas estudadas. | 1,12 |
-| Caio Victor | Desenvolveu com êxito toda a estrutura do módulo de eventos acadêmicos, incluindo modelagem das entidades, validações de segurança e consistência horária, endpoint de agenda cronológica e motor de recomendações de estudos. | 1,12 |
-| Samuel Furtado | Desenvolveu as interfaces do módulo de eventos acadêmicos, incluindo tela de atividades, formulário de cadastro e edição de eventos, grade semanal e integração com a API autenticada. | 1,12 |
-| Vinicius Nunes | Participou do planejamento e especificação das funcionalidades relacionadas a metas semanais e feedback pós-estudo. As atividades previstas para a sprint permanecem em desenvolvimento e serão concluídas nas próximas iterações do projeto. | 0,64 |
+| Diogo Oliveira |  | 1 |
+| Caio Victor |  | 1 |
+| Samuel Furtado |  | 1 |
+| Vinicius Nunes | | 1 |
