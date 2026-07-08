@@ -121,10 +121,6 @@
 * Realizar integrações mais frequentes das funcionalidades desenvolvidas.
 * Revisar o fluxo de trabalho com Git para reduzir conflitos de merge e facilitar a resolução quando ocorrerem.
 
-
-
-
-
 ## 2ª Iteração
 
 ### Sprint Planning
@@ -133,7 +129,7 @@
 |-----------|-------|
 | Data de Início |25/06/2026 |
 | Data de Término |09/07/2026 |
-| Total de Pontos | |
+| Total de Pontos | 74 |
 | Duração |14 dias|
 | Líder | Samuel Furtado |
 
@@ -150,9 +146,11 @@
 
 | História de Usuário | Atividade(s) | Issue | Pontos | Responsável | Finalizada |
 |---------------------|-----------|-------|---------|-------------|------------|
-| | | | | Samuel Furtado | [ ] |
-| | | | | Samuel Furtado | [ ] |
-| | | | | Samuel Furtado | [ ] |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar a app Django `insights`; definir o contrato real de resposta compatível com o frontend; implementar o endpoint `GET /api/insights/`; estrutura de serviço, serializers e rotas; gate de amostra mínima (amostra/confiança). | [#272](https://github.com/ES2-UFPI/Focus/issues/272) | 5 | Samuel Furtado | [X] |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos padrões críticos/de atenção: duração ideal (queda de produtividade), viés de estimativa de tempo, taxa de furo (cancelamentos por horário), cramming (estudo concentrado antes de provas), ritmo de disciplina e equilíbrio de método. | [#273](https://github.com/ES2-UFPI/Focus/issues/273) | 5 | Samuel Furtado | [X] |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos bons padrões: melhor horário, melhor dia da semana, foco sem interrupções, sequência produtiva e progresso (redução de cancelamentos). | [#275](https://github.com/ES2-UFPI/Focus/issues/275) | 3 | Samuel Furtado | [X] |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Histórico de evolução dos insights: endpoint `GET /api/insights/evolucao/` com as dimensões do estudo e comparações temporais (dashboard). | [#276](https://github.com/ES2-UFPI/Focus/issues/276) | 3 | Samuel Furtado | [X] |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Feedback e ocultação temporária de insights: model `InsightFeedback`, endpoint `POST /api/insights/{id}/feedback/` e personalização determinística (ocultar/priorizar). | [#277](https://github.com/ES2-UFPI/Focus/issues/277) | 3 | Samuel Furtado | [X] |
 | Acompanhamento do progresso da semana #23 | Implementação da tela de consistência semanal e integração com a API | #239 | 5 | Diogo Oliveira | [X] |
 | Detecção de negligência da matéria #29 | Implementação de sistema de recomendação baseado nas metas semanais | #254 | 3 | Diogo Oliveira | [X] |
 | Gerenciamento de carga horária #24 | Implementação da tela de planejamento semanal das disciplinas | #252 #253 | 5 | Diogo Oliveira | [X] |
