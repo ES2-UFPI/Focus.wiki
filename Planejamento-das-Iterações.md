@@ -129,7 +129,7 @@
 |-----------|-------|
 | Data de Início |25/06/2026 |
 | Data de Término |09/07/2026 |
-| Total de Pontos | 74 |
+| Total de Pontos | 60 |
 | Duração |14 dias|
 | Líder | Samuel Furtado |
 
