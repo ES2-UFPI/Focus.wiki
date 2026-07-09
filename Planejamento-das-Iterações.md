@@ -350,7 +350,7 @@ Ao final da 2ª iteração, o Focus passou a contar com:
 - Melhorias na tela de **Atividades Acadêmicas**;
 - **CI/CD** completo: testes automatizados no GitHub Actions e deploy contínuo (frontend no GitHub Pages, backend no Render).
 
-Essas entregas consolidam o Focus como um acompanhante de estudos: o aluno planeja, executa (Pomodoro), registra (Notas) e passa a **entender o próprio desempenho** por meio dos Insights e da Consistência.
+Essas entregas consolidam o Focus como um acompanhante de estudos: o aluno planeja, executa (Pomodoro), registra (Notas) e passa a **entender o próprio desempenho** por meio dos Insights e da Consistência..
 
 ## Avaliação de Desempenho
 
