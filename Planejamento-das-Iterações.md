@@ -218,18 +218,43 @@ A pipeline está configurada em `.github/workflows/ci.yml` e é disparada automa
 - **Testes:** a suíte é executada com `python manage.py test`, cobrindo cerca de **130 testes** entre unitários e de integração, escritos em abordagem **TDD**.
 - **Cobertura por módulo:** alunos, disciplinas, eventos acadêmicos, sessões de estudo e blocos Pomodoro, feedback de sessão, **insights**, materiais e tarefas.
 - **Validação na CI:** a pipeline instala as dependências do `requirements.txt` e roda toda a suíte, garantindo que nenhuma regra de negócio foi quebrada.
+- **Arquivos com os testes do backend:** backend/alunos/tests.pybackend/alunos/tests.py, backend/disciplinas/tests.py, backend/insights/tests.py,...
 
 ### Frontend (Flutter)
 - **Qualidade de código:** `flutter analyze --no-fatal-infos` verifica inconsistências e mantém o padrão do projeto.
-- **Testes:** `flutter test` executa **14 suítes**, cobrindo models, providers, telas e widgets — com destaque para Insights, Pomodoro e Notas.
+- **Testes:** `flutter test` executa **14 suítes**, cobrindo models, providers, telas e widgets — com destaque para Insights, Pomodoro e Notas.3
+- **Arquivos com os testes do Frontend:** frontend/test/
+
+-Exemplos utilizando um TESTE TDD. (Nem todo teste TDD é de CI)
+- backend/alunos/tests.py
+- frontend/test/providers/pomodoro_provider_test.dart
+
+```python
+    def test_create_user_seta_username_igual_email(self):
+        aluno = Aluno.objects.create_user(
+            email='aluno@teste.com',
+            nome='Aluno Teste',
+            password='senha123'
+        )
+        self.assertEqual(aluno.username, 'aluno@teste.com')
+        self.assertTrue(aluno.check_password('senha123'))
+
+```
+
+A mecânica de teste é a mesma do ciclo TDD (vermelho → verde → refatorar): cada teste define primeiro o comportamento esperado, e o código só está "pronto" quando o teste passa.
 
 ### Deploy contínuo
+- **arquivos:** render.yaml
 Só depois que os testes passam, a entrega acontece automaticamente:
 - **Frontend → GitHub Pages:** a cada push na `dev`, o app é compilado (`flutter build web`) e publicado (job `deploy-frontend`), ficando disponível em **https://es2-ufpi.github.io/Focus/**.
 - **Backend → Render:** *auto-deploy* da branch `dev`. O `build.sh` instala as dependências, coleta os estáticos e aplica as *migrations*; a API sobe com **Gunicorn** sobre um banco **PostgreSQL** gerenciado.
 
-Em resumo: **commit → testes → deploy**, de forma contínua e sem intervenção manual.
+## CI DO PROJETO 
+-Em resumo: **commit → ABRE O PR -> testesCI/CD → APROVA O PR -> Deploy**, de forma contínua e com intervenção manual.
 
+### CD do projeto
+-Depois de um tempo foi implementado o CD também: 
+trabalhar em branches → abrir PR (CI valida testes e lint dos dois lados) → merge em dev dispara automaticamente o deploy do frontend no GitHub Pages e do backend no Render → master serve como branch estável, também protegido pelos testes.
 
 ## Padrões de Projeto Utilizados
 
@@ -239,15 +264,16 @@ O Focus adota alguns padrões para separar responsabilidades, reduzir acoplament
 
 A regra de negócio mais pesada (cálculo de insights e de consistência) fica isolada em classes de serviço sem estado, instanciadas por requisição. As *views* ficam finas e apenas delegam:
 
-```python
-# insights/views.py
-@api_view(['GET'])
-@permission_classes([IsAuthenticated])
-def listar_insights(request):
-    """GET /api/insights/ — insights calculados do aluno autenticado."""
-    insights = InsightsService().obter_insights(request.user.id)
-    return Response(insights)
-```
+    def test_create_user_seta_username_igual_email(self):
+        aluno = Aluno.objects.create_user(
+            email='aluno@teste.com',
+            nome='Aluno Teste',
+            password='senha123'
+        )
+        self.assertEqual(aluno.username, 'aluno@teste.com')
+        self.assertTrue(aluno.check_password('senha123'))
+
+
 
 Toda a lógica de leitura dos dados, gates de amostra e detecção de padrões vive no serviço:
 
