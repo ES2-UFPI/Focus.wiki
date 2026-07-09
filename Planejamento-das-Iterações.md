@@ -123,110 +123,215 @@
 
 ### Padrões de Projetos
 
-Factory e Strategy 
-
+*Factory e Strategy 
 A Factory cria a instância do objeto que você precisa.
+
 O Strategy diz: extraia cada variação de comportamento para uma classe própria, todas implementando a mesma interface. Quem usa só conhece a interface — não sabe (nem precisa saber) qual variante está rodando.
 
 Arquivo do padrão de projeoto:
 frontend/lib/widgets/insights/insight_evolution_card_strategy.dart.
 
-abstract class EvolutionCardStrategy {
-  bool supports(Insight insight);                    // "eu sei tratar esse insight?"
-  EvolutionCardPresentation build(Insight insight);  // "então monte a apresentação"
-}
 
-class EvolutionCardStrategyResolver {
-  final List<EvolutionCardStrategy> strategies;
 
-  static const defaults = EvolutionCardStrategyResolver([
-    HealthRoutineEvolutionStrategy(),
-    PhoneUsageEvolutionStrategy(),
-    StudyManagementEvolutionStrategy(),
-    DefaultEvolutionCardStrategy(),   // fallback — sempre por último!
-  ]);
 
-  EvolutionCardPresentation resolve(Insight insight) {
-    for (final strategy in strategies) {
-      if (strategy.supports(insight)) return strategy.build(insight);
-    }
-    return const DefaultEvolutionCardStrategy().build(insight);
-  }
-}
 
-O cliente
 
-Em insight_evolution_view.dart:208:
-final presentation = EvolutionCardStrategyResolver.defaults.resolve(insight);
 
-Uma linha. O widget de evolução não tem nenhum if sobre tipos de insight — ele só pede a apresentação pronta e renderiza.
 
-Vantagem:
-1. Extensibilidade sem modificar código existente
-2. Testabilidade isolada
-Desvantagems:
-1.Complexidade
-2.Fluxo menos obvio de ler.
+# Sprint - 2ª Iteração
 
-*Padrão Observer (Comportamental):
+## 📱 Acesse o app
 
-Os Subjects são os providers — classes que estendem ChangeNotifier (a implementação de subject do próprio Flutter): PomodoroProvider, AuthProvider, AppShellProvider... Veja pomodoro_provider.dart:48:
+O Focus está online. Aponte a câmera do celular para o QR code abaixo ou acesse **https://es2-ufpi.github.io/Focus/**.
 
-class PomodoroProvider extends ChangeNotifier {
-  bool running = false;
-  int remainingSeconds = 25 * 60;
-  ...
+<img src="https://raw.githubusercontent.com/ES2-UFPI/Focus/master/docs/qrcode-app.png" alt="QR code para acessar o Focus" width="240" />
 
-Toda vez que o estado muda, ele chama notifyListeners() — só no PomodoroProvider há ~27 chamadas. O exemplo mais didático é o tick do timer: um Timer.periodic (linha 62) decrementa remainingSeconds a cada segundo e chama notifyListeners(), e o mostrador na tela se redesenha sozinho.
-
-Os Observers são os widgets — nas telas, Consumer<PomodoroProvider> ou context.watch<PomodoroProvider>() inscrevem o widget na lista de listeners. Quando notifyListeners() dispara, o Flutter reconstrói só os widgets inscritos.
-
-O ganho concreto: a tela do Pomodoro, o card de progresso semanal e o histórico observam o mesmo provider.
-
-Vantage,:
-"Prop Drilling"
-
-O Histórico, o Card e a Tela Principal são independentes entre si. Eles não conversam entre si, eles conversam com a fonte da verdade
-
-## 2ª Iteração
-
-### Sprint Planning
+## Informações da Sprint
 
 | Descrição | Valor |
 |-----------|-------|
-| Data de Início |25/06/2026 |
-| Data de Término |09/07/2026 |
-| Total de Pontos | 74 |
-| Duração |14 dias|
-| Líder | Samuel Furtado |
+| Data de início | 25/06/2026 |
+| Data de término | 09/07/2026 |
+| Duração (prevista) | 14 dias |
+| Líder da Sprint | Samuel Furtado |
+| Total de pontos planejados | 74 |
 
-### Funções
+## Papéis
 
-| Função | Nome |
-|--------|------|
+| Papel | Nome |
+|-------|------|
 | Líder da Sprint, Desenvolvedor e Revisor | Samuel Furtado |
 | Desenvolvedor e Revisor | Diogo Oliveira |
 | Desenvolvedor e Revisor | Caio Victor |
 | Desenvolvedor e Revisor | Vinicius Nunes |
 
-### Planejamento da Sprint II
+## Planejamento da Sprint II
 
-| História de Usuário | Atividade(s) | Issue | Pontos | Responsável | Finalizada |
-|---------------------|-----------|-------|---------|-------------|------------|
-| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar a app Django `insights`; definir o contrato real de resposta compatível com o frontend; implementar o endpoint `GET /api/insights/`; estrutura de serviço, serializers e rotas; gate de amostra mínima (amostra/confiança). | [#272](https://github.com/ES2-UFPI/Focus/issues/272) | 5 | Samuel Furtado | [X] |
-| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos padrões críticos/de atenção: duração ideal (queda de produtividade), viés de estimativa de tempo, taxa de furo (cancelamentos por horário), cramming (estudo concentrado antes de provas), ritmo de disciplina e equilíbrio de método. | [#273](https://github.com/ES2-UFPI/Focus/issues/273) | 5 | Samuel Furtado | [X] |
-| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos bons padrões: melhor horário, melhor dia da semana, foco sem interrupções, sequência produtiva e progresso (redução de cancelamentos). | [#275](https://github.com/ES2-UFPI/Focus/issues/275) | 3 | Samuel Furtado | [X] |
-| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Histórico de evolução dos insights: endpoint `GET /api/insights/evolucao/` com as dimensões do estudo e comparações temporais (dashboard). | [#276](https://github.com/ES2-UFPI/Focus/issues/276) | 3 | Samuel Furtado | [X] |
-| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Feedback e ocultação temporária de insights: model `InsightFeedback`, endpoint `POST /api/insights/{id}/feedback/` e personalização determinística (ocultar/priorizar). | [#277](https://github.com/ES2-UFPI/Focus/issues/277) | 3 | Samuel Furtado | [X] |
-| Acompanhamento do progresso da semana #23 | Implementação da tela de consistência semanal e integração com a API | #239 | 5 | Diogo Oliveira | [X] |
-| Detecção de negligência da matéria #29 | Implementação de sistema de recomendação baseado nas metas semanais | #254 | 3 | Diogo Oliveira | [X] |
-| Gerenciamento de carga horária #24 | Implementação da tela de planejamento semanal das disciplinas | #252 #253 | 5 | Diogo Oliveira | [X] |
-| Feedback comparativo entre seções #28 | |  | 3 | Diogo Oliveira | [ ] |
-|Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar o modelo de dados dos indicadores do aluno; criar os dados simulados (mock) para desenvolvimento e testes; criar o serviço responsável por buscar e organizar os dados de insights; criar a tela inicial do módulo de Insights; criar o card de insight; adicionar a entrada de Insights no menu lateral; integrar a tela de Insights à navegação principal do app. | [#247](https://github.com/ES2-UFPI/Focus/issues/247) | 3 | Caio Victor | [X] |
-|Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245)| Criar o painel principal com a listagem de insights; implementar o feed priorizado, ordenando os insights por relevância; criar o resumo editorial com a contextualização geral do desempenho do aluno; criar a tira de indicadores-chave (KPIs); implementar a seção de recomendações de ação; implementar filtros por matéria; implementar ações rápidas sobre os insights; criar o modo calmo de visualização; criar a tela de configurações para ajustar as preferências de exibição | [#248](https://github.com/ES2-UFPI/Focus/issues/248) | 8 | Caio Victor | [X] |
-|Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar a tela de detalhe de um insight específico; exibir o foco de estudo da semana na tela de detalhe; criar a visão de evolução do aluno ao longo do tempo; estudar e integrar uma biblioteca de gráficos; implementar o gráfico de destaque com o indicador principal; exibir as evidências que sustentam cada insight; ampliar a jornada de evolução com mais pontos de dados históricos. | [#249](https://github.com/ES2-UFPI/Focus/issues/249) | 8 | Caio Victor | [X] |
-|Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Implementar o controle de feedback do aluno sobre cada insight; implementar a ação pré-preenchida a partir da recomendação recebida; preparar o serviço de dados para funcionar de forma assíncrona; implementar os estados de carregamento, erro e nova tentativa; ajustar o contraste visual do feedback negativo; mapear os dados coletados x calculados para a integração com o backend. | [#250](https://github.com/ES2-UFPI/Focus/issues/250) | 5 | Caio Victor | [X] |
-| Melhorar tela de Atividade academicas.(Frontend,Backend,testes) | Criar/ajustar o modelo de dados das atividades acadêmicas; criar os dados simulados de provas, trabalhos, seminários e eventos acadêmicos para desenvolvimento e testes; criar o serviço responsável por buscar, filtrar e organizar as atividades por disciplina, data, tipo e status; melhorar a tela principal de Atividades Acadêmicas; criar/ajustar o card de atividade acadêmica; adicionar filtros de visualização por disciplina, prazo e tipo de atividade; tratar estados de carregamento, lista vazia e erro; integrar a tela de Atividades Acadêmicas à navegação principal do app; criar testes para validar o carregamento, organização e exibição das atividades.  | #224 | 3 | Vinicius Nunes |[X]|
-| Implementar Pomodoro.(Frontend,Backend,testes) | Criar o modelo de dados da sessão Pomodoro; criar os dados simulados de ciclos de foco, pausa curta e pausa longa para desenvolvimento e testes; criar o serviço responsável por iniciar, pausar, retomar, finalizar e resetar o Pomodoro; criar a lógica de contagem de tempo e alternância entre foco e pausa; criar a tela principal do Pomodoro; criar o card/status da sessão Pomodoro; adicionar configuração de tempo de foco, pausa curta e pausa longa; adicionar alerta sonoro ou visual ao finalizar um ciclo; integrar o Pomodoro com a navegação principal do app; criar testes para validar o funcionamento do timer, mudança de estado e finalização da sessão.  | #225 | 3 | Vinicius Nunes |[X]|
-| Criar a sessão de notas.(Frontend,Backend,testes)|  Criar o modelo de dados das notas de estudo do aluno; criar os dados simulados de notas separadas por disciplina, evento acadêmico e tipo de conteúdo; criar categorias específicas para notas universitárias, como Observações importantes, Dicas para prova, Artigos citados, Livros citados, Dicas profissionais e Cursos; criar o serviço responsável por criar, buscar, editar, excluir e organizar as notas; criar a tela inicial da sessão de Notas; criar a tela de criação e edição de nota; criar o card de nota com título, categoria, disciplina e data; adicionar filtros por disciplina, categoria e evento acadêmico; integrar a sessão de Notas à navegação principal do app; criar testes para validar criação, listagem, edição, exclusão e organização das notas. | #226 | 4 | Vinicius Nunes | [X] |
-| Corrigir bugs das features,documentação.| Corrigir bugs identificados nas features já implementadas; revisar o funcionamento das telas de Atividades Acadêmicas, Pomodoro, Notas e Revisão Inteligente; ajustar problemas de navegação, exibição de dados, filtros, cards e integração entre módulos; corrigir falhas no backend relacionadas aos modelos, serviços, serializers, views e rotas; revisar e corrigir testes que estejam falhando; criar novos testes para validar os fluxos corrigidos; revisar a documentação das features implementadas; atualizar README, rotas da API, instruções de uso e descrição dos módulos; documentar os principais fluxos do frontend e backend; garantir que a aplicação esteja funcionando corretamente antes da entrega final.  | #227 | 5 | Vinicius Nunes | [X]|
+| História de Usuário | Atividade(s) | Issue(s) | Pontos | Responsável | Finalizada? |
+|---------------------|--------------|----------|--------|-------------|-------------|
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar a app Django `insights`; definir o contrato real de resposta compatível com o frontend; implementar o endpoint `GET /api/insights/`; estrutura de serviço, serializers e rotas; gate de amostra mínima (amostra/confiança). | [#272](https://github.com/ES2-UFPI/Focus/issues/272) | 5 | Samuel Furtado | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos padrões críticos/de atenção: duração ideal (queda de produtividade), viés de estimativa de tempo, taxa de furo (cancelamentos por horário), cramming (estudo concentrado antes de provas), ritmo de disciplina e equilíbrio de método. | [#273](https://github.com/ES2-UFPI/Focus/issues/273) | 5 | Samuel Furtado | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Detecção dos bons padrões: melhor horário, melhor dia da semana, foco sem interrupções, sequência produtiva e progresso (redução de cancelamentos). | [#275](https://github.com/ES2-UFPI/Focus/issues/275) | 3 | Samuel Furtado | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Histórico de evolução dos insights: endpoint `GET /api/insights/evolucao/` com as dimensões do estudo e comparações temporais (dashboard). | [#276](https://github.com/ES2-UFPI/Focus/issues/276) | 3 | Samuel Furtado | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Feedback e ocultação temporária de insights: model `InsightFeedback`, endpoint `POST /api/insights/{id}/feedback/` e personalização determinística (ocultar/priorizar). | [#277](https://github.com/ES2-UFPI/Focus/issues/277) | 3 | Samuel Furtado | ✅ |
+| Acompanhamento do progresso da semana [#23](https://github.com/ES2-UFPI/Focus/issues/23) | Implementação da tela de consistência semanal e integração com a API. | [#239](https://github.com/ES2-UFPI/Focus/issues/239) | 5 | Diogo Oliveira | ✅ |
+| Detecção de negligência da matéria [#29](https://github.com/ES2-UFPI/Focus/issues/29) | Implementação de sistema de recomendação baseado nas metas semanais. | [#254](https://github.com/ES2-UFPI/Focus/issues/254) | 3 | Diogo Oliveira | ✅ |
+| Gerenciamento de carga horária [#24](https://github.com/ES2-UFPI/Focus/issues/24) | Implementação da tela de planejamento semanal das disciplinas. | [#252](https://github.com/ES2-UFPI/Focus/issues/252), [#253](https://github.com/ES2-UFPI/Focus/issues/253) | 5 | Diogo Oliveira | ✅ |
+| Feedback comparativo entre seções [#28](https://github.com/ES2-UFPI/Focus/issues/28) | — | — | 3 | Diogo Oliveira | ❌ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar o modelo de dados dos indicadores do aluno; criar os dados simulados (mock); criar o serviço de busca/organização dos insights; criar a tela inicial do módulo; criar o card de insight; adicionar a entrada no menu; integrar à navegação principal. | [#247](https://github.com/ES2-UFPI/Focus/issues/247) | 3 | Caio Victor | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar o painel principal com a listagem; implementar o feed priorizado; criar o resumo editorial; criar a tira de KPIs; implementar a seção de recomendações; implementar filtros por matéria; implementar ações rápidas; criar o modo calmo; criar a tela de preferências de exibição. | [#248](https://github.com/ES2-UFPI/Focus/issues/248) | 8 | Caio Victor | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Criar a tela de detalhe de um insight; exibir o foco de estudo da semana; criar a visão de evolução do aluno ao longo do tempo; integrar biblioteca de gráficos; implementar o gráfico de destaque; exibir as evidências de cada insight; ampliar a jornada de evolução com mais dados históricos. | [#249](https://github.com/ES2-UFPI/Focus/issues/249) | 8 | Caio Victor | ✅ |
+| Insights de Desempenho [#245](https://github.com/ES2-UFPI/Focus/issues/245) | Implementar o controle de feedback do aluno; implementar a ação pré-preenchida a partir da recomendação; preparar o serviço para funcionar de forma assíncrona; implementar estados de carregamento, erro e nova tentativa; ajustar o contraste do feedback negativo; mapear dados coletados x calculados. | [#250](https://github.com/ES2-UFPI/Focus/issues/250) | 5 | Caio Victor | ✅ |
+| Melhorar tela de Atividades Acadêmicas | Criar/ajustar o modelo de dados; criar mocks de provas, trabalhos, seminários e eventos; criar o serviço de busca/filtro por disciplina, data, tipo e status; melhorar a tela principal; criar/ajustar o card; adicionar filtros por disciplina, prazo e tipo; tratar carregamento, lista vazia e erro; integrar à navegação; criar testes. | [#224](https://github.com/ES2-UFPI/Focus/issues/224) | 3 | Vinicius Nunes | ✅ |
+| Implementar Pomodoro | Criar o modelo da sessão Pomodoro; criar mocks de ciclos de foco/pausas; criar o serviço de iniciar/pausar/retomar/finalizar/resetar; criar a lógica de contagem e alternância foco/pausa; criar a tela principal; criar o card/status; configurar tempos de foco/pausas; alerta ao finalizar ciclo; integrar à navegação; criar testes. | [#225](https://github.com/ES2-UFPI/Focus/issues/225) | 3 | Vinicius Nunes | ✅ |
+| Criar a sessão de Notas | Criar o modelo das notas; criar mocks por disciplina/evento/tipo; criar categorias universitárias (Observações, Dicas de prova, Artigos, Livros, Carreira); criar o serviço de CRUD/organização; criar a tela inicial, a de criação/edição e o card; adicionar filtros; integrar à navegação; criar testes. | [#226](https://github.com/ES2-UFPI/Focus/issues/226) | 4 | Vinicius Nunes | ✅ |
+| Corrigir bugs das features e documentação | Corrigir bugs das features; revisar Atividades, Pomodoro e Notas; ajustar navegação, exibição, filtros, cards e integração; corrigir falhas de backend (models, serviços, serializers, views, rotas); revisar/corrigir testes falhando e criar novos; revisar documentação; atualizar README, rotas da API e descrição dos módulos; garantir a aplicação funcionando antes da entrega. | [#227](https://github.com/ES2-UFPI/Focus/issues/227) | 5 | Vinicius Nunes | ✅ |
+
+## Sprint Review
+
+### Planejado
+- Módulo de **Insights de desempenho** de ponta a ponta (backend + frontend);
+- Cálculo dos insights a partir dos dados reais de estudo (sessões e blocos Pomodoro);
+- Detecção de bons padrões (melhor horário/dia, foco sem interrupções, sequência produtiva, progresso);
+- Detecção de padrões de atenção/críticos (duração ideal, viés de estimativa, cramming, taxa de furo, ritmo de disciplina, equilíbrio de método);
+- Aba **Evolução** com panorama por dimensão e comparações "antes × agora";
+- Feedback do aluno sobre cada insight (👍/👎) com personalização determinística;
+- Tela de **Consistência semanal** integrada à API, com dados reais;
+- **Matérias**: planejamento semanal das disciplinas e recomendação por metas;
+- Melhorias na tela de **Atividades Acadêmicas**;
+- **Pomodoro** vinculado a disciplinas e sessões, com blocos persistidos;
+- Sessão de **Notas** de estudo;
+- Correções de bugs e documentação.
+
+### Implementado
+Quase todas as funcionalidades planejadas foram entregues. O módulo de Insights (backend e frontend), a Consistência semanal com dados reais, o planejamento de Matérias, o Pomodoro, as Notas e as melhorias em Atividades foram concluídos e estão em produção.
+
+> **Não concluído nesta sprint:** *Feedback comparativo entre seções* ([#28](https://github.com/ES2-UFPI/Focus/issues/28), 3 pts), que fica repriorizado para a próxima iteração.
+
+## Testes e IC
+
+O fluxo de desenvolvimento do Focus adota **testes automatizados** e **Integração Contínua (CI)** para reduzir regressões e validar as mudanças antes da entrega. A CI funciona como uma etapa de verificação obrigatória para manter a estabilidade do sistema.
+
+A pipeline está configurada em `.github/workflows/ci.yml` e é disparada automaticamente **a cada Pull Request** (na abertura e a cada novo commit) e **em pushes para as branches `dev` e `master`**, executando as seguintes validações:
+
+### Backend (Django)
+- **Testes:** a suíte é executada com `python manage.py test`, cobrindo cerca de **130 testes** entre unitários e de integração, escritos em abordagem **TDD**.
+- **Cobertura por módulo:** alunos, disciplinas, eventos acadêmicos, sessões de estudo e blocos Pomodoro, feedback de sessão, **insights**, materiais e tarefas.
+- **Validação na CI:** a pipeline instala as dependências do `requirements.txt` e roda toda a suíte, garantindo que nenhuma regra de negócio foi quebrada.
+
+### Frontend (Flutter)
+- **Qualidade de código:** `flutter analyze --no-fatal-infos` verifica inconsistências e mantém o padrão do projeto.
+- **Testes:** `flutter test` executa **14 suítes**, cobrindo models, providers, telas e widgets — com destaque para Insights, Pomodoro e Notas.
+
+### Deploy contínuo
+Só depois que os testes passam, a entrega acontece automaticamente:
+- **Frontend → GitHub Pages:** a cada push na `dev`, o app é compilado (`flutter build web`) e publicado (job `deploy-frontend`), ficando disponível em **https://es2-ufpi.github.io/Focus/**.
+- **Backend → Render:** *auto-deploy* da branch `dev`. O `build.sh` instala as dependências, coleta os estáticos e aplica as *migrations*; a API sobe com **Gunicorn** sobre um banco **PostgreSQL** gerenciado.
+
+Em resumo: **commit → testes → deploy**, de forma contínua e sem intervenção manual.
+
+
+## Padrões de Projeto Utilizados
+
+O Focus adota alguns padrões para separar responsabilidades, reduzir acoplamento e facilitar os testes. Os principais nesta versão são **Service Layer (Camada de Serviço)**, **Adapter** e **Injeção de Dependência**.
+
+### Service Layer (Camada de Serviço)
+
+A regra de negócio mais pesada (cálculo de insights e de consistência) fica isolada em classes de serviço sem estado, instanciadas por requisição. As *views* ficam finas e apenas delegam:
+
+```python
+# insights/views.py
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def listar_insights(request):
+    """GET /api/insights/ — insights calculados do aluno autenticado."""
+    insights = InsightsService().obter_insights(request.user.id)
+    return Response(insights)
+```
+
+Toda a lógica de leitura dos dados, gates de amostra e detecção de padrões vive no serviço:
+
+```python
+# insights/services.py
+class InsightsService:
+    """Calcula os insights de um aluno a partir dos dados reais."""
+
+    def obter_insights(self, aluno_id):
+        registros = self._carregar_registros(aluno_id)
+        com_produtividade = [r for r in registros if r.produtividade is not None]
+        candidatos = [
+            self._insight_melhor_horario(com_produtividade),
+            self._insight_duracao_ideal(com_produtividade),
+            self._insight_cramming(aluno_id, registros),
+            # ... demais detectores
+        ]
+        insights = [c for c in candidatos if c is not None]
+        return self._personalizar(aluno_id, insights)
+```
+
+O mesmo padrão aparece em `ConsistenciaService`. Assim, a lógica pode ser testada isoladamente (sem HTTP) e reutilizada por diferentes endpoints.
+
+### Adapter
+
+As **Notas de estudo** não têm endpoint próprio: elas são persistidas reutilizando o recurso de **Materiais** (`/api/materiais-estudo/`). Um adaptador no frontend converte entre os dois formatos — marcando o material com o prefixo `[NOTA]` e serializando as seções em JSON:
+
+```dart
+// nota_estudo.dart — adapta MaterialEstudo <-> NotaEstudo
+static NotaEstudo? fromMaterial(MaterialEstudo material) {
+  if (!ehNota(material)) return null;
+  final json = jsonDecode(material.descricao!) as Map<String, dynamic>;
+  // ...reconstrói as seções da nota a partir do material
+}
+
+Map<String, dynamic> toMaterialPayload() {
+  return {
+    'titulo': '$kNotaTituloPrefixo$titulo',   // "[NOTA] ..."
+    'tipo': 'Resumo',
+    'disciplina': disciplinaId,
+    'descricao': jsonEncode({'nota': true, 'secoes': {/* ... */}}),
+  };
+}
+```
+
+Dessa forma, a feature de Notas reaproveita a infraestrutura existente de Materiais sem duplicar backend, escondendo a conversão atrás de uma interface própria.
+
+### Injeção de Dependência (testabilidade)
+
+Serviços são recebidos por parâmetro (com um *default*), o que permite injetar *fakes/mocks* nos testes — base da abordagem TDD adotada:
+
+```dart
+// disciplinas_screen.dart
+class DisciplinasScreen extends StatefulWidget {
+  /// Injetável nos testes.
+  final DisciplinaService? disciplinaService;
+  const DisciplinasScreen({super.key, this.disciplinaService});
+}
+```
+
+No backend, os serviços são instanciados por requisição e recebem apenas o `aluno_id`, sem dependência de estado global — o que mantém cada teste determinístico.
+
+## Incremento do Produto
+
+Ao final da 2ª iteração, o Focus passou a contar com:
+
+- **Insights de desempenho** calculados a partir dos dados reais de estudo, com feed priorizado por severidade, categorias (Tempo, Foco, Planejamento, Rotina e Método), confiança por amostra, gráficos e ações sugeridas;
+- Aba **Evolução**, com panorama por dimensão e comparações "antes × agora", além de filtro por disciplina;
+- **Feedback** do aluno sobre cada insight (👍/👎) com personalização determinística e **modo calmo** de leitura;
+- **Consistência semanal** com indicadores reais (frequência, tempo dedicado e distribuição por disciplina);
+- **Matérias**: cadastro/gerenciamento de disciplinas, planejamento semanal e recomendação baseada em metas;
+- **Pomodoro** vinculado a disciplinas e sessões, com ciclos configuráveis e blocos persistidos que alimentam os insights;
+- **Notas de estudo** por disciplina, com categorias universitárias;
+- Melhorias na tela de **Atividades Acadêmicas**;
+- **CI/CD** completo: testes automatizados no GitHub Actions e deploy contínuo (frontend no GitHub Pages, backend no Render).
+
+Essas entregas consolidam o Focus como um acompanhante de estudos: o aluno planeja, executa (Pomodoro), registra (Notas) e passa a **entender o próprio desempenho** por meio dos Insights e da Consistência.
+
+## Avaliação de Desempenho
+
+
+| Membro | Desempenho | Avaliação |
+|--------|------------|-----------|
+| Samuel Furtado | Realizou as atividades planejadas | 1.0 |
+| Diogo Oliveira | Realizou as atividades planejadas | 1.0 |
+| Caio Victor | Realizou as atividades planejadas | 1.0 |
+| Vinicius Nunes | Realizou as atividades planejadas | 1.0 |
