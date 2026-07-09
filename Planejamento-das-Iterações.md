@@ -125,18 +125,67 @@
 
 *Factory e Strategy 
 A Factory cria a instância do objeto que você precisa.
-
 O Strategy diz: extraia cada variação de comportamento para uma classe própria, todas implementando a mesma interface. Quem usa só conhece a interface — não sabe (nem precisa saber) qual variante está rodando.
 
 Arquivo do padrão de projeoto:
 frontend/lib/widgets/insights/insight_evolution_card_strategy.dart.
 
+abstract class EvolutionCardStrategy {
+  bool supports(Insight insight);                    // "eu sei tratar esse insight?"
+  EvolutionCardPresentation build(Insight insight);  // "então monte a apresentação"
+}
 
+class EvolutionCardStrategyResolver {
+  final List<EvolutionCardStrategy> strategies;
 
+  static const defaults = EvolutionCardStrategyResolver([
+    HealthRoutineEvolutionStrategy(),
+    PhoneUsageEvolutionStrategy(),
+    StudyManagementEvolutionStrategy(),
+    DefaultEvolutionCardStrategy(),   // fallback — sempre por último!
+  ]);
 
+  EvolutionCardPresentation resolve(Insight insight) {
+    for (final strategy in strategies) {
+      if (strategy.supports(insight)) return strategy.build(insight);
+    }
+    return const DefaultEvolutionCardStrategy().build(insight);
+  }
+}
 
+O cliente
 
+Em insight_evolution_view.dart:208:
+final presentation = EvolutionCardStrategyResolver.defaults.resolve(insight);
 
+Uma linha. O widget de evolução não tem nenhum if sobre tipos de insight — ele só pede a apresentação pronta e renderiza.
+
+Vantagem:
+1. Extensibilidade sem modificar código existente
+2. Testabilidade isolada
+Desvantagems:
+1.Complexidade
+2.Fluxo menos obvio de ler.
+
+*Padrão Observer (Comportamental):
+
+Os Subjects são os providers — classes que estendem ChangeNotifier (a implementação de subject do próprio Flutter): PomodoroProvider, AuthProvider, AppShellProvider... Veja pomodoro_provider.dart:48:
+
+class PomodoroProvider extends ChangeNotifier {
+  bool running = false;
+  int remainingSeconds = 25 * 60;
+  ...
+
+Toda vez que o estado muda, ele chama notifyListeners() — só no PomodoroProvider há ~27 chamadas. O exemplo mais didático é o tick do timer: um Timer.periodic (linha 62) decrementa remainingSeconds a cada segundo e chama notifyListeners(), e o mostrador na tela se redesenha sozinho.
+
+Os Observers são os widgets — nas telas, Consumer<PomodoroProvider> ou context.watch<PomodoroProvider>() inscrevem o widget na lista de listeners. Quando notifyListeners() dispara, o Flutter reconstrói só os widgets inscritos.
+
+O ganho concreto: a tela do Pomodoro, o card de progresso semanal e o histórico observam o mesmo provider.
+
+Vantage,:
+"Prop Drilling"
+
+O Histórico, o Card e a Tela Principal são independentes entre si. Eles não conversam entre si, eles conversam com a fonte da verdade
 
 ## 2ª Iteração
 
