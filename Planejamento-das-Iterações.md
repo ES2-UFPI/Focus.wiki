@@ -121,6 +121,23 @@
 * Realizar integrações mais frequentes das funcionalidades desenvolvidas.
 * Revisar o fluxo de trabalho com Git para reduzir conflitos de merge e facilitar a resolução quando ocorrerem.
 
+### Padrões de Projetos
+
+*Factory e Strategy 
+A Factory cria a instância do objeto que você precisa.
+
+O Strategy diz: extraia cada variação de comportamento para uma classe própria, todas implementando a mesma interface. Quem usa só conhece a interface — não sabe (nem precisa saber) qual variante está rodando.
+
+Arquivo do padrão de projeoto:
+frontend/lib/widgets/insights/insight_evolution_card_strategy.dart.
+
+
+
+
+
+
+
+
 ## 2ª Iteração
 
 ### Sprint Planning
